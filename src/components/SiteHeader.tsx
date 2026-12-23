@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { categories } from "@/data/categories";
+import { siteConfig } from "@/config/site";
 
 const navItems = [
   { label: "회사소개", href: "/about", children: null },
@@ -167,11 +168,15 @@ export default function SiteHeader() {
         <div className="sidebar-contact">
           <div>
             <span>대표번호</span>
-            <a href="tel:0316321811">031-632-1811</a>
+            <a href={siteConfig.contact.mainPhoneHref}>
+              {siteConfig.contact.mainPhone}
+            </a>
           </div>
           <div>
             <span>빠른상담</span>
-            <a href="tel:01033941811">010-3394-1811</a>
+            <a href={siteConfig.contact.quickConsultPhoneHref}>
+              {siteConfig.contact.quickConsultPhone}
+            </a>
           </div>
           <small>친절히 상담해드립니다.</small>
         </div>
@@ -273,9 +278,13 @@ export default function SiteHeader() {
         </nav>
         <div className="mobile-drawer-contact">
           <span>대표번호</span>
-          <a href="tel:0316321811">031-632-1811</a>
+          <a href={siteConfig.contact.mainPhoneHref}>
+            {siteConfig.contact.mainPhone}
+          </a>
           <span>빠른상담</span>
-          <a href="tel:01033941811">010-3394-1811</a>
+          <a href={siteConfig.contact.quickConsultPhoneHref}>
+            {siteConfig.contact.quickConsultPhone}
+          </a>
           <small>친절히 상담해드립니다.</small>
         </div>
       </aside>

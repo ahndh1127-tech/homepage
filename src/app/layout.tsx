@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { siteConfig } from "@/config/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "(주)디알 | 건축·목조주택 자재 전문몰",
+  title: `${siteConfig.company.name} | 건축·목조주택 자재 전문몰`,
   description:
-    "좋은 자재의 기준, (주)디알. 목재부터 건축 부자재까지 한 곳에서 만나보세요.",
+    `${siteConfig.heroCopy}. ${siteConfig.company.name}에서 목재부터 건축 부자재까지 만나보세요. ${siteConfig.company.address} · ${siteConfig.contact.email}`,
 };
 
 export default function RootLayout({

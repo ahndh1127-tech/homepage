@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import type { BoardResource } from "@/data/board";
+import { siteConfig } from "@/config/site";
 
 type RequestFormKind = "quote" | "custom-order" | "documents";
 
@@ -108,8 +109,11 @@ export function BoardRequestForm({ kind }: { kind: RequestFormKind }) {
         </button>
       </form>
       <p className="board-form-note">
-        현재 온라인 접수는 화면 내 확인용으로 처리되며, 실제 문의는 대표번호로
-        연락해 주세요.
+        현재 온라인 접수는 화면 내 확인용으로 처리되며, 실제 문의는{" "}
+        <a href={siteConfig.contact.mainPhoneHref}>
+          대표번호 {siteConfig.contact.mainPhone}
+        </a>
+        로 연락해 주세요.
       </p>
     </div>
   );

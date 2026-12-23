@@ -1,5 +1,6 @@
 import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
+import { siteConfig } from "@/config/site";
 
 export const boardTabs = [
   { label: "공지사항", href: "/board/notices" },
@@ -65,10 +66,15 @@ export default function BoardShell({
             </nav>
             <div className="board-consult-box">
               <span>자재 상담이 필요하신가요?</span>
-              <a href="tel:0316321811">031-632-1811</a>
-              <small>평일 09:00 - 18:00</small>
-              <a className="board-consult-mobile" href="tel:01033941811">
-                빠른상담 010-3394-1811
+              <a href={siteConfig.contact.mainPhoneHref}>
+                {siteConfig.contact.mainPhone}
+              </a>
+              <small>{siteConfig.operatingHours}</small>
+              <a
+                className="board-consult-mobile"
+                href={siteConfig.contact.quickConsultPhoneHref}
+              >
+                빠른상담 {siteConfig.contact.quickConsultPhone}
               </a>
             </div>
           </aside>

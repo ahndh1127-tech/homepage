@@ -8,6 +8,7 @@ import {
   getCategoryFilterOptions,
 } from "@/data/categories";
 import { formatPrice, products } from "@/data/products";
+import { siteConfig } from "@/config/site";
 
 type SortOrder = "newest" | "price-asc" | "price-desc";
 
@@ -154,18 +155,31 @@ export default async function CategoryPage({
         <div className="page-shell footer-inner">
           <Link className="footer-brand" href="/">
             <span className="brand-mark">DR</span>
-            <strong>(주)디알</strong>
+            <strong>{siteConfig.company.name}</strong>
           </Link>
           <div className="footer-info">
-            <p>건축 · 목조주택 자재 전문몰</p>
+            <p>
+              {siteConfig.company.name}　 대표자 {siteConfig.company.representative}　
+              사업자등록번호 {siteConfig.company.businessRegistrationNumber}
+              <br />
+              {siteConfig.company.address}
+              <br />
+              대표번호 {siteConfig.contact.mainPhone}　 빠른상담{" "}
+              {siteConfig.contact.quickConsultPhone}
+              <br />
+              이메일{" "}
+              <a href={`mailto:${siteConfig.contact.email}`}>
+                {siteConfig.contact.email}
+              </a>
+            </p>
             <small>© 2026 DR. All rights reserved.</small>
           </div>
           <div className="footer-customer">
             <span>고객센터</span>
-            <a className="footer-phone" href="tel:0316321811">
-              031-632-1811
+            <a className="footer-phone" href={siteConfig.contact.mainPhoneHref}>
+              {siteConfig.contact.mainPhone}
             </a>
-            <small>평일 09:00 - 18:00 (주말·공휴일 휴무)</small>
+            <small>{siteConfig.operatingHours}</small>
           </div>
         </div>
       </footer>

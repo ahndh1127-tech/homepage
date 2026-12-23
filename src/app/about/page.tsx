@@ -1,5 +1,6 @@
 import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
+import { siteConfig } from "@/config/site";
 
 const strengths = [
   ["01", "전문 상담", "현장 용도와 예산에 맞는 자재를 제안합니다."],
@@ -67,13 +68,13 @@ export default function AboutPage() {
               <h2>필요한 자재와 수량을 알려주세요.</h2>
             </div>
             <div className="about-cta-contact">
-              <a href="tel:0316321811">
+              <a href={siteConfig.contact.mainPhoneHref}>
                 <small>대표번호</small>
-                <strong>031-632-1811</strong>
+                <strong>{siteConfig.contact.mainPhone}</strong>
               </a>
-              <a href="tel:01033941811">
+              <a href={siteConfig.contact.quickConsultPhoneHref}>
                 <small>빠른상담</small>
-                <strong>010-3394-1811</strong>
+                <strong>{siteConfig.contact.quickConsultPhone}</strong>
               </a>
               <Link href="/board?category=estimate">견적문의</Link>
             </div>

@@ -5,6 +5,7 @@ import { useState } from "react";
 import { categories } from "@/data/categories";
 import { formatPrice, products } from "@/data/products";
 import SiteHeader from "@/components/SiteHeader";
+import { siteConfig } from "@/config/site";
 
 const buyingGuides = [
   {
@@ -128,7 +129,7 @@ export default function Home() {
       <section className="split-hero" aria-label="디알 건축자재 소개">
         <div className="split-hero-text">
           <p className="split-hero-badge">예림도어/몰딩 우수대리점</p>
-          <h1>건축자재,<br />공구의 모든것</h1>
+          <h1>{siteConfig.heroCopy}</h1>
           <div className="split-hero-bottom">
             <p className="split-hero-products">
               도어 · 몰딩 · 인테리어 자재 · 목재 · 공구
@@ -175,16 +176,15 @@ export default function Home() {
         <div className="contact-columns">
           <div className="contact-item">
             <span>고객센터</span>
-            <a className="contact-phone" href="tel:0316321811">
-              031-632-1811
+            <a className="contact-phone" href={siteConfig.contact.mainPhoneHref}>
+              {siteConfig.contact.mainPhone}
             </a>
-            <small>평일 09:00 - 18:00 · 점심 12:00 - 13:00</small>
-            <small>토·일요일 및 공휴일 휴무</small>
+            <small>{siteConfig.operatingHours}</small>
           </div>
           <div className="contact-item">
             <span>대량구매 · 견적문의</span>
-            <a className="contact-email" href="mailto:email@company.com">
-              email@company.com
+            <a className="contact-email" href={`mailto:${siteConfig.contact.email}`}>
+              {siteConfig.contact.email}
             </a>
             <small>프로젝트에 필요한 자재와 수량을 알려주시면</small>
             <small>담당자가 확인 후 빠르게 답변드리겠습니다.</small>
@@ -350,25 +350,34 @@ export default function Home() {
         <div className="page-shell footer-inner">
           <div className="footer-brand">
             <span className="brand-mark">DR</span>
-            <strong>(주)디알</strong>
+            <strong>{siteConfig.company.name}</strong>
           </div>
           <div className="footer-info">
             <p>
               회사소개 <span /> 이용약관 <span /> 개인정보처리방침
             </p>
             <p>
-              (주)디알　 대표자 홍길동　 사업자등록번호 000-00-00000
+              {siteConfig.company.name}　 대표자 {siteConfig.company.representative}　
+              사업자등록번호 {siteConfig.company.businessRegistrationNumber}
               <br />
-              경기도 광주시 오포로 000　 고객센터 031-632-1811
+              {siteConfig.company.address}
+              <br />
+              대표번호 {siteConfig.contact.mainPhone}　 빠른상담{" "}
+              {siteConfig.contact.quickConsultPhone}
+              <br />
+              이메일{" "}
+              <a href={`mailto:${siteConfig.contact.email}`}>
+                {siteConfig.contact.email}
+              </a>
             </p>
             <small>© 2026 DR. All rights reserved.</small>
           </div>
           <div className="footer-customer">
             <span>고객센터</span>
-            <a className="footer-phone" href="tel:0316321811">
-              031-632-1811
+            <a className="footer-phone" href={siteConfig.contact.mainPhoneHref}>
+              {siteConfig.contact.mainPhone}
             </a>
-            <small>평일 09:00 - 18:00 (주말·공휴일 휴무)</small>
+            <small>{siteConfig.operatingHours}</small>
           </div>
         </div>
       </footer>

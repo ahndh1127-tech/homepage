@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import SiteHeader from "@/components/SiteHeader";
 import { categories } from "@/data/categories";
 import { formatPrice, products } from "@/data/products";
+import { siteConfig } from "@/config/site";
 
 type ProductPageProps = {
   params: Promise<{ slug: string }>;
@@ -68,7 +69,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
             <small className="product-vat-note">부가세 {product.vat}</small>
             <div className="product-detail-actions">
               <Link href="/board?category=estimate">견적 문의</Link>
-              <a href="tel:01033941811">빠른 상담</a>
+              <a href={siteConfig.contact.quickConsultPhoneHref}>빠른 상담</a>
             </div>
           </div>
         </div>
