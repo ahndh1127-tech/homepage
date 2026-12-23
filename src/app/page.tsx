@@ -1,47 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { categories } from "@/data/categories";
 import { formatPrice, products } from "@/data/products";
 import SiteHeader from "@/components/SiteHeader";
-
-const heroSlides = [
-  {
-    title: "좋은 자재가\n좋은 공간을 만듭니다",
-    description: "집을 짓는 모든 순간, 믿을 수 있는 자재 파트너",
-    image:
-      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85",
-    label: "자연을 담은 목조주택",
-  },
-  {
-    title: "자연의 결을 담은\n목재와 함께",
-    description: "공간에 어울리는 목재를 정성껏 골라보세요.",
-    image:
-      "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1200&q=85",
-    label: "공간을 완성하는 목재",
-  },
-  {
-    title: "튼튼한 시작,\n좋은 건축자재",
-    description: "기초부터 마감까지 필요한 자재를 한 곳에서.",
-    image:
-      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85",
-    label: "믿을 수 있는 건축자재",
-  },
-  {
-    title: "내 손으로 만드는\n나만의 공간",
-    description: "DIY와 셀프 인테리어를 위한 다양한 자재.",
-    image:
-      "https://images.unsplash.com/photo-1530124566582-a618bc2615dc?auto=format&fit=crop&w=1200&q=85",
-    label: "DIY 자재 모아보기",
-  },
-  {
-    title: "필요한 만큼,\n간편하게 쇼핑",
-    description: "전문가가 고른 자재를 편리하게 만나보세요.",
-    image:
-      "https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=1200&q=85",
-    label: "디알 베스트 상품",
-  },
-];
 
 const buyingGuides = [
   {
@@ -156,101 +119,25 @@ function ArrowIcon() {
 }
 
 export default function Home() {
-  const [activeSlide, setActiveSlide] = useState(0);
   const [showPopularWidget, setShowPopularWidget] = useState(true);
-  const visibleSlides = [-1, 0, 1].map(
-    (offset) =>
-      heroSlides[
-        (activeSlide + offset + heroSlides.length) % heroSlides.length
-      ],
-  );
 
   return (
     <main>
       <SiteHeader />
 
-      <section className="hero-carousel-section" aria-label="추천 콘텐츠">
-        <div className="page-shell">
-          <div className="hero-carousel-heading">
-            <p className="eyebrow">BUILD BETTER, LIVE BETTER</p>
-            <h1>좋은 자재로 시작하는 좋은 공간</h1>
-          </div>
-          <div className="hero-carousel">
-            <button
-              className="carousel-arrow carousel-previous"
-              type="button"
-              aria-label="이전 콘텐츠"
-              onClick={() =>
-                setActiveSlide(
-                  (activeSlide - 1 + heroSlides.length) % heroSlides.length,
-                )
-              }
-            >
-              <ArrowIcon />
-            </button>
-            <div className="carousel-cards">
-              {visibleSlides.map((slide, index) => {
-                const isActive = index === 1;
-                return (
-                  <a
-                    className={`carousel-card${isActive ? " is-active" : ""}`}
-                    href={isActive ? "#categories" : "#products"}
-                    key={`${slide.label}-${activeSlide}`}
-                    style={{ backgroundImage: `url("${slide.image}")` }}
-                    aria-label={`${slide.label} 둘러보기`}
-                  >
-                    <span className="carousel-card-shade" />
-                    <span className="carousel-card-copy">
-                      <span className="carousel-card-label">{slide.label}</span>
-                      <strong>
-                        {slide.title.split("\n").map((line) => (
-                          <span key={line}>{line}</span>
-                        ))}
-                      </strong>
-                      {isActive && (
-                        <span className="carousel-card-description">
-                          {slide.description}
-                        </span>
-                      )}
-                    </span>
-                    <span className="carousel-card-number">
-                      {String(
-                        (activeSlide + index + heroSlides.length - 1) %
-                          heroSlides.length +
-                          1,
-                      ).padStart(2, "0")}
-                    </span>
-                  </a>
-                );
-              })}
-            </div>
-            <button
-              className="carousel-arrow carousel-next"
-              type="button"
-              aria-label="다음 콘텐츠"
-              onClick={() =>
-                setActiveSlide((activeSlide + 1) % heroSlides.length)
-              }
-            >
-              <ArrowIcon />
-            </button>
-          </div>
-          <div className="carousel-pagination" aria-live="polite">
-            <span>{String(activeSlide + 1).padStart(2, "0")}</span>
-            <span aria-hidden="true">/</span>
-            <div className="carousel-dots" aria-label="페이지 선택">
-              {heroSlides.map((slide, index) => (
-                <button
-                  type="button"
-                  key={slide.label}
-                  className={index === activeSlide ? "is-active" : ""}
-                  aria-label={`${index + 1}번째 콘텐츠 보기`}
-                  aria-current={index === activeSlide ? "true" : undefined}
-                  onClick={() => setActiveSlide(index)}
-                />
-              ))}
-            </div>
-            <span>{String(heroSlides.length).padStart(2, "0")}</span>
+      <section className="split-hero" aria-label="디알 건축자재 소개">
+        <div className="split-hero-text">
+          <p className="split-hero-badge">예림도어/몰딩 우수대리점</p>
+          <h1>건축자재,<br />공구의 모든것</h1>
+          <div className="split-hero-bottom">
+            <p className="split-hero-products">
+              도어 · 몰딩 · 인테리어 자재 · 목재 · 공구
+            </p>
+            <p className="split-hero-description">
+              공간을 완성하는 문과 몰딩부터 건축 현장에 필요한 자재까지,
+              믿을 수 있는 품질과 합리적인 상담을 제공합니다.
+              전문가의 경험을 바탕으로 목적에 맞는 자재를 함께 선택합니다.
+            </p>
           </div>
         </div>
       </section>
@@ -288,8 +175,8 @@ export default function Home() {
         <div className="contact-columns">
           <div className="contact-item">
             <span>고객센터</span>
-            <a className="contact-phone" href="tel:00000000">
-              0000-0000
+            <a className="contact-phone" href="tel:0316321811">
+              031-632-1811
             </a>
             <small>평일 09:00 - 18:00 · 점심 12:00 - 13:00</small>
             <small>토·일요일 및 공휴일 휴무</small>
@@ -352,8 +239,11 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section page-shell category-section" id="categories">
-        <div className="section-heading">
+      <section
+        className="section page-shell category-section scroll-mt-8"
+        id="materials-section"
+      >
+        <div className="section-heading" id="categories">
           <div>
             <p className="eyebrow">DR MATERIALS</p>
             <h2>어떤 자재를 찾으세요?</h2>
@@ -361,13 +251,13 @@ export default function Home() {
               필요한 자재를 카테고리별로 편리하게 찾아보세요.
             </p>
           </div>
-          <a className="text-link" href="#categories">
+          <Link className="text-link" href="#materials-section">
             전체 카테고리 보기 <ArrowIcon />
-          </a>
+          </Link>
         </div>
         <div className="category-grid">
           {categories.map((category, index) => (
-            <a
+            <Link
               className="category-card"
               href={`/category/${category.slug}`}
               key={category.shortName}
@@ -385,7 +275,7 @@ export default function Home() {
                   <ArrowIcon />
                 </span>
               </div>
-            </a>
+            </Link>
           ))}
         </div>
       </section>
@@ -404,7 +294,7 @@ export default function Home() {
             <br />
             디알이 제안하는 믿을 수 있는 건축 자재를 만나보세요.
           </p>
-          <a className="button button-outline" href="#brand-story">
+          <a className="button button-outline" href="/about">
             디알 이야기 <ArrowIcon />
           </a>
         </div>
@@ -426,25 +316,28 @@ export default function Home() {
         <div className="product-grid">
           {products.map((product) => (
             <article className="product-card" key={product.id}>
-              <a href="#products" className="product-image-wrap">
-                <div
-                  className="product-image"
-                  style={{ backgroundImage: `url("${product.image}")` }}
-                />
-                {product.badge && (
-                  <span className="product-badge">{product.badge}</span>
-                )}
-              </a>
-              <div className="product-info">
-                <p className="product-detail">{product.detail}</p>
-                <h3>
-                  <a href="#products">{product.name}</a>
-                </h3>
-                <p className="product-price">
-                  <strong>{formatPrice(product.price)}</strong>원
-                  <span> / {product.unit}</span>
-                </p>
-              </div>
+              <Link
+                href={`/products/${product.slug}`}
+                className="product-card-link"
+              >
+                <span className="product-image-wrap">
+                  <span
+                    className="product-image"
+                    style={{ backgroundImage: `url("${product.image}")` }}
+                  />
+                  {product.badge && (
+                    <span className="product-badge">{product.badge}</span>
+                  )}
+                </span>
+                <span className="product-info">
+                  <span className="product-detail">{product.detail}</span>
+                  <strong className="product-card-name">{product.name}</strong>
+                  <span className="product-price">
+                    <strong>{formatPrice(product.price)}</strong>원
+                    <span> / {product.unit}</span>
+                  </span>
+                </span>
+              </Link>
               <button className="cart-add" aria-label={`${product.name} 장바구니 담기`}>
                 <CartIcon />
               </button>
@@ -466,13 +359,15 @@ export default function Home() {
             <p>
               (주)디알　 대표자 홍길동　 사업자등록번호 000-00-00000
               <br />
-              경기도 광주시 오포로 000　 고객센터 0000-0000
+              경기도 광주시 오포로 000　 고객센터 031-632-1811
             </p>
             <small>© 2026 DR. All rights reserved.</small>
           </div>
           <div className="footer-customer">
             <span>고객센터</span>
-            <strong>0000-0000</strong>
+            <a className="footer-phone" href="tel:0316321811">
+              031-632-1811
+            </a>
             <small>평일 09:00 - 18:00 (주말·공휴일 휴무)</small>
           </div>
         </div>
@@ -497,7 +392,7 @@ export default function Home() {
           </div>
           <div className="popular-widget-products">
             {products.slice(0, 3).map((product) => (
-              <a className="popular-widget-product" href="#products" key={product.id}>
+              <Link className="popular-widget-product" href={`/products/${product.slug}`} key={product.id}>
                 <span
                   className="popular-widget-image"
                   style={{ backgroundImage: `url("${product.image}")` }}
@@ -506,7 +401,7 @@ export default function Home() {
                   <strong>{product.name}</strong>
                   <span>{formatPrice(product.price)}원</span>
                 </span>
-              </a>
+              </Link>
             ))}
           </div>
         </aside>

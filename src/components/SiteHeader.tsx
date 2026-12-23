@@ -1,230 +1,284 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import { categoryNavigation } from "@/data/categories";
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+import { categories } from "@/data/categories";
 
-function SearchIcon() {
+const navItems = [
+  { label: "회사소개", href: "/about", children: null },
+  {
+    label: "전체판매상품",
+    href: "/#materials-section",
+    children: categories.map((category) => ({
+      label: category.name,
+      href: `/category/${category.slug}`,
+    })),
+  },
+  {
+    label: "고객게시판",
+    href: "/board",
+    children: [
+      { label: "공지사항", href: "/board/notices" },
+      { label: "견적문의", href: "/board/quotes" },
+      { label: "시공사례", href: "/board/cases" },
+      { label: "재단/제작/맞춤주문", href: "/board/custom-orders" },
+      { label: "각종서류신청", href: "/board/documents" },
+      { label: "자재산출서식", href: "/board/estimation-sheets" },
+      { label: "시방서출력", href: "/board/specifications" },
+      { label: "카탈로그다운로드", href: "/board/catalogs" },
+      { label: "인증서/시험성적서", href: "/board/certificates" },
+    ],
+  },
+  { label: "현장사진", href: "/projects", children: null },
+];
+
+function MenuIcon({ open }: { open: boolean }) {
   return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <circle cx="10.8" cy="10.8" r="6.8" />
-      <path d="m16 16 4.5 4.5" />
-    </svg>
+    <span className={`drawer-menu-icon${open ? " is-open" : ""}`} aria-hidden="true">
+      <i />
+      <i />
+      <i />
+    </span>
   );
-}
-
-function UserIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <circle cx="12" cy="8" r="3.6" />
-      <path d="M4.8 20c.5-3.4 3.3-5.3 7.2-5.3s6.7 1.9 7.2 5.3" />
-    </svg>
-  );
-}
-
-function CartIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M3 4h2l2.1 11.1a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.5L21 8H6" />
-      <circle cx="9.5" cy="20" r="1" />
-      <circle cx="18" cy="20" r="1" />
-    </svg>
-  );
-}
-
-function ArrowIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M4 12h15m-6-6 6 6-6 6" />
-    </svg>
-  );
-}
-
-function MenuIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M4 7h16M4 12h16M4 17h16" />
-    </svg>
-  );
-}
-
-function categoryHref(categorySlug: string, filterSlug?: string) {
-  const query =
-    filterSlug && filterSlug !== "all"
-      ? `?filter=${encodeURIComponent(filterSlug)}`
-      : "";
-  return `/category/${categorySlug}${query}`;
 }
 
 export default function SiteHeader() {
-  const [activeCategorySlug, setActiveCategorySlug] = useState<string | null>(
-    null,
-  );
-  const [activeItemSlug, setActiveItemSlug] = useState<string | null>(null);
-  const activeCategory = categoryNavigation.find(
-    (category) => category.slug === activeCategorySlug,
-  );
-  const activeItem = activeCategory?.items.find(
-    (item) => item.slug === activeItemSlug,
-  );
-  const tertiaryItems =
-    activeCategory && activeItem?.slug === "all"
-      ? activeCategory.items.filter((item) => item.slug !== "all")
-      : (activeItem?.children ?? []);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [openDesktopMenu, setOpenDesktopMenu] = useState<string | null>(null);
+  const [openMobileMenu, setOpenMobileMenu] = useState<string | null>(null);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  function openCategory(slug: string) {
-    const category = categoryNavigation.find((item) => item.slug === slug);
-    setActiveCategorySlug(slug);
-    setActiveItemSlug(
-      category?.items.find((item) => item.slug !== "all")?.slug ?? "all",
-    );
+  useEffect(() => {
+    function handleEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setOpenDesktopMenu(null);
+        setOpenMobileMenu(null);
+      }
+    }
+
+    document.addEventListener("keydown", handleEscape);
+    return () => document.removeEventListener("keydown", handleEscape);
+  }, []);
+
+  function clearCloseTimer() {
+    if (closeTimer.current) {
+      clearTimeout(closeTimer.current);
+      closeTimer.current = null;
+    }
+  }
+
+  function openDesktop(label: string) {
+    clearCloseTimer();
+    setOpenDesktopMenu(label);
+  }
+
+  function scheduleDesktopClose() {
+    clearCloseTimer();
+    closeTimer.current = setTimeout(() => setOpenDesktopMenu(null), 120);
+  }
+
+  function closeDrawer() {
+    setDrawerOpen(false);
+    setOpenMobileMenu(null);
+  }
+
+  function navigateToMaterials(event: React.MouseEvent<HTMLAnchorElement>) {
+    if (window.location.pathname === "/") {
+      const section = document.getElementById("materials-section");
+      if (section) {
+        event.preventDefault();
+        section.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+    setOpenDesktopMenu(null);
   }
 
   return (
     <>
-      <div className="top-banner">
-        <span>대량 구매 시 맞춤 견적 안내</span>
-        <Link href="/#quote">
-          지금 문의하기 <ArrowIcon />
+      <aside className="split-sidebar" aria-label="주요 메뉴">
+        <Link className="sidebar-brand" href="/" aria-label="디알 홈">
+          <Image
+            className="sidebar-brand-image"
+            src="/images/logo-dr-gold.svg"
+            alt="(주)디알"
+            width={210}
+            height={48}
+            priority
+          />
         </Link>
-      </div>
 
-      <header className="site-header">
-        <div className="header-main page-shell">
-          <Link className="brand" href="/" aria-label="디알 홈">
-            <span className="brand-mark">DR</span>
-            <span className="brand-name">
-              <strong>(주)디알</strong>
-              <small>건축 · 목조주택 자재 전문몰</small>
-            </span>
-          </Link>
-
-          <form className="search-form" role="search">
-            <label className="sr-only" htmlFor="site-search">
-              찾으시는 자재를 검색하세요
-            </label>
-            <input
-              id="site-search"
-              type="search"
-              placeholder="찾으시는 자재를 검색하세요"
-            />
-            <button type="submit" aria-label="검색">
-              <SearchIcon />
-            </button>
-          </form>
-
-          <div className="header-tools">
-            <Link href="/#brand-story">브랜드</Link>
-            <Link href="/#support">고객지원</Link>
-            <button className="icon-button mobile-search" aria-label="검색">
-              <SearchIcon />
-            </button>
-            <Link className="tool-icon" href="/#account" aria-label="마이페이지">
-              <UserIcon />
-              <span>마이페이지</span>
-            </Link>
-            <Link className="tool-icon cart-tool" href="/#cart" aria-label="장바구니">
-              <CartIcon />
-              <span>장바구니</span>
-              <b>0</b>
-            </Link>
-          </div>
-        </div>
-
-        <nav
-          className="primary-nav"
-          aria-label="주요 카테고리"
-          onMouseLeave={() => setActiveCategorySlug(null)}
-          onKeyDown={(event) => {
-            if (event.key === "Escape") setActiveCategorySlug(null);
-          }}
-        >
-          <div className="page-shell nav-inner">
-            <Link
-              className="all-category"
-              href="/category/wood-diy"
-              onMouseEnter={() => openCategory("wood-diy")}
-              onFocus={() => openCategory("wood-diy")}
-            >
-              <MenuIcon />
-              <span>전체 카테고리</span>
-            </Link>
-            <div className="nav-links">
-              {categoryNavigation.map((category) => (
-                <Link
-                  className={
-                    activeCategorySlug === category.slug ? "is-active" : ""
+        <nav className="sidebar-nav" aria-label="전체 메뉴">
+          {navItems.map((item) =>
+            item.children ? (
+              <div
+                className={`sidebar-nav-item${
+                  openDesktopMenu === item.label ? " is-open" : ""
+                }`}
+                key={item.label}
+                onMouseEnter={() => openDesktop(item.label)}
+                onMouseLeave={scheduleDesktopClose}
+                onFocus={() => openDesktop(item.label)}
+                onBlur={(event) => {
+                  if (!event.currentTarget.contains(event.relatedTarget)) {
+                    scheduleDesktopClose();
                   }
-                  href={categoryHref(category.slug)}
-                  key={category.slug}
-                  onMouseEnter={() => openCategory(category.slug)}
-                  onFocus={() => openCategory(category.slug)}
-                  aria-haspopup="true"
-                  aria-expanded={activeCategorySlug === category.slug}
+                }}
+              >
+                <Link
+                  className="sidebar-nav-link"
+                  href={item.href}
+                  onClick={navigateToMaterials}
                 >
-                  {category.name}
+                  <span>{item.label}</span>
+                  <b aria-hidden="true">
+                    {openDesktopMenu === item.label ? "-" : "+"}
+                  </b>
                 </Link>
-              ))}
-            </div>
-          </div>
-
-          {activeCategory && (
-            <div
-              className="mega-menu-panel"
-              onMouseEnter={() => setActiveCategorySlug(activeCategory.slug)}
-            >
-              <div className="page-shell mega-menu-content">
-                <div className="mega-menu-heading">
-                  <span>카테고리</span>
-                  <strong>{activeCategory.name}</strong>
-                  <Link href={categoryHref(activeCategory.slug)}>
-                    전체 상품 보기 <ArrowIcon />
-                  </Link>
-                </div>
-                <div className="mega-menu-column">
-                  <p>세부 카테고리</p>
-                  <div className="mega-menu-links">
-                    {activeCategory.items.map((item) => (
+                {openDesktopMenu === item.label && (
+                  <div
+                    className="sidebar-submenu"
+                    onMouseEnter={clearCloseTimer}
+                    onMouseLeave={scheduleDesktopClose}
+                  >
+                    {item.children.map((child) => (
                       <Link
-                        className={
-                          activeItem?.slug === item.slug ? "is-active" : ""
-                        }
-                        href={categoryHref(activeCategory.slug, item.slug)}
-                        key={item.slug}
-                        onMouseEnter={() => setActiveItemSlug(item.slug)}
-                        onFocus={() => setActiveItemSlug(item.slug)}
+                        href={child.href}
+                        key={child.href}
+                        onClick={() => setOpenDesktopMenu(null)}
                       >
-                        {item.name}
-                        <span aria-hidden="true">›</span>
+                        {child.label}
                       </Link>
                     ))}
                   </div>
-                </div>
-                <div className="mega-menu-column mega-menu-tertiary">
-                  <p>{activeItem?.name ?? "세부 상품"}</p>
-                  <div className="mega-menu-links">
-                    {tertiaryItems.length > 0 ? (
-                      tertiaryItems.map((item) => (
-                        <Link
-                          href={categoryHref(activeCategory.slug, item.slug)}
-                          key={item.slug}
-                        >
-                          {item.name}
-                          <span aria-hidden="true">↗</span>
-                        </Link>
-                      ))
-                    ) : (
-                      <span className="mega-menu-empty">
-                        해당 카테고리의 상품을 확인해 보세요.
-                      </span>
-                    )}
-                  </div>
-                </div>
+                )}
               </div>
-            </div>
+            ) : (
+              <div className="sidebar-nav-item" key={item.label}>
+                <Link className="sidebar-nav-link" href={item.href}>
+                  <span>{item.label}</span>
+                  <b aria-hidden="true">+</b>
+                </Link>
+              </div>
+            ),
           )}
         </nav>
+
+        <div className="sidebar-contact">
+          <div>
+            <span>대표번호</span>
+            <a href="tel:0316321811">031-632-1811</a>
+          </div>
+          <div>
+            <span>빠른상담</span>
+            <a href="tel:01033941811">010-3394-1811</a>
+          </div>
+          <small>친절히 상담해드립니다.</small>
+        </div>
+      </aside>
+
+      <header className="mobile-top-header">
+        <Link className="mobile-brand" href="/" aria-label="디알 홈">
+          <Image
+            className="header-brand-image"
+            src="/images/logo-dr-gold.svg"
+            alt="(주)디알"
+            width={210}
+            height={48}
+            priority
+          />
+        </Link>
+        <button
+          className="drawer-toggle"
+          type="button"
+          aria-label={drawerOpen ? "메뉴 닫기" : "메뉴 열기"}
+          aria-expanded={drawerOpen}
+          onClick={() => setDrawerOpen((open) => !open)}
+        >
+          <MenuIcon open={drawerOpen} />
+        </button>
       </header>
+
+      <div
+        className={`mobile-drawer-backdrop${drawerOpen ? " is-open" : ""}`}
+        aria-hidden={!drawerOpen}
+        onClick={() => setDrawerOpen(false)}
+      />
+      <aside
+        className={`mobile-drawer${drawerOpen ? " is-open" : ""}`}
+        aria-label="모바일 메뉴"
+      >
+        <div className="mobile-drawer-brand">
+          <Image
+            className="header-brand-image"
+            src="/images/logo-dr-gold.svg"
+            alt="(주)디알"
+            width={210}
+            height={48}
+          />
+        </div>
+        <nav>
+          {navItems.map((item) =>
+            item.children ? (
+              <div className="mobile-nav-item" key={item.label}>
+                <div className="mobile-nav-row">
+                  <Link
+                    href={item.href}
+                    onClick={(event) => {
+                      navigateToMaterials(event);
+                      closeDrawer();
+                    }}
+                  >
+                    {item.label}
+                  </Link>
+                  <button
+                    type="button"
+                    aria-label={`${item.label} 하위 메뉴 ${
+                      openMobileMenu === item.label ? "닫기" : "열기"
+                    }`}
+                    aria-expanded={openMobileMenu === item.label}
+                    onClick={() =>
+                      setOpenMobileMenu((current) =>
+                        current === item.label ? null : item.label,
+                      )
+                    }
+                  >
+                    {openMobileMenu === item.label ? "-" : "+"}
+                  </button>
+                </div>
+                {openMobileMenu === item.label && (
+                  <div className="mobile-submenu">
+                    {item.children.map((child) => (
+                      <Link
+                        href={child.href}
+                        key={child.href}
+                        onClick={closeDrawer}
+                      >
+                        {child.label}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ) : (
+              <div className="mobile-nav-item" key={item.label}>
+                <div className="mobile-nav-row mobile-nav-single">
+                  <Link href={item.href} onClick={closeDrawer}>
+                    {item.label}
+                  </Link>
+                </div>
+              </div>
+            ),
+          )}
+        </nav>
+        <div className="mobile-drawer-contact">
+          <span>대표번호</span>
+          <a href="tel:0316321811">031-632-1811</a>
+          <span>빠른상담</span>
+          <a href="tel:01033941811">010-3394-1811</a>
+          <small>친절히 상담해드립니다.</small>
+        </div>
+      </aside>
     </>
   );
 }

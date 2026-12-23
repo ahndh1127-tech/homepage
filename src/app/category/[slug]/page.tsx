@@ -115,7 +115,11 @@ export default async function CategoryPage({
         {listingProducts.length > 0 ? (
           <div className="category-product-grid">
             {listingProducts.map((product) => (
-              <article className="category-product-card" key={product.id}>
+              <Link
+                className="category-product-card"
+                href={`/products/${product.slug}`}
+                key={product.id}
+              >
                 <div
                   className="category-product-image"
                   role="img"
@@ -134,7 +138,7 @@ export default async function CategoryPage({
                     <span> / {product.unit}</span>
                   </strong>
                 </div>
-              </article>
+              </Link>
             ))}
           </div>
         ) : (
@@ -158,7 +162,9 @@ export default async function CategoryPage({
           </div>
           <div className="footer-customer">
             <span>고객센터</span>
-            <strong>0000-0000</strong>
+            <a className="footer-phone" href="tel:0316321811">
+              031-632-1811
+            </a>
             <small>평일 09:00 - 18:00 (주말·공휴일 휴무)</small>
           </div>
         </div>
