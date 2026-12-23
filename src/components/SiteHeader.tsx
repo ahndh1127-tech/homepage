@@ -100,10 +100,10 @@ export default function SiteHeader() {
         <Link className="sidebar-brand" href="/" aria-label="디알 홈">
           <Image
             className="sidebar-brand-image"
-            src="/images/logo-dr-gold.svg"
+            src="/images/logo-dr-gold.png"
             alt="(주)디알"
-            width={210}
-            height={48}
+            width={313}
+            height={100}
             priority
           />
         </Link>
@@ -181,10 +181,10 @@ export default function SiteHeader() {
         <Link className="mobile-brand" href="/" aria-label="디알 홈">
           <Image
             className="header-brand-image"
-            src="/images/logo-dr-gold.svg"
+            src="/images/logo-dr-gold.png"
             alt="(주)디알"
-            width={210}
-            height={48}
+            width={313}
+            height={100}
             priority
           />
         </Link>
@@ -211,10 +211,10 @@ export default function SiteHeader() {
         <div className="mobile-drawer-brand">
           <Image
             className="header-brand-image"
-            src="/images/logo-dr-gold.svg"
+            src="/images/logo-dr-gold.png"
             alt="(주)디알"
-            width={210}
-            height={48}
+            width={313}
+            height={100}
           />
         </div>
         <nav>

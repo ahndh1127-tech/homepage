@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 64" fill="none">
-  <g stroke="#C9B37E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M31 5 55 19v26L31 59 7 45V19L31 5Z"/>
-    <path d="m19 24 12-7 12 7v15l-12 7-12-7V24Z"/>
-    <path d="m7 19 12 5m24 0 12-5M19 39 7 45m36-6 12 6M31 17v-12m0 54V46"/>
-  </g>
-  <path d="M75 14h1v36h-1z" fill="#C9B37E" fill-opacity=".52"/>
-  <text x="91" y="43" fill="#E5E0D5" font-family="Georgia, 'Noto Serif KR', serif" font-size="31" font-weight="600" letter-spacing="1">(주)디알</text>
-</svg>
