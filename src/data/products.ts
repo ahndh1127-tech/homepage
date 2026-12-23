@@ -1,3 +1,5 @@
+import { CATEGORY_SLUGS, FILTER_SLUGS } from "./categories";
+
 export type Product = {
   id: string;
   slug: string;
@@ -24,17 +26,48 @@ const standardPurchaseNotes = [
   "화물 직배송은 현장 진입 여건과 하차 조건을 사전에 확인해 주세요.",
 ];
 
+function createDemoProduct(
+  id: string,
+  name: string,
+  categorySlug: string,
+  categoryName: string,
+  filterSlugs: string[],
+  detail = "규격별 문의",
+): Product {
+  return {
+    id,
+    slug: id,
+    name,
+    detail,
+    price: 35000,
+    vat: "별도",
+    unit: "개",
+    categorySlug,
+    categoryName,
+    summary: `${name} 상품입니다.`,
+    specs: [
+      { label: "규격", value: "규격별 문의" },
+      { label: "판매 단위", value: "개" },
+    ],
+    purchaseNotes: standardPurchaseNotes,
+    filterSlugs,
+    createdAt: "2026-07-10",
+    image:
+      "https://images.unsplash.com/photo-1530124566582-a618bc2615dc?auto=format&fit=crop&w=900&q=85",
+  };
+}
+
 export const products: Product[] = [
   {
     id: "pine-board",
     slug: "pine-board",
-    name: "레드파인 집성판",
+    name: "집성판(솔리드/핑거조인트)",
     detail: "18T · 600 × 1200mm",
     price: 32900,
     vat: "별도",
     unit: "장",
     categorySlug: "timber-stair",
-    categoryName: "집성판/계단재",
+    categoryName: "집성목/계단재",
     summary: "가구 제작과 실내 마감에 활용하기 좋은 레드파인 집성판입니다.",
     specs: [
       { label: "규격", value: "600 × 1200mm" },
@@ -45,7 +78,7 @@ export const products: Product[] = [
       { label: "재단", value: "규격별 가능 여부 문의" },
     ],
     purchaseNotes: standardPurchaseNotes,
-    filterSlugs: ["laminated-board", "red-pine-board"],
+    filterSlugs: ["laminated-solid-finger-joint"],
     createdAt: "2026-06-12",
     badge: "BEST",
     image:
@@ -54,18 +87,18 @@ export const products: Product[] = [
   {
     id: "birch-plywood",
     slug: "birch-plywood",
-    name: "자작나무 합판",
+    name: "자작합판",
     detail: "12T · 1220 × 2440mm",
     price: 78500,
     vat: "별도",
     unit: "장",
     categorySlug: "plywood-board",
     categoryName: "합판/보드",
-    summary: "가구와 내장 마감에 두루 쓰이는 자작나무 합판입니다.",
+    summary: "가구와 내장 마감에 두루 쓰이는 자작합판입니다.",
     specs: [
       { label: "규격", value: "1220 × 2440mm" },
       { label: "두께", value: "12T" },
-      { label: "수종/재질", value: "자작나무 합판" },
+      { label: "수종/재질", value: "자작합판" },
       { label: "원산지", value: "제품별 상이 (구매 전 문의)" },
       { label: "판매 단위", value: "장" },
       { label: "재단", value: "규격별 가능 여부 문의" },
@@ -256,6 +289,32 @@ export const products: Product[] = [
     image:
       "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=85",
   },
+  createDemoProduct("north-american-structural-lumber", "북미산 구조재", CATEGORY_SLUGS.woodDiy, "목재·DIY 재단", [FILTER_SLUGS.structural.lumber, FILTER_SLUGS.structural.northAmerican]),
+  createDemoProduct("medium-structural-lumber", "중목 구조재", CATEGORY_SLUGS.woodDiy, "목재·DIY 재단", [FILTER_SLUGS.structural.lumber, FILTER_SLUGS.structural.medium]),
+  createDemoProduct("glulam-beam", "글루램", CATEGORY_SLUGS.woodDiy, "목재·DIY 재단", [FILTER_SLUGS.engineered.lumber, FILTER_SLUGS.engineered.glulam]),
+  createDemoProduct("paralam-beam", "패러램", CATEGORY_SLUGS.woodDiy, "목재·DIY 재단", [FILTER_SLUGS.engineered.lumber, FILTER_SLUGS.engineered.paralam]),
+  createDemoProduct("rimboard", "림보드", CATEGORY_SLUGS.woodDiy, "목재·DIY 재단", [FILTER_SLUGS.engineered.lumber, FILTER_SLUGS.engineered.rimboard]),
+  createDemoProduct("treated-lumber", "방부목", CATEGORY_SLUGS.woodDiy, "목재·DIY 재단", [FILTER_SLUGS.wood.treated]),
+  createDemoProduct("synthetic-decking", "합성데크재", CATEGORY_SLUGS.woodDiy, "목재·DIY 재단", [FILTER_SLUGS.wood.syntheticDeck]),
+  createDemoProduct("natural-decking", "데크재", CATEGORY_SLUGS.woodDiy, "목재·DIY 재단", [FILTER_SLUGS.wood.decking]),
+  createDemoProduct("thermowood", "열처리목재", CATEGORY_SLUGS.woodDiy, "목재·DIY 재단", [FILTER_SLUGS.wood.thermowood]),
+  createDemoProduct("general-plywood", "일반합판", CATEGORY_SLUGS.plywoodBoard, "합판/보드", ["plywood", FILTER_SLUGS.plywood.general]),
+  createDemoProduct("waterproof-plywood", "방수(내수)합판", CATEGORY_SLUGS.plywoodBoard, "합판/보드", ["plywood", FILTER_SLUGS.plywood.waterproof]),
+  createDemoProduct("arauco-plywood", "아라우코합판", CATEGORY_SLUGS.plywoodBoard, "합판/보드", ["plywood", FILTER_SLUGS.plywood.arauco]),
+  createDemoProduct("larch-plywood", "낙엽송합판", CATEGORY_SLUGS.plywoodBoard, "합판/보드", ["plywood", FILTER_SLUGS.plywood.larch]),
+  createDemoProduct("okoume-plywood", "오쿠메합판", CATEGORY_SLUGS.plywoodBoard, "합판/보드", ["plywood", FILTER_SLUGS.plywood.okoume]),
+  createDemoProduct("yokko-plywood", "요꼬(오징어)합판", CATEGORY_SLUGS.plywoodBoard, "합판/보드", ["plywood", FILTER_SLUGS.plywood.yokko]),
+  createDemoProduct("osb-board", "OSB 보드", CATEGORY_SLUGS.plywoodBoard, "합판/보드", [FILTER_SLUGS.board.osb]),
+  createDemoProduct("structural-donghwa-board", "구조용보드(동화)", CATEGORY_SLUGS.plywoodBoard, "합판/보드", [FILTER_SLUGS.board.structuralDonghwa]),
+  createDemoProduct("gypsum-cement-board", "석고/시멘트보드", CATEGORY_SLUGS.plywoodBoard, "합판/보드", [FILTER_SLUGS.board.gypsumCement]),
+  createDemoProduct("gypsum-board-accessories", "석고보드 부자재", CATEGORY_SLUGS.plywoodBoard, "합판/보드", [FILTER_SLUGS.board.gypsumParts]),
+  createDemoProduct("zip-system", "ZIP 시스템", CATEGORY_SLUGS.plywoodBoard, "합판/보드", [FILTER_SLUGS.board.zip]),
+  createDemoProduct("laminated-stair-tread", "집성계단(디딤판)", CATEGORY_SLUGS.timberStair, "집성목/계단재", [FILTER_SLUGS.timber.stair]),
+  createDemoProduct("laminated-solid-handrail", "핸드레일(집성/솔리드)", CATEGORY_SLUGS.timberStair, "집성목/계단재", [FILTER_SLUGS.timber.handrail]),
+  createDemoProduct("laminated-square", "집성각재", CATEGORY_SLUGS.timberStair, "집성목/계단재", [FILTER_SLUGS.timber.square]),
+  createDemoProduct("handrail-set", "핸드레일SET(소봉/대봉/손스침)", CATEGORY_SLUGS.timberStair, "집성목/계단재", [FILTER_SLUGS.timber.handrailSet]),
+  createDemoProduct("dongwon-solid-custom", "동원목 솔리드/주문제", CATEGORY_SLUGS.timberStair, "집성목/계단재", [FILTER_SLUGS.timber.dongwon]),
+  createDemoProduct("premium-north-american-laminated", "프리미엄 집성판(북미산)", CATEGORY_SLUGS.timberStair, "집성목/계단재", [FILTER_SLUGS.timber.premium]),
 ];
 
 export const formatPrice = (price: number) =>

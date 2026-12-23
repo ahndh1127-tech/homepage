@@ -4,7 +4,7 @@ import SiteHeader from "@/components/SiteHeader";
 const products = [
   ["목재·DIY 재단", "wood-diy-cutting"],
   ["합판/보드", "plywood-board"],
-  ["집성판/계단재", "laminated-timber-stairs"],
+  ["집성목/계단재", "timber-stair"],
   ["내장재", "interior-material"],
   ["외장재", "exterior-material"],
   ["옥상·지붕재", "roofing"],

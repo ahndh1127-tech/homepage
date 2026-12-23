@@ -24,6 +24,8 @@ body {
   background: #fff;
   color: var(--ink);
   font-family: Arial, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -1519,7 +1521,46 @@ svg {
 .category-listing-heading p:last-child {
   margin: 9px 0 0;
   color: #858b87;
-  font-size: 12px;
+  font-size: 16px;
+}
+
+.category-total-count {
+  margin: 0 0 3px !important;
+  color: #727b74 !important;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.category-total-count strong {
+  color: var(--green);
+  font-size: 20px;
+}
+
+.category-filter-groups {
+  display: grid;
+  gap: 12px;
+  margin-top: 27px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+}
+
+.category-filter-group {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  align-items: center;
+  gap: 10px;
+}
+
+.category-filter-group > span {
+  color: #59655e;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.category-filter-group .category-filter-chips {
+  margin-top: 0;
+  padding-bottom: 0;
+  border-bottom: 0;
 }
 
 .category-filter-chips {
@@ -1533,7 +1574,7 @@ svg {
 
 .category-filter-chips a {
   display: inline-flex;
-  min-height: 35px;
+  min-height: 40px;
   align-items: center;
   justify-content: center;
   padding: 0 15px;
@@ -1541,7 +1582,8 @@ svg {
   border-radius: 99px;
   background: #fff;
   color: #626c65;
-  font-size: 11px;
+  font-size: 15px;
+  line-height: 1.35;
   white-space: nowrap;
   transition: border-color 140ms ease, background 140ms ease, color 140ms ease;
 }
@@ -1551,6 +1593,49 @@ svg {
   border-color: var(--green);
   background: var(--green);
   color: #fff;
+}
+
+.timber-subcategory-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.timber-subcategory-grid a {
+  display: flex;
+  min-width: 0;
+  min-height: 72px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 13px;
+  border: 1px solid #dde4df;
+  border-radius: 5px;
+  background: #fff;
+  color: #424e47;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.timber-subcategory-grid a:hover,
+.timber-subcategory-grid a.is-active {
+  border-color: var(--green);
+  background: #f4f7f4;
+  color: var(--green);
+}
+
+.timber-subcategory-grid a strong {
+  display: inline-grid;
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--green);
+  color: #fff;
+  font-size: 13px;
 }
 
 .category-listing-toolbar {
@@ -1564,7 +1649,7 @@ svg {
 .category-listing-toolbar > p {
   margin: 0;
   color: #7d857f;
-  font-size: 11px;
+  font-size: 15px;
 }
 
 .category-listing-toolbar > p strong {
@@ -1593,7 +1678,7 @@ svg {
   outline: 0;
   background: transparent;
   color: #434d46;
-  font-size: 11px;
+  font-size: 15px;
   cursor: pointer;
 }
 
@@ -1647,7 +1732,8 @@ svg {
   overflow: hidden;
   margin: 0;
   color: #2b352e;
-  font-size: 14px;
+  font-size: 16px;
+  line-height: 1.35;
   font-weight: 500;
   letter-spacing: -0.045em;
   text-overflow: ellipsis;
@@ -1689,7 +1775,8 @@ svg {
 .category-empty-state p {
   margin: 9px 0 17px;
   color: #858c87;
-  font-size: 11px;
+  font-size: 15px;
+  line-height: 1.45;
 }
 
 .category-empty-state a {
@@ -1763,7 +1850,24 @@ svg {
   }
 
   .category-listing-heading p:last-child {
-    font-size: 10px;
+    font-size: 15px;
+  }
+
+  .category-total-count {
+    white-space: normal;
+  }
+
+  .category-filter-groups {
+    gap: 10px;
+  }
+
+  .category-filter-group {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .category-filter-group > span {
+    font-size: 15px;
   }
 
   .category-filter-chips {
@@ -1780,9 +1884,18 @@ svg {
   }
 
   .category-filter-chips a {
-    min-height: 32px;
+    min-height: 40px;
     padding-inline: 12px;
-    font-size: 10px;
+    font-size: 15px;
+  }
+
+  .timber-subcategory-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .timber-subcategory-grid a {
+    min-height: 68px;
+    font-size: 15px;
   }
 
   .category-listing-toolbar {
@@ -1806,12 +1919,12 @@ svg {
   }
 
   .category-product-info h2 {
-    font-size: 12px;
+    font-size: 15px;
   }
 
   .category-product-info > p {
     margin: 6px 0 8px;
-    font-size: 9px;
+    font-size: 14px;
   }
 
   .category-product-info > strong {

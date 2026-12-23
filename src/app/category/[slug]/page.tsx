@@ -84,24 +84,72 @@ export default async function CategoryPage({
             <h1>{category.name}</h1>
             <p>{category.description}</p>
           </div>
+          {slug === "timber-stair" && (
+            <p className="category-total-count">
+              총 <strong>{listingProducts.length}</strong>개의 상품이 있습니다.
+            </p>
+          )}
         </header>
 
-        <nav className="category-filter-chips" aria-label="세부 카테고리 필터">
-          {filterOptions.map((option) => (
-            <Link
-              className={filter === option.slug ? "is-active" : ""}
-              href={listingHref(
-                slug,
-                option.slug,
-                sort,
-              )}
-              key={option.slug || "all"}
-              aria-current={filter === option.slug ? "page" : undefined}
-            >
-              {option.name}
-            </Link>
-          ))}
-        </nav>
+        {navigationCategory.filterGroups ? (
+          <div className="category-filter-groups" aria-label="세부 카테고리 필터">
+            {navigationCategory.filterGroups.map((group) => (
+              <nav className="category-filter-group" key={group.slug}>
+                <span>{group.name}</span>
+                <div className="category-filter-chips">
+                  {group.options.map((option) => (
+                    <Link
+                      className={filter === option.slug ? "is-active" : ""}
+                      href={listingHref(slug, option.slug, sort)}
+                      key={`${group.slug}-${option.slug || "all"}`}
+                      aria-current={filter === option.slug ? "page" : undefined}
+                    >
+                      {option.name}
+                    </Link>
+                  ))}
+                </div>
+              </nav>
+            ))}
+          </div>
+        ) : (
+          <nav className="category-filter-chips" aria-label="세부 카테고리 필터">
+            {filterOptions.map((option) => (
+              <Link
+                className={filter === option.slug ? "is-active" : ""}
+                href={listingHref(slug, option.slug, sort)}
+                key={option.slug || "all"}
+                aria-current={filter === option.slug ? "page" : undefined}
+              >
+                {option.name}
+              </Link>
+            ))}
+          </nav>
+        )}
+
+        {slug === "timber-stair" && (
+          <nav className="timber-subcategory-grid" aria-label="집성목/계단재 세부 카테고리">
+            {navigationCategory.items
+              .filter((item) => item.slug !== "all")
+              .map((item) => {
+                const count = products.filter(
+                  (product) =>
+                    product.categorySlug === slug &&
+                    product.filterSlugs.includes(item.slug),
+                ).length;
+                return (
+                  <Link
+                    className={filter === item.slug ? "is-active" : ""}
+                    href={listingHref(slug, item.slug, sort)}
+                    key={item.slug}
+                    aria-current={filter === item.slug ? "page" : undefined}
+                  >
+                    <span>{item.name}</span>
+                    <strong>{count}</strong>
+                  </Link>
+                );
+              })}
+          </nav>
+        )}
 
         <div className="category-listing-toolbar">
           <p>
