@@ -7,7 +7,7 @@ import {
   categoryNavigation,
   getCategoryFilterOptions,
 } from "@/data/categories";
-import { formatPrice, products } from "@/data/products";
+import { formatPrice, products, type Product } from "@/data/products";
 import { siteConfig } from "@/config/site";
 
 type SortOrder = "newest" | "price-asc" | "price-desc";
@@ -16,12 +16,19 @@ type CategoryPageProps = {
   params: Promise<{ slug: string }>;
   searchParams: Promise<{
     filter?: string | string[];
+    group?: string | string[];
     sort?: string | string[];
   }>;
 };
 
-function listingHref(slug: string, filter: string, sort: SortOrder) {
+function listingHref(
+  slug: string,
+  filter: string,
+  sort: SortOrder,
+  group?: string,
+) {
   const params = new URLSearchParams();
+  if (group) params.set("group", group);
   if (filter) params.set("filter", filter);
   if (sort !== "newest") params.set("sort", sort);
   const query = params.toString();
@@ -47,19 +54,57 @@ export default async function CategoryPage({
   const filterOptions = getCategoryFilterOptions(navigationCategory);
   const requestedFilter =
     typeof query.filter === "string" ? query.filter : "";
-  const filter = filterOptions.some((option) => option.slug === requestedFilter)
-    ? requestedFilter
-    : "";
+  const requestedGroup = typeof query.group === "string" ? query.group : "";
+  const filterGroups = navigationCategory.filterGroups ?? [];
+  const activeGroup = filterGroups.find(
+    (group) => group.slug === requestedGroup,
+  );
+  const legacyGroup = !activeGroup
+    ? filterGroups.find((group) =>
+        group.options.some(
+          (option) => option.slug && option.slug === requestedFilter,
+        ),
+      )
+    : undefined;
+  const legacyAllGroup =
+    !activeGroup && !legacyGroup
+      ? filterGroups.find((filterGroup) => filterGroup.slug === requestedFilter)
+      : undefined;
+  const group = activeGroup ?? legacyGroup ?? legacyAllGroup;
+  const validFilter = group?.options.some(
+    (option) => option.slug === requestedFilter,
+  );
+  const filter = group
+    ? legacyAllGroup || !validFilter
+      ? ""
+      : requestedFilter
+    : filterOptions.some((option) => option.slug === requestedFilter)
+      ? requestedFilter
+      : "";
   const requestedSort = typeof query.sort === "string" ? query.sort : "";
   const sort: SortOrder = isSortOrder(requestedSort)
     ? requestedSort
     : "newest";
   const selectedFilter = filterOptions.find((option) => option.slug === filter);
 
+  function productMatchesGroup(
+    product: Product,
+    filterGroup: (typeof filterGroups)[number],
+  ) {
+    const groupFilterSlugs = [
+      filterGroup.slug,
+      ...filterGroup.options.map((option) => option.slug),
+    ].filter(Boolean);
+    return groupFilterSlugs.some((filterSlug) =>
+      product.filterSlugs.includes(filterSlug),
+    );
+  }
+
   const listingProducts = products
     .filter(
       (product) =>
         product.categorySlug === slug &&
+        (!group || productMatchesGroup(product, group)) &&
         (!filter || product.filterSlugs.includes(filter)),
     )
     .sort((first, second) => {
@@ -67,7 +112,6 @@ export default async function CategoryPage({
       if (sort === "price-desc") return second.price - first.price;
       return second.createdAt.localeCompare(first.createdAt);
     });
-
   return (
     <main>
       <SiteHeader />
@@ -86,23 +130,42 @@ export default async function CategoryPage({
           </div>
           {slug === "timber-stair" && (
             <p className="category-total-count">
-              총 <strong>{listingProducts.length}</strong>개의 상품이 있습니다.
+              총{" "}
+              <strong>
+                {products.filter((product) => product.categorySlug === slug).length}
+              </strong>
+              개의 상품이 있습니다.
             </p>
           )}
         </header>
 
         {navigationCategory.filterGroups ? (
           <div className="category-filter-groups" aria-label="세부 카테고리 필터">
-            {navigationCategory.filterGroups.map((group) => (
-              <nav className="category-filter-group" key={group.slug}>
-                <span>{group.name}</span>
+            {navigationCategory.filterGroups.map((filterGroup) => (
+              <nav className="category-filter-group" key={filterGroup.slug}>
+                <span>{filterGroup.name}</span>
                 <div className="category-filter-chips">
-                  {group.options.map((option) => (
+                  {filterGroup.options.map((option) => (
                     <Link
-                      className={filter === option.slug ? "is-active" : ""}
-                      href={listingHref(slug, option.slug, sort)}
-                      key={`${group.slug}-${option.slug || "all"}`}
-                      aria-current={filter === option.slug ? "page" : undefined}
+                      className={
+                        filterGroup.slug === group?.slug &&
+                        filter === option.slug
+                          ? "is-active"
+                          : ""
+                      }
+                      href={listingHref(
+                        slug,
+                        option.slug,
+                        sort,
+                        filterGroup.slug,
+                      )}
+                      key={`${filterGroup.slug}-${option.slug || "all"}`}
+                      aria-current={
+                        filterGroup.slug === group?.slug &&
+                        filter === option.slug
+                          ? "page"
+                          : undefined
+                      }
                     >
                       {option.name}
                     </Link>
@@ -126,39 +189,19 @@ export default async function CategoryPage({
           </nav>
         )}
 
-        {slug === "timber-stair" && (
-          <nav className="timber-subcategory-grid" aria-label="집성목/계단재 세부 카테고리">
-            {navigationCategory.items
-              .filter((item) => item.slug !== "all")
-              .map((item) => {
-                const count = products.filter(
-                  (product) =>
-                    product.categorySlug === slug &&
-                    product.filterSlugs.includes(item.slug),
-                ).length;
-                return (
-                  <Link
-                    className={filter === item.slug ? "is-active" : ""}
-                    href={listingHref(slug, item.slug, sort)}
-                    key={item.slug}
-                    aria-current={filter === item.slug ? "page" : undefined}
-                  >
-                    <span>{item.name}</span>
-                    <strong>{count}</strong>
-                  </Link>
-                );
-              })}
-          </nav>
-        )}
-
         <div className="category-listing-toolbar">
           <p>
             <strong>{listingProducts.length}</strong> items
+            {group && !filter && <span> · {group.name}</span>}
             {selectedFilter && selectedFilter.slug && (
               <span> · {selectedFilter.name}</span>
             )}
           </p>
-          <CategorySortSelect value={sort} filter={filter} />
+          <CategorySortSelect
+            value={sort}
+            filter={filter}
+            group={group?.slug}
+          />
         </div>
 
         {listingProducts.length > 0 ? (
@@ -194,7 +237,9 @@ export default async function CategoryPage({
           <div className="category-empty-state">
             <strong>조건에 맞는 상품이 없습니다.</strong>
             <p>다른 필터를 선택하거나 전체 상품을 확인해 주세요.</p>
-            <Link href={listingHref(slug, "", sort)}>전체 상품 보기</Link>
+            <Link href={listingHref(slug, "", sort, group?.slug)}>
+              전체 상품 보기
+            </Link>
           </div>
         )}
       </section>

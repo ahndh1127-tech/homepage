@@ -206,7 +206,7 @@ export const categoryNavigation: CategoryNavigationItem[] = [
         name: "구조재",
         slug: FILTER_SLUGS.structural.lumber,
         options: [
-          { name: "전체", slug: FILTER_SLUGS.structural.lumber },
+          { name: "전체", slug: "" },
           { name: "유럽산 구조재", slug: FILTER_SLUGS.structural.european },
           { name: "캐나다산 구조재", slug: FILTER_SLUGS.structural.canadian },
           { name: "북미산 구조재", slug: FILTER_SLUGS.structural.northAmerican },
@@ -217,7 +217,7 @@ export const categoryNavigation: CategoryNavigationItem[] = [
         name: "공학목재",
         slug: FILTER_SLUGS.engineered.lumber,
         options: [
-          { name: "전체", slug: FILTER_SLUGS.engineered.lumber },
+          { name: "전체", slug: "" },
           { name: "글루램", slug: FILTER_SLUGS.engineered.glulam },
           { name: "패러램", slug: FILTER_SLUGS.engineered.paralam },
           { name: "림보드", slug: FILTER_SLUGS.engineered.rimboard },
@@ -260,7 +260,7 @@ export const categoryNavigation: CategoryNavigationItem[] = [
         name: "합판",
         slug: "plywood",
         options: [
-          { name: "전체", slug: "plywood" },
+          { name: "전체", slug: "" },
           { name: "일반합판", slug: FILTER_SLUGS.plywood.general },
           { name: "방수(내수)합판", slug: FILTER_SLUGS.plywood.waterproof },
           { name: "자작합판", slug: FILTER_SLUGS.plywood.birch },

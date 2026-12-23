@@ -7,15 +7,18 @@ type SortOrder = "newest" | "price-asc" | "price-desc";
 export default function CategorySortSelect({
   value,
   filter,
+  group,
 }: {
   value: SortOrder;
   filter: string;
+  group?: string;
 }) {
   const router = useRouter();
   const pathname = usePathname();
 
   function updateSort(nextSort: SortOrder) {
     const params = new URLSearchParams();
+    if (group) params.set("group", group);
     if (filter) params.set("filter", filter);
     if (nextSort !== "newest") params.set("sort", nextSort);
 
