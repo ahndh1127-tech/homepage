@@ -5,6 +5,7 @@ import { useState } from "react";
 import { categories } from "@/data/categories";
 import { formatPrice, products } from "@/data/products";
 import SiteHeader from "@/components/SiteHeader";
+import HomeHeroCarousel from "@/components/HomeHeroCarousel";
 import { siteConfig } from "@/config/site";
 
 const buyingGuides = [
@@ -126,22 +127,7 @@ export default function Home() {
     <main>
       <SiteHeader />
 
-      <section className="split-hero" aria-label="디알 건축자재 소개">
-        <div className="split-hero-text">
-          <p className="split-hero-badge">예림도어/몰딩 우수대리점</p>
-          <h1>{siteConfig.heroCopy}</h1>
-          <div className="split-hero-bottom">
-            <p className="split-hero-products">
-              도어 · 몰딩 · 인테리어 자재 · 목재 · 공구
-            </p>
-            <p className="split-hero-description">
-              공간을 완성하는 문과 몰딩부터 건축 현장에 필요한 자재까지,
-              믿을 수 있는 품질과 합리적인 상담을 제공합니다.
-              전문가의 경험을 바탕으로 목적에 맞는 자재를 함께 선택합니다.
-            </p>
-          </div>
-        </div>
-      </section>
+      <HomeHeroCarousel />
 
       <section className="section page-shell buying-guide-section" id="buying-guide">
         <div className="section-heading">
@@ -156,15 +142,15 @@ export default function Home() {
         <div className="buying-guide-grid">
           {buyingGuides.map((guide) => (
             <article className="buying-guide-card" key={guide.number}>
-              <div className="guide-card-top">
-                <span className="guide-icon">
-                  <GuideIcon name={guide.icon} />
-                </span>
-                <span className="guide-number">{guide.number}</span>
+              <span className="guide-icon">
+                <GuideIcon name={guide.icon} />
+              </span>
+              <div className="guide-copy">
+                <h3>{guide.title}</h3>
+                <strong>{guide.highlight}</strong>
+                <p>{guide.description}</p>
               </div>
-              <h3>{guide.title}</h3>
-              <strong>{guide.highlight}</strong>
-              <p>{guide.description}</p>
+              <span className="guide-number">{guide.number}</span>
             </article>
           ))}
         </div>
@@ -240,7 +226,7 @@ export default function Home() {
       </section>
 
       <section
-        className="section page-shell category-section scroll-mt-8"
+        className="section page-shell category-section scroll-mt-24"
         id="materials-section"
       >
         <div className="section-heading" id="categories">
@@ -256,24 +242,20 @@ export default function Home() {
           </Link>
         </div>
         <div className="category-grid">
-          {categories.map((category, index) => (
+          {categories.map((category) => (
             <Link
               className="category-card"
               href={`/category/${category.slug}`}
               key={category.shortName}
+              aria-label={`${category.name}: ${category.description}`}
             >
               <div
                 className="category-image"
                 style={{ backgroundImage: `url("${category.image}")` }}
-              >
-                <span>0{index + 1}</span>
-              </div>
+                aria-hidden="true"
+              />
               <div className="category-copy">
                 <h3>{category.name}</h3>
-                <p>{category.description}</p>
-                <span className="category-arrow">
-                  <ArrowIcon />
-                </span>
               </div>
             </Link>
           ))}
