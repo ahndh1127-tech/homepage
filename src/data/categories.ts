@@ -130,7 +130,12 @@ export type CategoryNavigationItem = {
   name: string;
   slug: string;
   items: CategoryMenuItem[];
-  filterGroups?: { name: string; slug: string; options: { name: string; slug: string }[] }[];
+  filterGroups?: {
+    name: string;
+    slug: string;
+    options: { name: string; slug: string }[];
+    showOnlyAll?: boolean;
+  }[];
 };
 
 export const FILTER_SLUGS = {
@@ -153,6 +158,12 @@ export const FILTER_SLUGS = {
     syntheticDeck: "synthetic-decking",
     decking: "decking",
     thermowood: "thermowood",
+    wpcDeck: "wpc-deck-materials",
+    deckWpc: "deck-wpc-materials",
+    syntheticDeckAccessories: "synthetic-deck-accessories",
+    naturalDeck: "natural-wood-deck",
+    thermowoodCladding: "lunawood-interior",
+    thermowoodDeck: "lunawood-deck",
   },
   plywood: {
     general: "standard-plywood",
@@ -167,7 +178,13 @@ export const FILTER_SLUGS = {
     osb: "osb-board",
     structuralDonghwa: "structural-donghwa-board",
     gypsumCement: "gypsum-cement-board",
+    gypsum: "gypsum-board",
+    cement: "cement-board",
+    cementPanels: "cement-board-panels",
     gypsumParts: "gypsum-board-accessories",
+    installationAccessories: "board-installation-accessories",
+    finishing: "board-finishing-materials",
+    tools: "board-installation-tools",
     zip: "zip-system",
   },
   timber: {
@@ -194,7 +211,7 @@ export const categoryNavigation: CategoryNavigationItem[] = [
       { name: "중목 구조재", slug: FILTER_SLUGS.structural.medium },
       { name: "공학목재", slug: FILTER_SLUGS.engineered.lumber },
       { name: "글루램", slug: FILTER_SLUGS.engineered.glulam },
-      { name: "패러램", slug: FILTER_SLUGS.engineered.paralam },
+      { name: "페러램", slug: FILTER_SLUGS.engineered.paralam },
       { name: "림보드", slug: FILTER_SLUGS.engineered.rimboard },
       { name: "방부목", slug: FILTER_SLUGS.wood.treated },
       { name: "합성데크재", slug: FILTER_SLUGS.wood.syntheticDeck },
@@ -219,19 +236,55 @@ export const categoryNavigation: CategoryNavigationItem[] = [
         options: [
           { name: "전체", slug: "" },
           { name: "글루램", slug: FILTER_SLUGS.engineered.glulam },
-          { name: "패러램", slug: FILTER_SLUGS.engineered.paralam },
+          { name: "페러램", slug: FILTER_SLUGS.engineered.paralam },
           { name: "림보드", slug: FILTER_SLUGS.engineered.rimboard },
         ],
       },
       {
-        name: "목재/데크",
+        name: "방부목",
         slug: "wood-deck",
         options: [
           { name: "전체", slug: "" },
           { name: "방부목", slug: FILTER_SLUGS.wood.treated },
-          { name: "합성데크재", slug: FILTER_SLUGS.wood.syntheticDeck },
-          { name: "데크재", slug: FILTER_SLUGS.wood.decking },
-          { name: "열처리목재", slug: FILTER_SLUGS.wood.thermowood },
+        ],
+      },
+      {
+        name: "합성데크",
+        slug: FILTER_SLUGS.wood.syntheticDeck,
+        showOnlyAll: true,
+        options: [
+          { name: "전체", slug: "" },
+          { name: "WPC 합성목재 데크재", slug: FILTER_SLUGS.wood.wpcDeck },
+          {
+            name: "합성데크 시공 부자재·클립",
+            slug: FILTER_SLUGS.wood.syntheticDeckAccessories,
+          },
+        ],
+      },
+      {
+        name: "데크",
+        slug: FILTER_SLUGS.wood.decking,
+        showOnlyAll: true,
+        options: [
+          { name: "전체", slug: "" },
+          { name: "WPC 합성목재 데크재·부자재", slug: FILTER_SLUGS.wood.deckWpc },
+          { name: "방부목·천연목재 데크재", slug: FILTER_SLUGS.wood.naturalDeck },
+        ],
+      },
+      {
+        name: "열처리 목재",
+        slug: FILTER_SLUGS.wood.thermowood,
+        showOnlyAll: true,
+        options: [
+          { name: "전체", slug: "" },
+          {
+            name: "루나우드 루바·인테리어 마감재",
+            slug: FILTER_SLUGS.wood.thermowoodCladding,
+          },
+          {
+            name: "루나우드 천연데크재",
+            slug: FILTER_SLUGS.wood.thermowoodDeck,
+          },
         ],
       },
     ],
@@ -249,13 +302,28 @@ export const categoryNavigation: CategoryNavigationItem[] = [
       { name: "낙엽송합판", slug: FILTER_SLUGS.plywood.larch },
       { name: "오쿠메합판", slug: FILTER_SLUGS.plywood.okoume },
       { name: "요꼬(오징어)합판", slug: FILTER_SLUGS.plywood.yokko },
-      { name: "OSB 보드", slug: FILTER_SLUGS.board.osb },
+      { name: "OSB 합판", slug: FILTER_SLUGS.board.osb },
       { name: "구조용보드(동화)", slug: FILTER_SLUGS.board.structuralDonghwa },
-      { name: "석고/시멘트보드", slug: FILTER_SLUGS.board.gypsumCement },
-      { name: "석고보드 부자재", slug: FILTER_SLUGS.board.gypsumParts },
+      { name: "시멘트보드", slug: FILTER_SLUGS.board.cement },
+      { name: "석고보드", slug: FILTER_SLUGS.board.gypsum },
+      { name: "피스 / 시공 부자재", slug: FILTER_SLUGS.board.installationAccessories },
+      { name: "마감재 / 테이프 / 퍼티", slug: FILTER_SLUGS.board.finishing },
+      { name: "공구", slug: FILTER_SLUGS.board.tools },
       { name: "ZIP 시스템", slug: FILTER_SLUGS.board.zip },
     ],
     filterGroups: [
+      {
+        name: "OSB 합판",
+        slug: FILTER_SLUGS.board.osb,
+        showOnlyAll: true,
+        options: [{ name: "전체", slug: "" }],
+      },
+      {
+        name: "ZIP 시스템",
+        slug: FILTER_SLUGS.board.zip,
+        showOnlyAll: true,
+        options: [{ name: "전체", slug: "" }],
+      },
       {
         name: "합판",
         slug: "plywood",
@@ -271,26 +339,22 @@ export const categoryNavigation: CategoryNavigationItem[] = [
         ],
       },
       {
-        name: "보드",
-        slug: "boards",
-        options: [
-          { name: "전체", slug: "" },
-          { name: "OSB 보드", slug: FILTER_SLUGS.board.osb },
-          { name: "구조용보드(동화)", slug: FILTER_SLUGS.board.structuralDonghwa },
-        ],
+        name: "구조용보드(동화)",
+        slug: FILTER_SLUGS.board.structuralDonghwa,
+        showOnlyAll: true,
+        options: [{ name: "전체", slug: "" }],
       },
       {
-        name: "석고/시멘트보드",
-        slug: FILTER_SLUGS.board.gypsumCement,
+        name: "시멘트보드",
+        slug: FILTER_SLUGS.board.cement,
         options: [
           { name: "전체", slug: "" },
-          { name: "석고보드 부자재", slug: FILTER_SLUGS.board.gypsumParts },
+          { name: "석고보드", slug: FILTER_SLUGS.board.gypsum },
+          { name: "시멘트보드", slug: FILTER_SLUGS.board.cementPanels },
+          { name: "피스 / 시공 부자재", slug: FILTER_SLUGS.board.installationAccessories },
+          { name: "마감재 / 테이프 / 퍼티", slug: FILTER_SLUGS.board.finishing },
+          { name: "공구 (T자 / 비트 / 대패)", slug: FILTER_SLUGS.board.tools },
         ],
-      },
-      {
-        name: "ZIP 시스템",
-        slug: FILTER_SLUGS.board.zip,
-        options: [{ name: "전체", slug: "" }, { name: "ZIP 시스템", slug: FILTER_SLUGS.board.zip }],
       },
     ],
   },

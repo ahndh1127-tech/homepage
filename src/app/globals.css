@@ -1489,7 +1489,12 @@ svg {
   transition: border-color 140ms ease, background 140ms ease, color 140ms ease;
 }
 
-.category-filter-chips a:hover,
+.category-filter-chips a:hover:not(.is-active) {
+  border-color: var(--green);
+  background: #fff;
+  color: #626c65;
+}
+
 .category-filter-chips a.is-active {
   border-color: var(--green);
   background: var(--green);

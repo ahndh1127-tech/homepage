@@ -5,6 +5,10 @@ export type Product = {
   slug: string;
   name: string;
   detail: string;
+  subcategoryName?: string;
+  subGroup?: string;
+  spec?: string;
+  sizeGroup?: string;
   price: number;
   vat: "포함" | "별도";
   unit: string;
@@ -57,6 +61,715 @@ function createDemoProduct(
   };
 }
 
+type StructuralProductInput = {
+  id: string;
+  name: string;
+  sizeGroup: string;
+  spec: string;
+  originFilter: string;
+  originName: string;
+};
+
+function createStructuralProduct({
+  id,
+  name,
+  sizeGroup,
+  spec,
+  originFilter,
+  originName,
+}: StructuralProductInput): Product {
+  return {
+    id,
+    slug: id,
+    name,
+    detail: `${sizeGroup} · ${spec}`,
+    subcategoryName: "구조재",
+    spec,
+    sizeGroup,
+    price: 35000,
+    vat: "별도",
+    unit: "개",
+    categorySlug: CATEGORY_SLUGS.woodDiy,
+    categoryName: "목재·DIY 재단",
+    summary: `${name} 상품입니다. 길이와 재단 가능 여부는 주문 전 확인해 주세요.`,
+    specs: [
+      { label: "규격", value: spec },
+      { label: "규격 분류", value: sizeGroup },
+      { label: "원산지", value: originName },
+      { label: "판매 단위", value: "개" },
+    ],
+    purchaseNotes: standardPurchaseNotes,
+    filterSlugs: [FILTER_SLUGS.structural.lumber, originFilter],
+    createdAt: "2026-12-24",
+    image:
+      "https://images.unsplash.com/photo-1530124566582-a618bc2615dc?auto=format&fit=crop&w=900&q=85",
+  };
+}
+
+const structuralProducts: Product[] = [
+  ...([
+    ["european-2x4-08", "유럽산 구조목 각재 2x4-8자 (38x89x2400mm) DIY 맞춤재단 CNC가공 목조주택 건축용 구조재", "2×4", "38x89x2400mm"],
+    ["european-2x4-09", "유럽산 구조재 2x4-9자 (38x89mm) 목조주택 건축용 구조목", "2×4", "38x89mm"],
+    ["european-2x4-10", "유럽산 구조재 2x4-10자 (38x89mm) 목조주택 건축용 구조목", "2×4", "38x89mm"],
+    ["european-2x4-12", "유럽산 구조목 각재 2x4-12자 (38x89x3600mm) DIY 맞춤재단 CNC가공 목조주택 건축용 구조재", "2×4", "38x89x3600mm"],
+    ["european-2x4-14", "유럽산 구조재 2x4-14자 (38x89x4200mm) 목조주택 건축용 구조목", "2×4", "38x89x4200mm"],
+    ["european-2x4-16", "유럽산 구조재 2x4-16자 (38x89x4800mm) DIY 맞춤재단 CNC가공 목조주택 건축용 구조목", "2×4", "38x89x4800mm"],
+    ["european-2x4-18", "유럽산 구조재 2x4-18자 (38x89x5400mm) DIY 맞춤재단 CNC가공 목조주택 건축용 구조목", "2×4", "38x89x5400mm"],
+    ["european-2x4-20", "유럽산 구조재 2x4-20자 (38x89mm) 목조주택 건축용 구조목", "2×4", "38x89mm"],
+    ["european-2x6-08", "유럽산 구조재 2x6-8자 (38x140x2400mm) DIY 맞춤재단 CNC가공 목조주택 건축용 구조목", "2×6", "38x140x2400mm"],
+    ["european-2x6-09", "유럽산 구조재 2x6-9자 (38x140mm) 목조주택 구조목 건축용", "2×6", "38x140mm"],
+    ["european-2x6-10", "유럽산 구조재 2x6-10자 (38x140mm) DIY 맞춤재단 CNC가공 목조주택 구조목 건축용", "2×6", "38x140mm"],
+    ["european-2x6-12", "유럽산 구조재 2x6-12자 (38x140x3600mm) 목조주택 건축용 구조목", "2×6", "38x140x3600mm"],
+    ["european-2x6-14", "유럽산 구조재 2x6-14자 (38x140x4200mm) 목조주택 건축용 구조목", "2×6", "38x140x4200mm"],
+    ["european-2x6-16", "유럽산 구조재 2x6-16자 (38x140x4800mm) DIY 맞춤재단 CNC가공 목조주택 건축용 구조목", "2×6", "38x140x4800mm"],
+    ["european-2x6-18", "유럽산 구조재 2x6-18자 (38x140mm) DIY 맞춤재단 CNC가공 목조주택 건축용 구조목", "2×6", "38x140mm"],
+    ["european-2x6-20", "유럽산 구조재 2x6-20자 (38x140mm) 목조주택 건축용 구조목", "2×6", "38x140mm"],
+    ["european-2x10-14", "유럽산 구조재 2x10-14자 (38x235mm) DIY 맞춤재단 CNC가공 목조주택 건축용 구조목", "2×10", "38x235mm"],
+    ["european-2x10-16", "유럽산 구조재 2x10-16자 (38x235mm) DIY 맞춤재단 CNC가공 목조주택 건축용 구조목", "2×10", "38x235mm"],
+    ["european-2x10-18", "유럽산 구조재 2x10-18자 (38x235mm) DIY 맞춤재단 CNC가공 목조주택 건축용 구조목", "2×10", "38x235mm"],
+    ["european-2x10-20", "유럽산 구조재 2x10-20자 (38x235mm) 목조주택 건축용 구조목", "2×10", "38x235mm"],
+    ["european-2x12-12", "유럽산 구조재 2x12-12자 (38x286x3600mm) DIY 맞춤재단 CNC가공 목조주택 건축용 구조목", "2×12", "38x286x3600mm"],
+    ["european-2x12-14", "유럽산 구조재 2x12-14자 (38x286mm) DIY 맞춤재단 CNC가공 목조주택 건축용 구조목", "2×12", "38x286mm"],
+    ["european-2x12-16", "유럽산 구조재 2x12-16자 (38x286x4800mm) DIY 맞춤재단 CNC가공 목조주택 건축용 구조목", "2×12", "38x286x4800mm"],
+    ["european-2x12-18", "유럽산 구조재 2x12-18자 (38x286x5400mm) DIY 맞춤재단 CNC가공 목조주택 건축용 구조목", "2×12", "38x286x5400mm"],
+    ["european-2x12-20", "유럽산 구조재 2x12-20자 (38x286mm) 목조주택 건축용 구조목", "2×12", "38x286mm"],
+  ] as const).map(([id, name, sizeGroup, spec]) =>
+    createStructuralProduct({
+      id,
+      name,
+      sizeGroup,
+      spec,
+      originFilter: FILTER_SLUGS.structural.european,
+      originName: "유럽산",
+    }),
+  ),
+  ...([
+    ["canadian-2x4-08", "캐나다산 구조재 2x4-8자 (38x89x2400mm) DIY 맞춤재단 CNC가공 목조주택 건축용 구조목", "2×4", "38x89x2400mm"],
+    ["canadian-2x4-10", "캐나다산 구조재 2x4-10자 (38x89x3000mm) DIY 맞춤재단 CNC가공 목조주택 건축용 구조목", "2×4", "38x89x3000mm"],
+    ["canadian-2x4-12", "캐나다산 구조재 2x4-12자 (38x89x3600mm) DIY 맞춤재단 CNC가공 목조주택 건축용 구조목", "2×4", "38x89x3600mm"],
+    ["canadian-2x4-14", "캐나다산 구조재 2x4-14자 (38x89x4200mm) 목조주택 건축용 구조목", "2×4", "38x89x4200mm"],
+    ["canadian-2x4-16", "캐나다산 구조재 2x4-16자 (38x89x4800mm) DIY 맞춤재단 CNC가공 목조주택 건축용 구조목", "2×4", "38x89x4800mm"],
+    ["canadian-2x4-18", "캐나다산 구조재 2x4-18자 (38x89x5400mm) DIY 맞춤재단 CNC가공 목조주택 건축용 구조목", "2×4", "38x89x5400mm"],
+    ["canadian-2x4-20", "캐나다산 구조재 2x4-20자 (38x89x6000mm) DIY 맞춤재단 CNC가공 목조주택 건축용 구조목", "2×4", "38x89x6000mm"],
+    ["canadian-2x6-08", "캐나다산 구조재 2x6-8자 (38x140x2400mm) DIY 맞춤재단 CNC가공 목조주택 건축용 구조목", "2×6", "38x140x2400mm"],
+    ["canadian-2x6-10", "캐나다산 구조재 2x6-10자 (38x140x3000mm) DIY 맞춤재단 CNC가공 목조주택 건축용 구조목", "2×6", "38x140x3000mm"],
+    ["canadian-2x6-12", "캐나다산 구조재 2x6-12자 (38x140x3600mm) DIY 맞춤재단 CNC가공 목조주택 건축용 구조목", "2×6", "38x140x3600mm"],
+    ["canadian-2x6-14", "캐나다산 구조재 2x6-14자 (38x140x4200mm) DIY 맞춤재단 CNC가공 목조주택 건축용 구조목", "2×6", "38x140x4200mm"],
+    ["canadian-2x6-16", "캐나다산 구조재 2x6-16자 (38x140x4800mm) DIY 맞춤재단 CNC가공 목조주택 건축용 구조목", "2×6", "38x140x4800mm"],
+    ["canadian-2x6-18", "캐나다산 구조재 2x6-18자 (38x140x5400mm) DIY 맞춤재단 CNC가공 목조주택 건축용 구조목", "2×6", "38x140x5400mm"],
+    ["canadian-2x6-20", "캐나다산 구조재 2x6-20자 (38x140x6000mm) DIY 맞춤재단 CNC가공 목조주택 건축용 구조목", "2×6", "38x140x6000mm"],
+    ["canadian-2x8-12", "캐나다산 구조재 2x8-12자 (38x184x3600mm) DIY 맞춤재단 CNC가공 목조주택 구조목 건축용", "2×8", "38x184x3600mm"],
+    ["canadian-2x8-14", "캐나다산 구조목 2x8-14자 (38x184x4200mm) 가구 DIY 맞춤재단", "2×8", "38x184x4200mm"],
+    ["canadian-2x8-16", "캐나다산 구조재 2x8-16자 (38x184x4800mm) DIY 맞춤재단 CNC가공 목조주택 건축용 구조목", "2×8", "38x184x4800mm"],
+    ["canadian-2x8-18", "캐나다산 구조재 2x8-18자 (38x184x5400mm) DIY 맞춤재단 CNC가공 목조주택 건축용 구조목", "2×8", "38x184x5400mm"],
+    ["canadian-2x8-20", "캐나다산 구조재 2x8-20자 (38x184x6000mm) DIY 맞춤재단 CNC가공 목조주택 구조목 건축용", "2×8", "38x184x6000mm"],
+    ["canadian-2x10-08", "캐나다산 구조재 2x10-08자 (38x235x2400mm) DIY 맞춤재단 CNC가공 목조주택 건축용 구조목", "2×10", "38x235x2400mm"],
+    ["canadian-2x10-12", "캐나다산 구조재 2x10-12자 (38x235x3600mm) DIY 맞춤재단 CNC가공 목조주택 건축용 구조목", "2×10", "38x235x3600mm"],
+    ["canadian-2x10-14", "캐나다산 구조재 2x10-14자 (38x235x4200mm) DIY 맞춤재단 CNC가공 목조주택 건축용 구조목", "2×10", "38x235x4200mm"],
+    ["canadian-2x10-16", "캐나다산 구조재 2x10-16자 (38x235x4800mm) 목조주택 건축용 구조목", "2×10", "38x235x4800mm"],
+    ["canadian-2x10-18", "캐나다산 구조재 2x10-18자 (38x235x5400mm) DIY 맞춤재단 CNC가공 목조주택 건축용 구조목", "2×10", "38x235x5400mm"],
+    ["canadian-2x10-20", "캐나다산 구조재 2x10-20자 (38x235x6000mm) DIY 맞춤재단 CNC가공 목조주택 건축용 구조목", "2×10", "38x235x6000mm"],
+    ["canadian-2x12-12", "캐나다산 구조재 2x12-12자 (38x286x3600mm) 목조주택 건축용 구조목", "2×12", "38x286x3600mm"],
+    ["canadian-2x12-14", "캐나다산 구조재 2x12-14자 (38x286x4200mm) DIY 맞춤재단 CNC가공 목조주택 건축용 구조목", "2×12", "38x286x4200mm"],
+    ["canadian-2x12-16", "캐나다산 구조재 2x12-16자 (38x286x4800mm) 목조주택 건축용 구조목", "2×12", "38x286x4800mm"],
+    ["canadian-2x12-18", "캐나다산 구조재 2x12-18자 (38x286mm) DIY 맞춤재단 CNC가공 목조주택 건축용 구조목", "2×12", "38x286mm"],
+    ["canadian-2x12-20", "캐나다산 구조재 2x12-20자 (38x286x6000mm) DIY 맞춤재단 CNC가공 목조주택 건축용 구조목", "2×12", "38x286x6000mm"],
+  ] as const).map(([id, name, sizeGroup, spec]) =>
+    createStructuralProduct({
+      id,
+      name,
+      sizeGroup,
+      spec,
+      originFilter: FILTER_SLUGS.structural.canadian,
+      originName: "캐나다산",
+    }),
+  ),
+  ...([
+    ["north-american-2x10-20", "북미산 구조재 2x10 -20자 (38x235x6000mm) DIY 맞춤재단 CNC가공 목조주택 구조목 건축용", "2×10", "38x235x6000mm"],
+    ["north-american-2x12-18", "북미산 구조재 2x12 -18자 (38x286x5400mm) DIY 맞춤재단 CNC가공 목조주택 구조목 건축용", "2×12", "38x286x5400mm"],
+    ["north-american-2x12-20", "북미산 구조재 2x12 -20자 (38x286x6000mm) DIY 맞춤재단 CNC가공 목조주택 구조목 건축용", "2×12", "38x286x6000mm"],
+  ] as const).map(([id, name, sizeGroup, spec]) =>
+    createStructuralProduct({
+      id,
+      name,
+      sizeGroup,
+      spec,
+      originFilter: FILTER_SLUGS.structural.northAmerican,
+      originName: "북미산",
+    }),
+  ),
+  ...([
+    ["medium-il-j-grade-3660", "IL J-Grade 중목 구조재 간주 (38x105x3660mm) DIY 각재 CNC가공", "간주", "38x105x3660mm"],
+    ["medium-il-j-grade-2985", "IL J-Grade 중목 구조재 간주 (38x105x2985mm) DIY 각재 CNC가공", "간주", "38x105x2985mm"],
+  ] as const).map(([id, name, sizeGroup, spec]) =>
+    createStructuralProduct({
+      id,
+      name,
+      sizeGroup,
+      spec,
+      originFilter: FILTER_SLUGS.structural.medium,
+      originName: "IL J-Grade",
+    }),
+  ),
+];
+
+type CategorizedWoodProductInput = {
+  id: string;
+  name: string;
+  subcategoryName: string;
+  subGroup: string;
+  spec: string;
+  filterGroup: string;
+  filterSlug: string;
+  additionalFilterSlugs?: readonly string[];
+};
+
+function createCategorizedWoodProduct({
+  id,
+  name,
+  subcategoryName,
+  subGroup,
+  spec,
+  filterGroup,
+  filterSlug,
+  additionalFilterSlugs = [],
+}: CategorizedWoodProductInput): Product {
+  const isPack = spec.includes("/단");
+  return {
+    id,
+    slug: id,
+    name,
+    detail: spec,
+    subcategoryName,
+    subGroup,
+    spec,
+    price: 35000,
+    vat: "별도",
+    unit: isPack ? "단" : "개",
+    categorySlug: CATEGORY_SLUGS.woodDiy,
+    categoryName: "목재·DIY 재단",
+    summary: `${name} 상품입니다. 규격 및 재단 가능 여부는 주문 전 확인해 주세요.`,
+    specs: [
+      { label: "중분류", value: subcategoryName },
+      { label: "세부 유형", value: subGroup },
+      { label: "규격", value: spec },
+      { label: "판매 단위", value: isPack ? "단" : "개" },
+    ],
+    purchaseNotes: standardPurchaseNotes,
+    filterSlugs: [filterGroup, filterSlug, ...additionalFilterSlugs],
+    createdAt: "2026-12-24",
+    image:
+      "https://images.unsplash.com/photo-1530124566582-a618bc2615dc?auto=format&fit=crop&w=900&q=85",
+  };
+}
+
+const engineeredProducts: Product[] = [
+  ...([
+    ["glulam-120x120-11700", "공학목재 구조빔 글루램 120x120x11700mm 건축용 집성보", "120x120x11700mm"],
+    ["glulam-120x180-11700", "공학목재 구조빔 글루램 120x180x11700mm 건축용 집성보", "120x180x11700mm"],
+    ["glulam-120x210-11700", "공학목재 구조빔 글루램 120x210x11700mm 건축용 집성보", "120x210x11700mm"],
+    ["glulam-120x240-11700", "공학목재 구조빔 글루램 120x240x11700mm 건축용 집성보", "120x240x11700mm"],
+    ["glulam-120x270-11700", "공학목재 구조빔 글루램 120x270x11700mm 건축용 집성보", "120x270x11700mm"],
+    ["glulam-120x300-11700", "공학목재 구조빔 글루램 120x300x11700mm 건축용 집성보", "120x300x11700mm"],
+    ["glulam-140x240-7200", "공학목재 구조빔 글루램 140x240x7200mm 건축용 집성보", "140x240x7200mm"],
+    ["glulam-140x240-11700", "공학목재 구조빔 글루램 140x240x11700mm 건축용 집성보", "140x240x11700mm"],
+    ["glulam-140x300-7200", "공학목재 구조빔 글루램 140x300x7200mm 건축용 집성보", "140x300x7200mm"],
+    ["glulam-140x300-11700", "공학목재 구조빔 글루램 140x300x11700mm 건축용 집성보", "140x300x11700mm"],
+    ["glulam-140x400-11700", "공학목재 구조빔 글루램 140x400x11700mm 건축용 집성보", "140x400x11700mm"],
+    ["glulam-120x150-11700", "공학목재 구조빔 글루램 120x150x11700mm 건축용 집성보", "120x150x11700mm"],
+  ] as const).map(([id, name, spec]) =>
+    createCategorizedWoodProduct({
+      id,
+      name,
+      subcategoryName: "공학목재",
+      subGroup: "글루램",
+      spec,
+      filterGroup: FILTER_SLUGS.engineered.lumber,
+      filterSlug: FILTER_SLUGS.engineered.glulam,
+    }),
+  ),
+  ...([
+    ["paralam-89x302-7320", "웨어하우저 공학목재 페러램빔 PSL 89x302x7320mm 구조용", "89x302x7320mm"],
+    ["paralam-89x241-7320", "웨어하우저 공학목재 페러램빔 PSL 89x241x7320mm 구조용", "89x241x7320mm"],
+    ["paralam-board-12t", "페러램 PSL 보드 12T (10개/단)", "12T · 10개/단"],
+    ["paralam-89x241-11890", "웨어하우저 공학목재 페러램빔 PSL 89x241x11890mm 구조용", "89x241x11890mm"],
+    ["paralam-89x302-11890", "웨어하우저 공학목재 페러램빔 PSL 89x302x11890mm 구조용", "89x302x11890mm"],
+    ["paralam-133x241-7320", "웨어하우저 공학목재 페러램빔 PSL 133x241x7320mm 구조용", "133x241x7320mm"],
+    ["paralam-133x241-11890", "웨어하우저 공학목재 페러램빔 PSL 133x241x11890mm 구조용", "133x241x11890mm"],
+    ["paralam-133x302-7320", "웨어하우저 공학목재 페러램빔 PSL 133x302x7320mm 구조용", "133x302x7320mm"],
+    ["paralam-133x302-11890", "웨어하우저 공학목재 페러램빔 PSL 133x302x11890mm 구조용", "133x302x11890mm"],
+    ["paralam-board-9t", "페러램 PSL 보드 9T (10개/단)", "9T · 10개/단"],
+  ] as const).map(([id, name, spec]) =>
+    createCategorizedWoodProduct({
+      id,
+      name,
+      subcategoryName: "공학목재",
+      subGroup: "페러램",
+      spec,
+      filterGroup: FILTER_SLUGS.engineered.lumber,
+      filterSlug: FILTER_SLUGS.engineered.paralam,
+    }),
+  ),
+  ...([
+    ["rimboard-lsl-30x302-4873", "림보드 LSL 공학목재 30x302x4873mm 구조용", "30x302x4873mm"],
+    ["rimboard-lsl-32x241-4873", "림보드 LSL 공학목재 32x241x4873mm 구조용", "32x241x4873mm"],
+  ] as const).map(([id, name, spec]) =>
+    createCategorizedWoodProduct({
+      id,
+      name,
+      subcategoryName: "공학목재",
+      subGroup: "림보드",
+      spec,
+      filterGroup: FILTER_SLUGS.engineered.lumber,
+      filterSlug: FILTER_SLUGS.engineered.rimboard,
+    }),
+  ),
+];
+
+const treatedProducts: Product[] = [
+  ...([
+    ["treated-square-12ft-size-options", "ACQ H3등급 방부목 12자 각재 2x2~2x12 규격선택 외부용 DIY 맞춤재단 CNC가공", "방부목 각재·구조재", "12자 · 2x2~2x12 규격선택"],
+    ["treated-square-2x2-12ft-six-pack", "ACQ H3등급 방부목 각재 2x2~12자 (38x38mm 6개/단) 외부용 구조재 DIY 맞춤재단 CNC가공", "방부목 각재·구조재", "2x2~12자 · 38x38mm · 6개/단"],
+    ["treated-2x6-12ft", "[ACQ H3등급] 방부목 2x6-12자 (38x140mm) DIY 맞춤재단 CNC가공", "방부목 각재·구조재", "2x6-12자 · 38x140mm"],
+    ["treated-2x6-16ft", "ACQ H3등급 방부목 각재 2x6-16자 (38x140mm) DIY 맞춤재단 CNC가공", "방부목 각재·구조재", "2x6-16자 · 38x140mm"],
+    ["treated-square-4x4-4x6-options", "ACQ H3등급 방부목 각재 4x4 / 4x6 규격선택 외부용 DIY 맞춤재단 CNC가공", "방부목 각재·구조재", "4x4 / 4x6 규격선택"],
+    ["treated-clover-5x5-12ft", "[ACQ 크로바] 방부목 5x5-12자 (120x120mm) DIY 맞춤재단 CNC가공", "방부목 각재·구조재", "5x5-12자 · 120x120mm"],
+    ["treated-clover-6x6-12ft", "ACQ 크로바 방부목 6x6-12자 (143x143mm) DIY 맞춤재단 CNC가공", "방부목 각재·구조재", "6x6-12자 · 143x143mm"],
+    ["treated-h3-2x4-12ft", "[ACQ H3등급] 방부목 2*4-12'", "방부목 각재·구조재", "2*4-12'"],
+    ["treated-deck-15x95x3600", "ACQ H3등급 방부목 데크재 15Tx95x3600mm 외부용 야외 목재 DIY 맞춤재단", "방부목 데크재", "15Tx95x3600mm", [FILTER_SLUGS.wood.decking, FILTER_SLUGS.wood.naturalDeck]],
+    ["treated-deck-21x120x3600", "ACQ H3등급 방부목 데크재 21Tx120x3600mm 외부용 야외 목재 DIY 맞춤재단", "방부목 데크재", "21Tx120x3600mm", [FILTER_SLUGS.wood.decking, FILTER_SLUGS.wood.naturalDeck]],
+    ["treated-deck-25x140x3600", "ACQ H3등급 방부목 데크재 25Tx140x3600mm 외부용 야외 목재 DIY 맞춤재단", "방부목 데크재", "25Tx140x3600mm", [FILTER_SLUGS.wood.decking, FILTER_SLUGS.wood.naturalDeck]],
+    ["treated-rainscreen-15t-20-pack", "ACQ H3등급 레인스크린 방부 쫄대 15T 20개입 DIY 맞춤재단 CNC가공 외벽 동기층 자재", "레인스크린 쫄대·사이딩", "15T · 20개입"],
+    ["treated-rainscreen-15t-15-pack", "ACQ H3등급 레인스크린 방부 쫄대 15T 15개입 DIY 맞춤재단 CNC가공 외벽 동기층 자재", "레인스크린 쫄대·사이딩", "15T · 15개입"],
+    ["treated-channel-siding-17t", "17T DIY 맞춤재단 CNC가공 외벽 히부 구조재", "방부 찬넬 사이딩", "17T"],
+    ["treated-custom-h3-h4", "[H3,H4등급] 방부목 주문제작 원형 사각 가공 가능 DIY 맞춤재단 CNC가공", "주문제작 방부목", "H3/H4 등급 · 원형/사각 주문제작"],
+  ] as const).map(([id, name, subGroup, spec, additionalFilterSlugs]) =>
+    createCategorizedWoodProduct({
+      id,
+      name,
+      subcategoryName: "목재/데크",
+      subGroup,
+      spec,
+      filterGroup: "wood-deck",
+      filterSlug: FILTER_SLUGS.wood.treated,
+      additionalFilterSlugs,
+    }),
+  ),
+];
+
+const syntheticAndDeckProducts: Product[] = [
+  ...([
+    ["synthetic-kdeck-solid-20t", "WPC 합성목재 데크 K-DECK 솔리드 20T", "WPC 합성목재 데크재", "K-DECK 솔리드 · 20T", FILTER_SLUGS.wood.wpcDeck, true],
+    ["synthetic-kdeck-hollow-25t", "WPC 합성목재 데크 K-DECK 중공형 25T", "WPC 합성목재 데크재", "K-DECK 중공형 · 25T", FILTER_SLUGS.wood.wpcDeck, true],
+    ["synthetic-kdeck-angle-coverboard", "WPC 합성목재 데크 K-DECK ㄱ자 커버보드", "WPC 합성목재 데크재", "K-DECK ㄱ자 커버보드", FILTER_SLUGS.wood.wpcDeck, true],
+    ["synthetic-kdeck-coverboard", "WPC 합성목재 데크 K-DECK 커버보드", "WPC 합성목재 데크재", "K-DECK 커버보드", FILTER_SLUGS.wood.wpcDeck, true],
+    ["synthetic-deck-foam", "합성데크 전용 발포폼 데크 시공 부자재", "합성데크 시공 부자재·클립", "발포폼 데크 시공 부자재", FILTER_SLUGS.wood.syntheticDeckAccessories, false],
+    ["synthetic-kdeck-start-clip", "합성목재 데크 스타트 클립 K-DECK", "합성데크 시공 부자재·클립", "K-DECK 스타트 클립", FILTER_SLUGS.wood.syntheticDeckAccessories, true],
+    ["synthetic-kdeck-connecting-clip", "합성목재 데크 연결 클립 K-DECK", "합성데크 시공 부자재·클립", "K-DECK 연결 클립", FILTER_SLUGS.wood.syntheticDeckAccessories, true],
+  ] as const).map(([id, name, subGroup, spec, syntheticFilter, alsoDeck]) =>
+    createCategorizedWoodProduct({
+      id,
+      name,
+      subcategoryName: "합성데크",
+      subGroup,
+      spec,
+      filterGroup: FILTER_SLUGS.wood.syntheticDeck,
+      filterSlug: syntheticFilter,
+      additionalFilterSlugs: alsoDeck
+        ? [FILTER_SLUGS.wood.decking, FILTER_SLUGS.wood.deckWpc]
+        : [],
+    }),
+  ),
+  ...([
+    ["deck-bangkirai-19x90x3900", "방킬라이 데크재 19T 19x90x3900mm 외부용", "방킬라이 데크재", "19T · 19x90x3900mm"],
+    ["deck-merbau-19t", "멀바우 데크재 19T", "멀바우 데크재", "19T"],
+    ["deck-momala-19t", "모말라 데크재 19T", "모말라 데크재", "19T"],
+    ["deck-qring-19t", "큐링 데크재 19T", "큐링 데크재", "19T"],
+    ["deck-ipe-19t", "이페 데크재 19T", "이페 데크재", "19T"],
+    ["deck-kumea-19t", "꾸메아 데크재 19T 외부용 하드우드", "꾸메아 데크재", "19T"],
+    ["deck-kampas-19t", "캠파스 데크재 19T", "캠파스 데크재", "19T"],
+    ["deck-red-cedar-27t", "적삼목 유절 데크재 S4S 민자 27T 외부용", "적삼목 데크재", "S4S 민자 · 27T"],
+    ["deck-siberian-larch-21t", "시베리안 라취데크 21T", "라취 데크재", "21T"],
+  ] as const).map(([id, name, subGroup, spec]) =>
+    createCategorizedWoodProduct({
+      id,
+      name,
+      subcategoryName: "데크",
+      subGroup,
+      spec,
+      filterGroup: FILTER_SLUGS.wood.decking,
+      filterSlug: FILTER_SLUGS.wood.naturalDeck,
+    }),
+  ),
+  ...([
+    ["deck-lunawood-95", "루나우드 천연데크재 95 (5장/단)", "루나우드 천연데크재", "95 · 5장/단"],
+    ["deck-lunawood-120", "루나우드 천연데크재 120 (5장/단)", "루나우드 천연데크재", "120 · 5장/단"],
+  ] as const).map(([id, name, subGroup, spec]) =>
+    createCategorizedWoodProduct({
+      id,
+      name,
+      subcategoryName: "데크",
+      subGroup,
+      spec,
+      filterGroup: FILTER_SLUGS.wood.decking,
+      filterSlug: FILTER_SLUGS.wood.naturalDeck,
+      additionalFilterSlugs: [
+        FILTER_SLUGS.wood.thermowood,
+        FILTER_SLUGS.wood.thermowoodDeck,
+      ],
+    }),
+  ),
+];
+
+const thermowoodProducts: Product[] = [
+  ...([
+    ["lunawood-venetian-cladding", "루나우드 베네시안 루바 인테리어 마감재 5장입", "베네시안 루바", "5장입"],
+    ["lunawood-venetian3-cladding", "루나우드 베네시안3 루바 인테리어 마감재 5장입", "베네시안3 루바", "5장입"],
+    ["lunawood-u-groove-tongue-groove", "[루나우드] 루바 U형 T&G (5장/단)", "루바 U형 T&G", "5장/단"],
+    ["lunawood-brushed-v-groove-tongue-groove", "[루나우드] 브러쉬 루바 V형 T&G (8장/단)", "브러쉬 루바 V형 T&G", "8장/단"],
+    ["lunawood-v-groove-tongue-groove", "[루나우드] 루바 V형 T&G (8장/단)", "루바 V형 T&G", "8장/단"],
+  ] as const).map(([id, name, subGroup, spec]) =>
+    createCategorizedWoodProduct({
+      id,
+      name,
+      subcategoryName: "열처리 목재",
+      subGroup,
+      spec,
+      filterGroup: FILTER_SLUGS.wood.thermowood,
+      filterSlug: FILTER_SLUGS.wood.thermowoodCladding,
+    }),
+  ),
+];
+
+type PlywoodProductInput = {
+  id: string;
+  name: string;
+  section: string;
+  subGroup: string;
+  spec: string;
+  groupSlug: string;
+  filterSlug?: string;
+  additionalFilterSlugs?: readonly string[];
+  unit?: string;
+};
+
+function createPlywoodProduct({
+  id,
+  name,
+  section,
+  subGroup,
+  spec,
+  groupSlug,
+  filterSlug,
+  additionalFilterSlugs = [],
+  unit = "장",
+}: PlywoodProductInput): Product {
+  return {
+    id,
+    slug: id,
+    name,
+    detail: spec,
+    subcategoryName: section,
+    subGroup,
+    spec,
+    price: 35000,
+    vat: "별도",
+    unit,
+    categorySlug: CATEGORY_SLUGS.plywoodBoard,
+    categoryName: "합판/보드",
+    summary: `${name} 상품입니다. 용도와 규격을 확인해 주세요.`,
+    specs: [
+      { label: "중분류", value: section },
+      { label: "세부 유형", value: subGroup },
+      { label: "규격", value: spec },
+      { label: "판매 단위", value: unit },
+    ],
+    purchaseNotes: standardPurchaseNotes,
+    filterSlugs: [
+      groupSlug,
+      ...(filterSlug ? [filterSlug] : []),
+      ...additionalFilterSlugs,
+    ],
+    createdAt: "2026-12-24",
+    image:
+      "https://images.unsplash.com/photo-1513467655676-561b7d489a88?auto=format&fit=crop&w=900&q=85",
+  };
+}
+
+const osbProducts: Product[] = [
+  ...([
+    ["osb-board", "캐나다 OSB 합판 11.1T 1220×2440mm 목조주택 건축 구조용", "11.1T · 1220×2440mm"],
+    ["osb-malaysia-11t", "말레이시아산 OSB 합판 11T 1220×2440mm 구조용", "11T · 1220×2440mm"],
+    ["osb-donghwa-ssb-11-1t", "동화 구조용 보드 SSB 합판 11.1T (11.1x1220x2440mm)", "11.1T · 1220x2440mm", [FILTER_SLUGS.board.structuralDonghwa]],
+    ["osb-donghwa-wsb", "[동화] 방수구조용 보드 WSB 합판 (11.1Tx1220x2440mm)", "11.1T · 1220x2440mm", [FILTER_SLUGS.board.structuralDonghwa]],
+    ["osb-donghwa-fsb-18t-tng", "동화 구조용 보드 FSB T&G 바닥용 18Tx1220x2440mm", "18T · 1220x2440mm", [FILTER_SLUGS.board.structuralDonghwa]],
+    ["osb-canada-tng-18-3t", "캐나다산 OSB 합판 T&G 18.3Tx1220x2440mm 구조용 바닥재", "18.3T · 1220x2440mm"],
+    ["osb-malaysia-tng-18-3t", "말레이시아산 OSB 합판 T&G 18.3Tx1220x2440mm 구조용", "18.3T · 1220x2440mm"],
+    ["osb-brazil-tng-18-3t", "브라질산 OSB 합판 T&G 18.3T 1220×2440mm 목조주택 바닥 구조용", "18.3T · 1220×2440mm"],
+    ["osb-malaysia-8t", "말레이시아산 OSB 합판 8Tx1220x2440mm 건축 구조용", "8T · 1220x2440mm"],
+    ["osb-donghwa-csb-9t", "동화 구조용 보드 CSB 합판 9Tx1220x2440mm 건축 내장재 마감용", "9T · 1220x2440mm", [FILTER_SLUGS.board.structuralDonghwa]],
+    ["osb-lp-weatherlogic-11-1t", "LP 웨더로직 OSB합판 11.1T 1220x2440mm 외벽용 방수 구조보드", "11.1T · 1220x2440mm"],
+    ["osb-lp-techshield-11-1t", "LP 테크쉴드 OSB 휠레산 11.1x1220x2440mm 방열 지붕용 구조보드", "11.1x1220x2440mm"],
+  ] as const).map(([id, name, spec, additionalFilterSlugs]) =>
+    createPlywoodProduct({
+      id,
+      name,
+      section: "OSB 합판",
+      subGroup: "OSB 합판",
+      spec,
+      groupSlug: FILTER_SLUGS.board.osb,
+      additionalFilterSlugs,
+    }),
+  ),
+];
+
+const zipSystemProducts: Product[] = [
+  ...([
+    ["zip-system", "ZIP System 집시스템 구조용 패널 11.1mm", "11.1mm", "장"],
+    ["zip-system-panel-12-7mm", "ZIP System 집시스템 구조용 패널 12.7mm", "12.7mm", "장"],
+    ["zip-system-advantech-panel-18-3mm", "집시스템 어드반텍 구조용 패널 18.3mm", "18.3mm", "장"],
+    ["zip-system-waterproof-tape-95mm", "ZIP System 집시스템 방수 기밀 테이프 95mm", "폭 95mm", "롤"],
+    ["zip-system-waterproof-tape-152mm", "ZIP System 집시스템 방수 기밀 테이프 152mm", "폭 152mm", "롤"],
+    ["zip-system-stretch-tape", "집시스템 스트레치 기밀 테이프", "규격별 문의", "롤"],
+    ["zip-system-tape-gun-roller-kit", "집시스템 테이프건 키트 시공용 롤러", "테이프건 · 시공용 롤러 키트", "세트"],
+    ["zip-system-tape-gun-kit", "집시스템 전용 테이프 건 키트", "전용 테이프 건 키트", "세트"],
+  ] as const).map(([id, name, spec, unit]) =>
+    createPlywoodProduct({
+      id,
+      name,
+      section: "ZIP 시스템",
+      subGroup: "ZIP 시스템",
+      spec,
+      groupSlug: FILTER_SLUGS.board.zip,
+      unit,
+    }),
+  ),
+];
+
+const plywoodProducts: Product[] = [
+  ...([
+    ["general-plywood", "E1등급 일반합판 2.7Tx1220x2440mm", "2.7T · 1220x2440mm"],
+    ["general-plywood-4-8t", "E1등급 일반합판 4.8Tx1220x2440mm", "4.8T · 1220x2440mm"],
+    ["general-plywood-8-5t", "E1등급 일반합판 8.5Tx1220x2440mm", "8.5T · 1220x2440mm"],
+    ["general-plywood-11-5t", "E1등급 일반합판 11.5Tx1220x2440mm", "11.5T · 1220x2440mm"],
+    ["general-plywood-14-5t", "E1등급 일반합판 14.5Tx1220x2440mm", "14.5T · 1220x2440mm"],
+  ] as const).map(([id, name, spec]) =>
+    createPlywoodProduct({
+      id,
+      name,
+      section: "합판",
+      subGroup: "일반합판",
+      spec,
+      groupSlug: "plywood",
+      filterSlug: FILTER_SLUGS.plywood.general,
+    }),
+  ),
+  ...([
+    ["waterproof-plywood", "태고합판 12(11.5)T 1220x2440mm DIY 맞춤재단", "12(11.5)T · 1220x2440mm"],
+    ["waterproof-plywood-roofone-12t", "구조용 루프원 합판 12Tx1220x2440mm 지붕·벽체용", "12T · 1220x2440mm"],
+    ["waterproof-plywood-cp-12-18t", "CP합판 구조용 내수·방수 합판 12T 18T", "12T · 18T"],
+  ] as const).map(([id, name, spec]) =>
+    createPlywoodProduct({
+      id,
+      name,
+      section: "합판",
+      subGroup: "방수(내수)합판",
+      spec,
+      groupSlug: "plywood",
+      filterSlug: FILTER_SLUGS.plywood.waterproof,
+    }),
+  ),
+  ...([
+    ["birch-long-grain-4t", "자작나무합판 Long Grain 4Tx1200x2400mm", "4T · 1200x2400mm"],
+    ["birch-long-grain-6t", "자작나무합판 Long Grain 6Tx1200x2400mm", "6T · 1200x2400mm"],
+    ["birch-long-grain-9t", "자작나무합판 Long Grain 9Tx1200x2400mm", "9T · 1200x2400mm"],
+    ["birch-long-grain-15t", "자작나무합판 Long Grain 15Tx1200x2400mm", "15T · 1200x2400mm"],
+    ["birch-long-grain-18t", "자작나무합판 Long Grain 18Tx1200x2400mm", "18T · 1200x2400mm"],
+    ["birch-long-grain-21t", "자작나무합판 Long Grain 21Tx1200x2400mm", "21T · 1200x2400mm"],
+    ["birch-long-grain-24t", "자작나무합판 Long Grain 24Tx1200x2400mm", "24T · 1200x2400mm"],
+    ["birch-long-grain-30t", "자작나무합판 Long Grain 30Tx1200×2400mm", "30T · 1200×2400mm"],
+  ] as const).map(([id, name, spec]) =>
+    createPlywoodProduct({
+      id,
+      name,
+      section: "합판",
+      subGroup: "자작합판",
+      spec,
+      groupSlug: "plywood",
+      filterSlug: FILTER_SLUGS.plywood.birch,
+    }),
+  ),
+  ...([
+    ["arauco-plywood", "아라우코 합판 S2S 샌딩 9Tx1220x2440mm", "9T · 1220x2440mm"],
+    ["arauco-s2s-12t", "아라우코 합판 S2S 샌딩 12x1220x2440mm", "12T · 1220x2440mm"],
+    ["arauco-s2s-15t", "아라우코 합판 S2S 샌딩 15x1220x2440mm", "15T · 1220x2440mm"],
+    ["arauco-r-rough-12t", "아라우코 합판 R 러프 12x1220x2440mm", "12T · 1220x2440mm"],
+    ["arauco-bc-rough-tmp-4in-12t", "아라우코 합판 BC 러프 TMP 4인치 12Tx1220x2440mm", "12T · 1220x2440mm"],
+    ["arauco-bc-rough-tmp-4in-15t", "아라우코 합판 BC 러프 TMP 4인치 15Tx1220x2440mm", "15T · 1220x2440mm"],
+    ["arauco-bc-rough-tmp-8in-15t", "아라우코 합판 BC 러프 TMP 8인치 15Tx1220x2440mm", "15T · 1220x2440mm"],
+  ] as const).map(([id, name, spec]) =>
+    createPlywoodProduct({
+      id,
+      name,
+      section: "합판",
+      subGroup: "아라우코합판",
+      spec,
+      groupSlug: "plywood",
+      filterSlug: FILTER_SLUGS.plywood.arauco,
+    }),
+  ),
+  ...([
+    ["larch-plywood", "라취 낙엽송 엠보합판 4.8Tx1220x2440mm", "4.8T · 1220x2440mm"],
+    ["larch-embossed-7-5t", "라취 낙엽송 엠보합판 7.5Tx1220x2440mm 건축용", "7.5T · 1220x2440mm"],
+    ["larch-embossed-11-5t", "라취 낙엽송 엠보합판 11.5Tx1220x2440mm", "11.5T · 1220x2440mm"],
+    ["larch-embossed-14-5t", "라취 낙엽송 엠보합판 14.5Tx1220x2440mm", "14.5T · 1220x2440mm"],
+    ["larch-embossed-18t", "라취 낙엽송 엠보합판 18T 1220×2440mm 건축용", "18T · 1220×2440mm"],
+  ] as const).map(([id, name, spec]) =>
+    createPlywoodProduct({
+      id,
+      name,
+      section: "합판",
+      subGroup: "낙엽송합판",
+      spec,
+      groupSlug: "plywood",
+      filterSlug: FILTER_SLUGS.plywood.larch,
+    }),
+  ),
+  ...([
+    ["okoume-plywood", "오쿠메 합판 17.5T 1220x2440mm FSC 가구 인테리어 목공용", "17.5T · 1220x2440mm"],
+    ["okoume-plywood-14-5t", "오쿠메 합판 14.5T 1220x2440mm FSC 친환경 가구 인테리어 목공용", "14.5T · 1220x2440mm"],
+    ["okoume-plywood-11-5t", "오쿠메 합판 11.5T 1220x2440mm 가구 인테리어 목공", "11.5T · 1220x2440mm"],
+    ["okoume-plywood-8-5t", "오쿠메 합판 8.5T 1220x2440mm SE0 FSC 친환경 인테리어 가구 목공", "8.5T · 1220x2440mm"],
+    ["okoume-plywood-4-8t", "오쿠메 합판 4.8T 1220x2440mm SE0 FSC 가구 인테리어 목공", "4.8T · 1220x2440mm"],
+  ] as const).map(([id, name, spec]) =>
+    createPlywoodProduct({
+      id,
+      name,
+      section: "합판",
+      subGroup: "오쿠메합판",
+      spec,
+      groupSlug: "plywood",
+      filterSlug: FILTER_SLUGS.plywood.okoume,
+    }),
+  ),
+  createPlywoodProduct({
+    id: "yokko-plywood",
+    name: "요꼬 오징어합판 4Tx1220x2440mm 휘어지는 곡면 가구 인테리어 마감용",
+    section: "합판",
+    subGroup: "요꼬(오징어)합판",
+    spec: "4T · 1220x2440mm",
+    groupSlug: "plywood",
+    filterSlug: FILTER_SLUGS.plywood.yokko,
+  }),
+];
+
+const gypsumProducts: Product[] = [
+  ...([
+    ["gypsum-cement-board", "크나우프 평보드 천연 석고보드 12.5T 1220×2440mm 건축 내장재용", "12.5T · 1220×2440mm"],
+    ["gypsum-usg-wood32-9-5t", "USG 목조주택 전용 석고보드 우드32 9.5T 813×2440mm", "9.5T · 813×2440mm"],
+    ["gypsum-general-9-5t-900x1800", "일반 석고보드 9.5Tx900x1800mm 건축 내장 판재", "9.5T · 900x1800mm"],
+    ["gypsum-knauf-moisture-9-5t-900x1800", "크나우프 방수석고보드 9.5Tx900x1800mm 건축 습식공간 내장용", "9.5T · 900x1800mm"],
+    ["gypsum-tapered-12-5t", "테파드 일반 석고보드 12.5T 1220×2440mm 건축 내장재", "12.5T · 1220×2440mm"],
+    ["gypsum-gp-toughrock-12-7t", "GP 터프락 실내용 천연 석고보드 12.7T 1219×2438mm", "12.7T · 1219×2438mm"],
+    ["gypsum-knauf-general-9-5t-900x1800", "크나우프 일반석고보드 9.5T 900x1800mm 벽체 천장용", "9.5T · 900x1800mm"],
+    ["gypsum-knauf-moisture-9-5t-900x2400", "크나우프 방수석고보드 9.5x900x2400mm 건축 습식공간 내장용", "9.5T · 900x2400mm"],
+    ["gypsum-tapered-moisture-12-5t", "테파드 방수 석고보드 12.5T 1220×2440mm 습식공간 내장용", "12.5T · 1220×2440mm"],
+    ["gypsum-gp-densshield-12-7t", "GP 덴스쉴드 고강도 방수 석고보드 욕실용 12.7Tx1220x2440mm", "12.7T · 1220x2440mm"],
+  ] as const).map(([id, name, spec]) =>
+    createPlywoodProduct({
+      id,
+      name,
+      section: "시멘트보드",
+      subGroup: "석고보드",
+      spec,
+      groupSlug: FILTER_SLUGS.board.cement,
+      filterSlug: FILTER_SLUGS.board.gypsum,
+    }),
+  ),
+];
+
+const cementBoardProducts: Product[] = [
+  ...([
+    ["cement-shera-6t", "쉐라 시멘트보드 6Tx1220x2440mm 건축 내외장용", "6T · 1220x2440mm"],
+    ["cement-scg-9t", "SCG 시멘트보드 9Tx1200x2400mm 건축 내외장용", "9T · 1200x2400mm"],
+    ["cement-aquapanel-universal-8t", "아쿠아패널 시멘트보드 유니버셜 8Tx1200x2400mm", "8T · 1200x2400mm"],
+    ["cement-aquapanel-universal-12-5t", "아쿠아패널 시멘트보드 유니버셜 12.5Tx1200x2400mm", "12.5T · 1200x2400mm"],
+  ] as const).map(([id, name, spec]) =>
+    createPlywoodProduct({
+      id,
+      name,
+      section: "시멘트보드",
+      subGroup: "시멘트보드",
+      spec,
+      groupSlug: FILTER_SLUGS.board.cement,
+      filterSlug: FILTER_SLUGS.board.cementPanels,
+    }),
+  ),
+];
+
+const boardAccessoryProducts: Product[] = [
+  ...([
+    ["gypsum-board-accessories", "센코 석고보드용 피스 #6(3.5mm)x38mm 외날 1000ea", "3.5x38mm · 1000ea"],
+    ["senko-drywall-screw-32mm", "센코 석고보드용 피스 #6(3.5mm)x32mm 외날 1000ea", "3.5x32mm · 1000ea"],
+    ["senko-drywall-screw-25mm", "센코 석고보드용 피스 #6(3.5mm)x25mm 외날 1000ea", "3.5x25mm · 1000ea"],
+    ["senko-magazine-screw-32mm", "센코 매거진 피스 32mm 외날 1000개 목조 시공용", "32mm · 1000개"],
+    ["senko-magazine-screw-38mm", "센코 매거진 피스 목조 시공용 38mm 외날 1000ea", "38mm · 1000ea"],
+    ["senko-magazine-screw-25mm", "센코 매거진 피스 목조 시공용 25mm 외날 1000ea", "25mm · 1000ea"],
+  ] as const).map(([id, name, spec]) =>
+    createPlywoodProduct({
+      id,
+      name,
+      section: "시멘트보드",
+      subGroup: "피스 / 시공 부자재",
+      spec,
+      groupSlug: FILTER_SLUGS.board.cement,
+      filterSlug: FILTER_SLUGS.board.installationAccessories,
+      unit: "박스",
+    }),
+  ),
+];
+
+const boardFinishingProducts: Product[] = [
+  ...([
+    ["copex-drywall-corner-bead-tape", "COPEX 석고 코너비드 테이프 마감용", "석고 코너비드 테이프"],
+    ["terraco-drywall-joint-paper-tape", "테라코 석고보드 이음부 조인트 종이테이프 마감 부자재", "조인트 종이테이프"],
+    ["terraco-handcoat-ecolife-25kg", "테라코 핸드코트 에코라이프 25kg 내장 마감재", "25kg"],
+    ["terraco-handcoat-washable-5kg", "테라코 핸드코트 워셔블 5kg 내장 마감재", "5kg"],
+  ] as const).map(([id, name, spec]) =>
+    createPlywoodProduct({
+      id,
+      name,
+      section: "시멘트보드",
+      subGroup: "마감재 / 테이프 / 퍼티",
+      spec,
+      groupSlug: FILTER_SLUGS.board.cement,
+      filterSlug: FILTER_SLUGS.board.finishing,
+      unit: spec.endsWith("kg") ? "통" : "롤",
+    }),
+  ),
+];
+
+const boardToolProducts: Product[] = [
+  ...([
+    ["drywall-dimple-bit", "석고보드 시공용 딤플 비트", "석고보드 시공용"],
+    ["swanson-folding-drywall-t-square-ad124", "Swanson 접이형 석고보드 T자 AD124", "AD124"],
+    ["johnson-folding-drywall-t-square-ads48", "Johnson 접이형 석고보드 T자 48인치 ADS48", "48인치 · ADS48"],
+    ["johnson-fixed-drywall-t-square-jts48", "Johnson 고정형 석고보드 T자 48인치 JTS48", "48인치 · JTS48"],
+    ["stanley-drywall-surform-21-399", "Stanley 스탠리 석고보드 마감용 대패 알루미늄 21-399", "알루미늄 · 21-399"],
+  ] as const).map(([id, name, spec]) =>
+    createPlywoodProduct({
+      id,
+      name,
+      section: "시멘트보드",
+      subGroup: "공구 (T자 / 비트 / 대패)",
+      spec,
+      groupSlug: FILTER_SLUGS.board.cement,
+      filterSlug: FILTER_SLUGS.board.tools,
+      unit: "개",
+    }),
+  ),
+];
+
 export const products: Product[] = [
   {
     id: "pine-board",
@@ -87,24 +800,27 @@ export const products: Product[] = [
   {
     id: "birch-plywood",
     slug: "birch-plywood",
-    name: "자작합판",
-    detail: "12T · 1220 × 2440mm",
+    name: "자작나무합판 Long Grain 12Tx1200x2400mm",
+    detail: "12T · 1200x2400mm",
+    subcategoryName: "합판",
+    subGroup: "자작합판",
+    spec: "12T · 1200x2400mm",
     price: 78500,
     vat: "별도",
     unit: "장",
     categorySlug: "plywood-board",
     categoryName: "합판/보드",
-    summary: "가구와 내장 마감에 두루 쓰이는 자작합판입니다.",
+    summary: "가구와 내장 마감에 사용하는 Long Grain 자작나무합판입니다.",
     specs: [
-      { label: "규격", value: "1220 × 2440mm" },
+      { label: "규격", value: "1200x2400mm" },
       { label: "두께", value: "12T" },
-      { label: "수종/재질", value: "자작합판" },
+      { label: "수종/재질", value: "자작나무합판 Long Grain" },
       { label: "원산지", value: "제품별 상이 (구매 전 문의)" },
       { label: "판매 단위", value: "장" },
       { label: "재단", value: "규격별 가능 여부 문의" },
     ],
     purchaseNotes: standardPurchaseNotes,
-    filterSlugs: ["plywood", "birch-plywood"],
+    filterSlugs: ["plywood", FILTER_SLUGS.plywood.birch],
     createdAt: "2026-05-28",
     badge: "인기",
     image:
@@ -160,57 +876,6 @@ export const products: Product[] = [
     badge: "무료배송",
     image:
       "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=85",
-  },
-  {
-    id: "european-structural-lumber",
-    slug: "european-structural-lumber",
-    name: "유럽산 구조재",
-    detail: "38 × 140mm · 3.6m",
-    price: 24800,
-    vat: "별도",
-    unit: "개",
-    categorySlug: "wood-diy",
-    categoryName: "목재·DIY 재단",
-    summary: "목조 구조 및 보강 작업에 사용하는 유럽산 구조용 목재입니다.",
-    specs: [
-      { label: "규격", value: "38 × 140mm · 길이 3.6m" },
-      { label: "두께", value: "38mm" },
-      { label: "수종/재질", value: "구조용 목재 (수종 등급별 상이)" },
-      { label: "원산지", value: "유럽산" },
-      { label: "판매 단위", value: "개" },
-      { label: "재단", value: "주문 재단 가능 여부 문의" },
-    ],
-    purchaseNotes: standardPurchaseNotes,
-    filterSlugs: ["structural-lumber", "european-structural-lumber"],
-    createdAt: "2026-07-06",
-    badge: "NEW",
-    image:
-      "https://images.unsplash.com/photo-1530124566582-a618bc2615dc?auto=format&fit=crop&w=900&q=85",
-  },
-  {
-    id: "canadian-structural-lumber",
-    slug: "canadian-structural-lumber",
-    name: "캐나다산 구조재",
-    detail: "38 × 89mm · 3.6m",
-    price: 19600,
-    vat: "별도",
-    unit: "개",
-    categorySlug: "wood-diy",
-    categoryName: "목재·DIY 재단",
-    summary: "목조주택과 실내 구조 작업에 활용하는 캐나다산 구조용 목재입니다.",
-    specs: [
-      { label: "규격", value: "38 × 89mm · 길이 3.6m" },
-      { label: "두께", value: "38mm" },
-      { label: "수종/재질", value: "구조용 목재 (수종 등급별 상이)" },
-      { label: "원산지", value: "캐나다산" },
-      { label: "판매 단위", value: "개" },
-      { label: "재단", value: "주문 재단 가능 여부 문의" },
-    ],
-    purchaseNotes: standardPurchaseNotes,
-    filterSlugs: ["structural-lumber", "canadian-structural-lumber"],
-    createdAt: "2026-06-30",
-    image:
-      "https://images.unsplash.com/photo-1601058268499-e52658b8bb88?auto=format&fit=crop&w=900&q=85",
   },
   {
     id: "vapor-barrier-roll",
@@ -289,26 +954,19 @@ export const products: Product[] = [
     image:
       "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=85",
   },
-  createDemoProduct("north-american-structural-lumber", "북미산 구조재", CATEGORY_SLUGS.woodDiy, "목재·DIY 재단", [FILTER_SLUGS.structural.lumber, FILTER_SLUGS.structural.northAmerican]),
-  createDemoProduct("medium-structural-lumber", "중목 구조재", CATEGORY_SLUGS.woodDiy, "목재·DIY 재단", [FILTER_SLUGS.structural.lumber, FILTER_SLUGS.structural.medium]),
-  createDemoProduct("glulam-beam", "글루램", CATEGORY_SLUGS.woodDiy, "목재·DIY 재단", [FILTER_SLUGS.engineered.lumber, FILTER_SLUGS.engineered.glulam]),
-  createDemoProduct("paralam-beam", "패러램", CATEGORY_SLUGS.woodDiy, "목재·DIY 재단", [FILTER_SLUGS.engineered.lumber, FILTER_SLUGS.engineered.paralam]),
-  createDemoProduct("rimboard", "림보드", CATEGORY_SLUGS.woodDiy, "목재·DIY 재단", [FILTER_SLUGS.engineered.lumber, FILTER_SLUGS.engineered.rimboard]),
-  createDemoProduct("treated-lumber", "방부목", CATEGORY_SLUGS.woodDiy, "목재·DIY 재단", [FILTER_SLUGS.wood.treated]),
-  createDemoProduct("synthetic-decking", "합성데크재", CATEGORY_SLUGS.woodDiy, "목재·DIY 재단", [FILTER_SLUGS.wood.syntheticDeck]),
-  createDemoProduct("natural-decking", "데크재", CATEGORY_SLUGS.woodDiy, "목재·DIY 재단", [FILTER_SLUGS.wood.decking]),
-  createDemoProduct("thermowood", "열처리목재", CATEGORY_SLUGS.woodDiy, "목재·DIY 재단", [FILTER_SLUGS.wood.thermowood]),
-  createDemoProduct("general-plywood", "일반합판", CATEGORY_SLUGS.plywoodBoard, "합판/보드", ["plywood", FILTER_SLUGS.plywood.general]),
-  createDemoProduct("waterproof-plywood", "방수(내수)합판", CATEGORY_SLUGS.plywoodBoard, "합판/보드", ["plywood", FILTER_SLUGS.plywood.waterproof]),
-  createDemoProduct("arauco-plywood", "아라우코합판", CATEGORY_SLUGS.plywoodBoard, "합판/보드", ["plywood", FILTER_SLUGS.plywood.arauco]),
-  createDemoProduct("larch-plywood", "낙엽송합판", CATEGORY_SLUGS.plywoodBoard, "합판/보드", ["plywood", FILTER_SLUGS.plywood.larch]),
-  createDemoProduct("okoume-plywood", "오쿠메합판", CATEGORY_SLUGS.plywoodBoard, "합판/보드", ["plywood", FILTER_SLUGS.plywood.okoume]),
-  createDemoProduct("yokko-plywood", "요꼬(오징어)합판", CATEGORY_SLUGS.plywoodBoard, "합판/보드", ["plywood", FILTER_SLUGS.plywood.yokko]),
-  createDemoProduct("osb-board", "OSB 보드", CATEGORY_SLUGS.plywoodBoard, "합판/보드", [FILTER_SLUGS.board.osb]),
-  createDemoProduct("structural-donghwa-board", "구조용보드(동화)", CATEGORY_SLUGS.plywoodBoard, "합판/보드", [FILTER_SLUGS.board.structuralDonghwa]),
-  createDemoProduct("gypsum-cement-board", "석고/시멘트보드", CATEGORY_SLUGS.plywoodBoard, "합판/보드", [FILTER_SLUGS.board.gypsumCement]),
-  createDemoProduct("gypsum-board-accessories", "석고보드 부자재", CATEGORY_SLUGS.plywoodBoard, "합판/보드", [FILTER_SLUGS.board.gypsumParts]),
-  createDemoProduct("zip-system", "ZIP 시스템", CATEGORY_SLUGS.plywoodBoard, "합판/보드", [FILTER_SLUGS.board.zip]),
+  ...structuralProducts,
+  ...engineeredProducts,
+  ...treatedProducts,
+  ...syntheticAndDeckProducts,
+  ...thermowoodProducts,
+  ...osbProducts,
+  ...zipSystemProducts,
+  ...plywoodProducts,
+  ...gypsumProducts,
+  ...cementBoardProducts,
+  ...boardAccessoryProducts,
+  ...boardFinishingProducts,
+  ...boardToolProducts,
   createDemoProduct("laminated-stair-tread", "집성계단(디딤판)", CATEGORY_SLUGS.timberStair, "집성목/계단재", [FILTER_SLUGS.timber.stair]),
   createDemoProduct("laminated-solid-handrail", "핸드레일(집성/솔리드)", CATEGORY_SLUGS.timberStair, "집성목/계단재", [FILTER_SLUGS.timber.handrail]),
   createDemoProduct("laminated-square", "집성각재", CATEGORY_SLUGS.timberStair, "집성목/계단재", [FILTER_SLUGS.timber.square]),

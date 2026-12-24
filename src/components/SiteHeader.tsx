@@ -14,8 +14,8 @@ type MenuNode = {
 
 function categoryHref(slug: string, filter?: string, group?: string) {
   const params = new URLSearchParams();
-  if (group) params.set("group", group);
-  if (filter) params.set("filter", filter);
+  if (group) params.set(`filters[${group}]`, filter ?? "");
+  else if (filter) params.set("filter", filter);
   const query = params.toString();
   return query ? `/category/${slug}?${query}` : `/category/${slug}`;
 }

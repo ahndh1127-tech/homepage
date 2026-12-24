@@ -6,20 +6,21 @@ type SortOrder = "newest" | "price-asc" | "price-desc";
 
 export default function CategorySortSelect({
   value,
-  filter,
-  group,
+  groupFilters,
+  selectedGroups,
 }: {
   value: SortOrder;
-  filter: string;
-  group?: string;
+  groupFilters: Record<string, string>;
+  selectedGroups: string[];
 }) {
   const router = useRouter();
   const pathname = usePathname();
 
   function updateSort(nextSort: SortOrder) {
     const params = new URLSearchParams();
-    if (group) params.set("group", group);
-    if (filter) params.set("filter", filter);
+    selectedGroups.forEach((groupKey) => {
+      params.set(`filters[${groupKey}]`, groupFilters[groupKey] ?? "");
+    });
     if (nextSort !== "newest") params.set("sort", nextSort);
 
     const query = params.toString();
