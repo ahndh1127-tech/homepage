@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { categories } from "@/data/categories";
-import { formatPrice, products } from "@/data/products";
+import { products } from "@/data/products";
 import SiteHeader from "@/components/SiteHeader";
 import HomeHeroCarousel from "@/components/HomeHeroCarousel";
 import { siteConfig } from "@/config/site";
@@ -295,37 +295,39 @@ export default function Home() {
             상품 전체보기 <ArrowIcon />
           </a>
         </div>
-        <div className="product-grid">
-          {products.map((product) => (
-            <article className="product-card" key={product.id}>
-              <Link
-                href={`/products/${product.slug}`}
-                className="product-card-link"
-              >
-                <span className="product-image-wrap">
-                  <span
-                    className="product-image"
-                    style={{ backgroundImage: `url("${product.image}")` }}
-                  />
-                  {product.badge && (
-                    <span className="product-badge">{product.badge}</span>
-                  )}
-                </span>
-                <span className="product-info">
-                  <span className="product-detail">{product.detail}</span>
-                  <strong className="product-card-name">{product.name}</strong>
-                  <span className="product-price">
-                    <strong>{formatPrice(product.price)}</strong>원
-                    <span> / {product.unit}</span>
+        {products.length > 0 ? (
+          <div className="product-grid">
+            {products.map((product) => (
+              <article className="product-card" key={product.id}>
+                <Link
+                  href={`/products/${product.slug}`}
+                  className="product-card-link"
+                >
+                  <span className="product-image-wrap">
+                    <span
+                      className="product-image"
+                      style={{ backgroundImage: `url("${product.image}")` }}
+                    />
+                    {product.badge && (
+                      <span className="product-badge">{product.badge}</span>
+                    )}
                   </span>
-                </span>
-              </Link>
-              <button className="cart-add" aria-label={`${product.name} 장바구니 담기`}>
-                <CartIcon />
-              </button>
-            </article>
-          ))}
-        </div>
+                  <span className="product-info">
+                    <strong className="product-card-name">{product.name}</strong>
+                  </span>
+                </Link>
+                <button className="cart-add" aria-label={`${product.name} 장바구니 담기`}>
+                  <CartIcon />
+                </button>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <div className="category-empty-state">
+            <strong>등록된 상품이 없습니다.</strong>
+            <p>상품을 준비 중입니다. 조금만 기다려 주세요.</p>
+          </div>
+        )}
       </section>
 
       <footer className="site-footer" id="support">
@@ -364,7 +366,7 @@ export default function Home() {
         </div>
       </footer>
 
-      {showPopularWidget && (
+      {showPopularWidget && products.length > 0 && (
         <aside className="popular-widget" aria-label="인기 상품 추천">
           <div className="popular-widget-heading">
             <div>
@@ -390,7 +392,6 @@ export default function Home() {
                 />
                 <span className="popular-widget-product-copy">
                   <strong>{product.name}</strong>
-                  <span>{formatPrice(product.price)}원</span>
                 </span>
               </Link>
             ))}

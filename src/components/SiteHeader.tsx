@@ -92,7 +92,49 @@ function makeTimberStairGroups(
     });
 }
 
+function makeCategoryMenuGroups(
+  category: (typeof categoryNavigation)[number],
+): MenuNode[] {
+  const filterGroups = category.filterGroups ?? [];
+  return [
+    { label: "전체", href: categoryHref(category.slug) },
+    ...category.items
+      .filter((item) => item.slug !== "all")
+      .map((item) => {
+        const itemGroup = filterGroups.find(
+          (group) => group.slug === item.slug,
+        );
+        const children = item.children?.map((child) => {
+          const childGroup = filterGroups.find(
+            (group) => group.slug === child.slug,
+          );
+          return {
+            label: child.name,
+            href: childGroup
+              ? categoryHref(category.slug, undefined, childGroup.slug)
+              : categoryHref(category.slug, child.slug),
+          };
+        });
+        return {
+          label: item.name,
+          href: itemGroup
+            ? categoryHref(category.slug, undefined, itemGroup.slug)
+            : categoryHref(category.slug, item.slug),
+          ...(children?.length ? { children } : {}),
+        };
+      }),
+  ];
+}
+
 const productLinks: MenuNode[] = categoryNavigation.map((category) => {
+  if (category.slug === "wood-diy" || category.slug === "plywood-board") {
+    return {
+      label: category.name,
+      href: categoryHref(category.slug),
+      children: makeCategoryMenuGroups(category),
+    };
+  }
+
   if (category.slug === "timber-stair") {
     return {
       label: category.name,

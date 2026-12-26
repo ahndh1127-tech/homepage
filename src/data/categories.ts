@@ -292,7 +292,7 @@ export const timberStairTreadFilterGroups = [
     ],
   },
   {
-    name: "탑 핑거조인",
+    name: "탑핑거조인",
     slug: FILTER_SLUGS.timber.stairTopFingerJoin,
     options: [{ name: "레드파인", slug: "stair-tread-top-finger-join-red-pine" }],
   },
@@ -381,15 +381,25 @@ export const categoryNavigation: CategoryNavigationItem[] = [
     slug: "wood-diy",
     items: [
       { name: "전체", slug: "all" },
-      { name: "구조재", slug: FILTER_SLUGS.structural.lumber },
-      { name: "유럽산 구조재", slug: FILTER_SLUGS.structural.european },
-      { name: "캐나다산 구조재", slug: FILTER_SLUGS.structural.canadian },
-      { name: "북미산 구조재", slug: FILTER_SLUGS.structural.northAmerican },
-      { name: "중목 구조재", slug: FILTER_SLUGS.structural.medium },
-      { name: "공학목재", slug: FILTER_SLUGS.engineered.lumber },
-      { name: "글루램", slug: FILTER_SLUGS.engineered.glulam },
-      { name: "페러램", slug: FILTER_SLUGS.engineered.paralam },
-      { name: "림보드", slug: FILTER_SLUGS.engineered.rimboard },
+      {
+        name: "구조재",
+        slug: FILTER_SLUGS.structural.lumber,
+        children: [
+          { name: "유럽산 구조재", slug: FILTER_SLUGS.structural.european },
+          { name: "캐나다산 구조재", slug: FILTER_SLUGS.structural.canadian },
+          { name: "북미산 구조재", slug: FILTER_SLUGS.structural.northAmerican },
+          { name: "중목 구조재", slug: FILTER_SLUGS.structural.medium },
+        ],
+      },
+      {
+        name: "공학목재",
+        slug: FILTER_SLUGS.engineered.lumber,
+        children: [
+          { name: "글루램", slug: FILTER_SLUGS.engineered.glulam },
+          { name: "페러램", slug: FILTER_SLUGS.engineered.paralam },
+          { name: "림보드", slug: FILTER_SLUGS.engineered.rimboard },
+        ],
+      },
       { name: "방부목", slug: FILTER_SLUGS.wood.treated },
       { name: "합성데크재", slug: FILTER_SLUGS.wood.syntheticDeck },
       { name: "데크재", slug: FILTER_SLUGS.wood.decking },
@@ -419,50 +429,26 @@ export const categoryNavigation: CategoryNavigationItem[] = [
       },
       {
         name: "방부목",
-        slug: "wood-deck",
-        options: [
-          { name: "전체", slug: "" },
-          { name: "방부목", slug: FILTER_SLUGS.wood.treated },
-        ],
+        slug: FILTER_SLUGS.wood.treated,
+        options: [{ name: "전체", slug: "" }],
       },
       {
         name: "합성데크",
         slug: FILTER_SLUGS.wood.syntheticDeck,
         showOnlyAll: true,
-        options: [
-          { name: "전체", slug: "" },
-          { name: "WPC 합성목재 데크재", slug: FILTER_SLUGS.wood.wpcDeck },
-          {
-            name: "합성데크 시공 부자재·클립",
-            slug: FILTER_SLUGS.wood.syntheticDeckAccessories,
-          },
-        ],
+        options: [{ name: "전체", slug: "" }],
       },
       {
         name: "데크",
         slug: FILTER_SLUGS.wood.decking,
         showOnlyAll: true,
-        options: [
-          { name: "전체", slug: "" },
-          { name: "WPC 합성목재 데크재·부자재", slug: FILTER_SLUGS.wood.deckWpc },
-          { name: "방부목·천연목재 데크재", slug: FILTER_SLUGS.wood.naturalDeck },
-        ],
+        options: [{ name: "전체", slug: "" }],
       },
       {
         name: "열처리 목재",
         slug: FILTER_SLUGS.wood.thermowood,
         showOnlyAll: true,
-        options: [
-          { name: "전체", slug: "" },
-          {
-            name: "루나우드 루바·인테리어 마감재",
-            slug: FILTER_SLUGS.wood.thermowoodCladding,
-          },
-          {
-            name: "루나우드 천연데크재",
-            slug: FILTER_SLUGS.wood.thermowoodDeck,
-          },
-        ],
+        options: [{ name: "전체", slug: "" }],
       },
     ],
   },
@@ -471,23 +457,39 @@ export const categoryNavigation: CategoryNavigationItem[] = [
     slug: "plywood-board",
     items: [
       { name: "전체", slug: "all" },
-      { name: "합판", slug: "plywood" },
-      { name: "일반합판", slug: FILTER_SLUGS.plywood.general },
-      { name: "방수(내수)합판", slug: FILTER_SLUGS.plywood.waterproof },
-      { name: "자작합판", slug: FILTER_SLUGS.plywood.birch },
-      { name: "아라우코합판", slug: FILTER_SLUGS.plywood.arauco },
-      { name: "낙엽송합판", slug: FILTER_SLUGS.plywood.larch },
-      { name: "오쿠메합판", slug: FILTER_SLUGS.plywood.okoume },
-      { name: "요꼬(오징어)합판", slug: FILTER_SLUGS.plywood.yokko },
       { name: "OSB 합판", slug: FILTER_SLUGS.board.osb },
       { name: "MDF", slug: FILTER_SLUGS.board.mdf },
-      { name: "구조용보드(동화)", slug: FILTER_SLUGS.board.structuralDonghwa },
-      { name: "시멘트보드", slug: FILTER_SLUGS.board.cement },
-      { name: "석고보드", slug: FILTER_SLUGS.board.gypsum },
-      { name: "피스 / 시공 부자재", slug: FILTER_SLUGS.board.installationAccessories },
-      { name: "마감재 / 테이프 / 퍼티", slug: FILTER_SLUGS.board.finishing },
-      { name: "공구", slug: FILTER_SLUGS.board.tools },
       { name: "ZIP 시스템", slug: FILTER_SLUGS.board.zip },
+      {
+        name: "합판",
+        slug: "plywood",
+        children: [
+          { name: "일반합판", slug: FILTER_SLUGS.plywood.general },
+          { name: "방수(내수)합판", slug: FILTER_SLUGS.plywood.waterproof },
+          { name: "자작합판", slug: FILTER_SLUGS.plywood.birch },
+          { name: "아라우코합판", slug: FILTER_SLUGS.plywood.arauco },
+          { name: "낙엽송합판", slug: FILTER_SLUGS.plywood.larch },
+          { name: "오쿠메합판", slug: FILTER_SLUGS.plywood.okoume },
+          { name: "요꼬(오징어)합판", slug: FILTER_SLUGS.plywood.yokko },
+        ],
+      },
+      { name: "구조용보드(동화)", slug: FILTER_SLUGS.board.structuralDonghwa },
+      {
+        name: "시멘트보드",
+        slug: FILTER_SLUGS.board.cement,
+        children: [
+          { name: "석고보드", slug: FILTER_SLUGS.board.gypsum },
+          {
+            name: "피스 / 시공 부자재",
+            slug: FILTER_SLUGS.board.installationAccessories,
+          },
+          {
+            name: "마감재 / 테이프 / 퍼티",
+            slug: FILTER_SLUGS.board.finishing,
+          },
+          { name: "공구", slug: FILTER_SLUGS.board.tools },
+        ],
+      },
     ],
     filterGroups: [
       {
@@ -534,10 +536,15 @@ export const categoryNavigation: CategoryNavigationItem[] = [
         options: [
           { name: "전체", slug: "" },
           { name: "석고보드", slug: FILTER_SLUGS.board.gypsum },
-          { name: "시멘트보드", slug: FILTER_SLUGS.board.cementPanels },
-          { name: "피스 / 시공 부자재", slug: FILTER_SLUGS.board.installationAccessories },
-          { name: "마감재 / 테이프 / 퍼티", slug: FILTER_SLUGS.board.finishing },
-          { name: "공구 (T자 / 비트 / 대패)", slug: FILTER_SLUGS.board.tools },
+          {
+            name: "피스 / 시공 부자재",
+            slug: FILTER_SLUGS.board.installationAccessories,
+          },
+          {
+            name: "마감재 / 테이프 / 퍼티",
+            slug: FILTER_SLUGS.board.finishing,
+          },
+          { name: "공구", slug: FILTER_SLUGS.board.tools },
         ],
       },
     ],
@@ -558,23 +565,14 @@ export const categoryNavigation: CategoryNavigationItem[] = [
       {
         name: timberSquareFilterGroup.name,
         slug: timberSquareFilterGroup.slug,
-        children: timberSquareFilterGroup.options
-          .filter((option) => option.slug)
-          .map((option) => ({ name: option.name, slug: option.slug })),
       },
       {
         name: roundTimberFilterGroup.name,
         slug: roundTimberFilterGroup.slug,
-        children: roundTimberFilterGroup.options
-          .filter((option) => option.slug)
-          .map((option) => ({ name: option.name, slug: option.slug })),
       },
       {
         name: premiumLaminatedFilterGroup.name,
         slug: premiumLaminatedFilterGroup.slug,
-        children: premiumLaminatedFilterGroup.options
-          .filter((option) => option.slug)
-          .map((option) => ({ name: option.name, slug: option.slug })),
       },
       {
         name: "집성계단(디딤판)",
@@ -587,46 +585,37 @@ export const categoryNavigation: CategoryNavigationItem[] = [
       {
         name: "핸드레일(집성/솔리드)",
         slug: FILTER_SLUGS.timber.handrail,
-        children: timberHandrailFilterGroup.options
-          .filter((option) => option.slug)
-          .map((option) => ({ name: option.name, slug: option.slug })),
       },
       {
         name: timberHandrailSetFilterGroup.name,
         slug: timberHandrailSetFilterGroup.slug,
-        children: timberHandrailSetFilterGroup.options
-          .filter((option) => option.slug)
-          .map((option) => ({ name: option.name, slug: option.slug })),
       },
     ],
     filterGroups: [
       {
         name: "집성판 (솔리드/핑거조인트)",
         slug: FILTER_SLUGS.timber.solidFingerJoint,
-        showOnlyAll: true,
-        options: [{ name: "전체", slug: "" }],
+        options: [
+          { name: "전체", slug: "" },
+          ...timberJointFilterGroups.map(({ name, slug }) => ({ name, slug })),
+        ],
       },
-      ...timberJointFilterGroups.map((group) => ({
-        ...group,
-        parentSlug: FILTER_SLUGS.timber.solidFingerJoint,
-        options: [{ name: "전체", slug: "" }, ...group.options],
-      })),
       {
         name: "집성계단(디딤판)",
         slug: FILTER_SLUGS.timber.stair,
-        showOnlyAll: true,
-        options: [{ name: "전체", slug: "" }],
+        options: [
+          { name: "전체", slug: "" },
+          ...timberStairTreadFilterGroups.map(({ name, slug }) => ({
+            name,
+            slug,
+          })),
+        ],
       },
-      ...timberStairTreadFilterGroups.map((group) => ({
-        ...group,
-        parentSlug: FILTER_SLUGS.timber.stair,
-        options: [{ name: "전체", slug: "" }, ...group.options],
-      })),
-      timberHandrailFilterGroup,
-      timberSquareFilterGroup,
-      timberHandrailSetFilterGroup,
-      roundTimberFilterGroup,
-      premiumLaminatedFilterGroup,
+      { ...timberHandrailFilterGroup, options: [{ name: "전체", slug: "" }] },
+      { ...timberSquareFilterGroup, options: [{ name: "전체", slug: "" }] },
+      { ...timberHandrailSetFilterGroup, options: [{ name: "전체", slug: "" }] },
+      { ...roundTimberFilterGroup, options: [{ name: "전체", slug: "" }] },
+      { ...premiumLaminatedFilterGroup, options: [{ name: "전체", slug: "" }] },
     ],
   },
   {

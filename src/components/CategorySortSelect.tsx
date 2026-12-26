@@ -2,7 +2,7 @@
 
 import { usePathname, useRouter } from "next/navigation";
 
-type SortOrder = "newest" | "price-asc" | "price-desc";
+type SortOrder = "newest";
 
 export default function CategorySortSelect({
   value,
@@ -35,8 +35,6 @@ export default function CategorySortSelect({
         onChange={(event) => updateSort(event.target.value as SortOrder)}
       >
         <option value="newest">신상품순</option>
-        <option value="price-asc">낮은가격순</option>
-        <option value="price-desc">높은가격순</option>
       </select>
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="m7 10 5 5 5-5" />
