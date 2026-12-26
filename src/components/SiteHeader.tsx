@@ -56,37 +56,40 @@ function makeGroupedItemNode(
 function makeTimberStairGroups(
   category: (typeof categoryNavigation)[number],
 ): MenuNode[] {
-  const itemGroups = [
-    {
-      label: "집성판/각재",
-      slugs: [
-        "laminated-solid-finger-joint",
-        "laminated-square",
-        "dongwon-solid-custom",
-        "premium-north-american-laminated",
-      ],
-    },
-    { label: "계단재", slugs: ["laminated-stair-tread"] },
-    {
-      label: "핸드레일",
-      slugs: ["laminated-solid-handrail", "handrail-set"],
-    },
-  ];
-
-  return [
-    { label: "전체", href: categoryHref(category.slug) },
-    ...itemGroups.map((group) => {
-      const items = category.items.filter((item) => group.slugs.includes(item.slug));
+  return category.items
+    .filter((item) => item.slug !== "all")
+    .map((item) => {
+      const filterGroup = category.filterGroups?.find(
+        (group) => group.slug === item.slug,
+      );
+      const children = item.children?.map((child) => {
+        const childGroup = category.filterGroups?.find(
+          (group) => group.slug === child.slug,
+        );
+        const childOptionGroup = category.filterGroups?.find((group) =>
+          group.options.some((option) => option.slug === child.slug),
+        );
+        return {
+          label: child.name,
+          href: childGroup
+            ? categoryHref(category.slug, undefined, childGroup.slug)
+            : childOptionGroup
+              ? categoryHref(
+                  category.slug,
+                  child.slug,
+                  childOptionGroup.slug,
+                )
+              : categoryHref(category.slug, child.slug),
+        };
+      });
       return {
-        label: group.label,
-        href: categoryHref(category.slug),
-        children: [
-          { label: "전체", href: categoryHref(category.slug) },
-          ...items.map((item) => makeItemNode(category.slug, item)),
-        ],
+        label: item.name,
+        href: filterGroup
+          ? categoryHref(category.slug, undefined, filterGroup.slug)
+          : categoryHref(category.slug, item.slug),
+        ...(children?.length ? { children } : {}),
       };
-    }),
-  ];
+    });
 }
 
 const productLinks: MenuNode[] = categoryNavigation.map((category) => {

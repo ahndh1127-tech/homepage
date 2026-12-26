@@ -1452,6 +1452,10 @@ svg {
   gap: 10px;
 }
 
+.category-filter-group.is-nested {
+  margin-left: 18px;
+}
+
 .category-filter-group > span {
   color: #59655e;
   font-size: 15px;
@@ -1727,6 +1731,10 @@ svg {
   .category-filter-group {
     grid-template-columns: 1fr;
     gap: 6px;
+  }
+
+  .category-filter-group.is-nested {
+    margin-left: 12px;
   }
 
   .category-filter-group > span {

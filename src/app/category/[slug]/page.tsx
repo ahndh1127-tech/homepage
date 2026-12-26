@@ -202,7 +202,12 @@ export default async function CategoryPage({
                   : filterGroup.options;
 
               return (
-                <nav className="category-filter-group" key={filterGroup.slug}>
+                <nav
+                  className={`category-filter-group${
+                    filterGroup.parentSlug ? " is-nested" : ""
+                  }`}
+                  key={filterGroup.slug}
+                >
                   <span>{filterGroup.name}</span>
                   <div className="category-filter-chips">
                     {options.map((option) => (

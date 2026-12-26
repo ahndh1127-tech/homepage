@@ -133,6 +133,7 @@ export type CategoryNavigationItem = {
   filterGroups?: {
     name: string;
     slug: string;
+    parentSlug?: string;
     options: { name: string; slug: string }[];
     showOnlyAll?: boolean;
   }[];
@@ -176,6 +177,7 @@ export const FILTER_SLUGS = {
   },
   board: {
     osb: "osb-board",
+    mdf: "mdf-board",
     structuralDonghwa: "structural-donghwa-board",
     gypsumCement: "gypsum-cement-board",
     gypsum: "gypsum-board",
@@ -189,14 +191,189 @@ export const FILTER_SLUGS = {
   },
   timber: {
     solidFingerJoint: "laminated-solid-finger-joint",
+    sideFinger: "laminated-side-finger-joint",
+    topFinger: "laminated-top-finger-joint",
+    solid: "laminated-solid",
     stair: "laminated-stair-tread",
+    stairSideFinger: "stair-tread-side-finger",
+    stairTopFingerJoin: "stair-tread-top-finger-join",
+    stairTopFinger: "stair-tread-top-finger",
+    handrailOval: "laminated-handrail-oval",
+    handrailRound: "laminated-handrail-round",
+    handrailSquare: "laminated-handrail-square",
+    handrailRodGlulam: "laminated-handrail-rod-glulam",
+    handrailHalfRound: "laminated-handrail-half-round",
     handrail: "laminated-solid-handrail",
     square: "laminated-square",
     handrailSet: "handrail-set",
-    dongwon: "dongwon-solid-custom",
+    roundTimber: "round-timber-solid-custom",
     premium: "premium-north-american-laminated",
   },
 } as const;
+
+export const timberJointFilterGroups = [
+  {
+    name: "사이드핑거",
+    slug: FILTER_SLUGS.timber.sideFinger,
+    options: [
+      { name: "오크", slug: "laminated-side-oak" },
+      { name: "애쉬", slug: "laminated-side-ash" },
+      { name: "멀바우", slug: "laminated-side-merbau" },
+      { name: "라왕", slug: "laminated-side-lauan" },
+      { name: "라왕 앤틱브러쉬", slug: "laminated-side-lauan-antique-brush" },
+      { name: "고무나무", slug: "laminated-side-rubberwood" },
+      { name: "히노끼", slug: "laminated-side-hinoki" },
+      { name: "티크", slug: "laminated-side-teak" },
+      { name: "티크 라이브엣지", slug: "laminated-side-teak-live-edge" },
+      { name: "티크 지브리", slug: "laminated-side-teak-gibri" },
+      { name: "아카시아", slug: "laminated-side-acacia" },
+      { name: "월넛", slug: "laminated-side-walnut" },
+      { name: "소노클링", slug: "laminated-side-sonokeling" },
+      { name: "소노클링 지브라", slug: "laminated-side-sonokeling-zebra" },
+      { name: "알비지아", slug: "laminated-side-albizia" },
+      { name: "엘너", slug: "laminated-side-elder" },
+      { name: "마호니", slug: "laminated-side-mahogany" },
+      { name: "자작", slug: "laminated-side-birch" },
+      { name: "켐파스", slug: "laminated-side-kempas" },
+      { name: "비치", slug: "laminated-side-beech" },
+      { name: "적삼목", slug: "laminated-side-red-cedar" },
+    ],
+  },
+  {
+    name: "솔리드",
+    slug: FILTER_SLUGS.timber.solid,
+    options: [
+      { name: "멀바우", slug: "laminated-solid-merbau" },
+      { name: "라왕", slug: "laminated-solid-lauan" },
+      { name: "히노끼", slug: "laminated-solid-hinoki" },
+      { name: "티크", slug: "laminated-solid-teak" },
+      { name: "라디에타", slug: "laminated-solid-radiata" },
+      { name: "삼목", slug: "laminated-solid-cedar" },
+      { name: "아카시아", slug: "laminated-solid-acacia" },
+      { name: "월넛", slug: "laminated-solid-walnut" },
+      { name: "스프러스", slug: "laminated-solid-spruce" },
+      { name: "소노클링", slug: "laminated-solid-sonokeling" },
+      { name: "알비지아", slug: "laminated-solid-albizia" },
+      { name: "레드파인", slug: "laminated-solid-red-pine" },
+      { name: "마호니", slug: "laminated-solid-mahogany" },
+      { name: "오동나무", slug: "laminated-solid-paulownia" },
+      { name: "박달나무", slug: "laminated-solid-birch" },
+    ],
+  },
+  {
+    name: "탑핑거",
+    slug: FILTER_SLUGS.timber.topFinger,
+    options: [
+      { name: "리디에타", slug: "laminated-top-radiata" },
+      { name: "삼목", slug: "laminated-top-cedar" },
+      { name: "레드파인", slug: "laminated-top-red-pine" },
+    ],
+  },
+] as const;
+
+export const timberStairTreadFilterGroups = [
+  {
+    name: "사이드핑거",
+    slug: FILTER_SLUGS.timber.stairSideFinger,
+    options: [
+      { name: "오크", slug: "stair-tread-side-oak" },
+      { name: "멀바우", slug: "stair-tread-side-merbau" },
+      { name: "애쉬", slug: "stair-tread-side-ash" },
+      { name: "라왕", slug: "stair-tread-side-lauan" },
+      { name: "아카시아", slug: "stair-tread-side-acacia" },
+      { name: "고무나무", slug: "stair-tread-side-rubberwood" },
+      { name: "티크", slug: "stair-tread-side-teak" },
+      { name: "월넛", slug: "stair-tread-side-walnut" },
+      { name: "소노클링", slug: "stair-tread-side-sonokeling" },
+      { name: "알비지아", slug: "stair-tread-side-albizia" },
+      { name: "자작나무", slug: "stair-tread-side-birch" },
+      { name: "토렘", slug: "stair-tread-side-torem" },
+      { name: "비치", slug: "stair-tread-side-beech" },
+    ],
+  },
+  {
+    name: "탑 핑거조인",
+    slug: FILTER_SLUGS.timber.stairTopFingerJoin,
+    options: [{ name: "레드파인", slug: "stair-tread-top-finger-join-red-pine" }],
+  },
+  {
+    name: "탑핑거",
+    slug: FILTER_SLUGS.timber.stairTopFinger,
+    options: [
+      { name: "라디에타파인", slug: "stair-tread-top-finger-radiata-pine" },
+    ],
+  },
+] as const;
+
+export const timberHandrailFilterGroup = {
+  name: "핸드레일(집성/솔리드)",
+  slug: FILTER_SLUGS.timber.handrail,
+  options: [
+    { name: "전체", slug: "" },
+    { name: "계란형(타원형)", slug: FILTER_SLUGS.timber.handrailOval },
+    { name: "원주형(원형)", slug: FILTER_SLUGS.timber.handrailRound },
+    { name: "각재형(사각·주문재)", slug: FILTER_SLUGS.timber.handrailSquare },
+    { name: "환봉(원형)집성", slug: FILTER_SLUGS.timber.handrailRodGlulam },
+    { name: "반원주목(주문재)", slug: FILTER_SLUGS.timber.handrailHalfRound },
+  ],
+};
+
+export const timberSquareFilterGroup = {
+  name: "집성각재",
+  slug: FILTER_SLUGS.timber.square,
+  options: [
+    { name: "전체", slug: "" },
+    { name: "오크", slug: "laminated-square-oak" },
+    { name: "애쉬", slug: "laminated-square-ash" },
+    { name: "레드파인", slug: "laminated-square-red-pine" },
+    { name: "고무나무", slug: "laminated-square-rubberwood" },
+    { name: "히노끼", slug: "laminated-square-hinoki" },
+    { name: "삼목", slug: "laminated-square-cedar" },
+    { name: "엘더", slug: "laminated-square-elder" },
+    { name: "자작나무", slug: "laminated-square-birch" },
+  ],
+};
+
+export const timberHandrailSetFilterGroup = {
+  name: "핸드레일SET(소봉/대봉/손스침)",
+  slug: FILTER_SLUGS.timber.handrailSet,
+  options: [
+    { name: "전체", slug: "" },
+    { name: "오크", slug: "handrail-set-oak" },
+    { name: "멀바우", slug: "handrail-set-merbau" },
+    { name: "라왕", slug: "handrail-set-lauan" },
+    { name: "미송", slug: "handrail-set-pine" },
+    { name: "월넛", slug: "handrail-set-walnut" },
+    { name: "티크", slug: "handrail-set-teak" },
+  ],
+};
+
+export const roundTimberFilterGroup = {
+  name: "통원목 솔리드/주문재",
+  slug: FILTER_SLUGS.timber.roundTimber,
+  options: [
+    { name: "전체", slug: "" },
+    { name: "라왕", slug: "round-timber-lauan" },
+    { name: "멀바우", slug: "round-timber-merbau" },
+    { name: "오크", slug: "round-timber-oak" },
+    { name: "애쉬", slug: "round-timber-ash" },
+    { name: "마사란두바", slug: "round-timber-massaranduba" },
+    { name: "펜슬시다", slug: "round-timber-pencil-cedar" },
+  ],
+};
+
+export const premiumLaminatedFilterGroup = {
+  name: "프리미엄 집성판(북미산)",
+  slug: FILTER_SLUGS.timber.premium,
+  options: [
+    { name: "전체", slug: "" },
+    { name: "오크 화이트", slug: "premium-oak-white" },
+    { name: "오크 레드", slug: "premium-oak-red" },
+    { name: "애쉬 화이트&레드", slug: "premium-ash-white-red" },
+    { name: "애쉬 그레이&브라운", slug: "premium-ash-gray-brown" },
+    { name: "메이플 탄화처리", slug: "premium-maple-carbonized" },
+  ],
+};
 
 export const categoryNavigation: CategoryNavigationItem[] = [
   {
@@ -303,6 +480,7 @@ export const categoryNavigation: CategoryNavigationItem[] = [
       { name: "오쿠메합판", slug: FILTER_SLUGS.plywood.okoume },
       { name: "요꼬(오징어)합판", slug: FILTER_SLUGS.plywood.yokko },
       { name: "OSB 합판", slug: FILTER_SLUGS.board.osb },
+      { name: "MDF", slug: FILTER_SLUGS.board.mdf },
       { name: "구조용보드(동화)", slug: FILTER_SLUGS.board.structuralDonghwa },
       { name: "시멘트보드", slug: FILTER_SLUGS.board.cement },
       { name: "석고보드", slug: FILTER_SLUGS.board.gypsum },
@@ -315,6 +493,12 @@ export const categoryNavigation: CategoryNavigationItem[] = [
       {
         name: "OSB 합판",
         slug: FILTER_SLUGS.board.osb,
+        showOnlyAll: true,
+        options: [{ name: "전체", slug: "" }],
+      },
+      {
+        name: "MDF",
+        slug: FILTER_SLUGS.board.mdf,
         showOnlyAll: true,
         options: [{ name: "전체", slug: "" }],
       },
@@ -363,13 +547,86 @@ export const categoryNavigation: CategoryNavigationItem[] = [
     slug: "timber-stair",
     items: [
       { name: "전체", slug: "all" },
-      { name: "집성판(솔리드/핑거조인트)", slug: FILTER_SLUGS.timber.solidFingerJoint },
-      { name: "집성계단(디딤판)", slug: FILTER_SLUGS.timber.stair },
-      { name: "핸드레일(집성/솔리드)", slug: FILTER_SLUGS.timber.handrail },
-      { name: "집성각재", slug: FILTER_SLUGS.timber.square },
-      { name: "핸드레일SET(소봉/대봉/손스침)", slug: FILTER_SLUGS.timber.handrailSet },
-      { name: "동원목 솔리드/주문제", slug: FILTER_SLUGS.timber.dongwon },
-      { name: "프리미엄 집성판(북미산)", slug: FILTER_SLUGS.timber.premium },
+      {
+        name: "집성판 (솔리드/핑거조인트)",
+        slug: FILTER_SLUGS.timber.solidFingerJoint,
+        children: timberJointFilterGroups.map((group) => ({
+          name: group.name,
+          slug: group.slug,
+        })),
+      },
+      {
+        name: timberSquareFilterGroup.name,
+        slug: timberSquareFilterGroup.slug,
+        children: timberSquareFilterGroup.options
+          .filter((option) => option.slug)
+          .map((option) => ({ name: option.name, slug: option.slug })),
+      },
+      {
+        name: roundTimberFilterGroup.name,
+        slug: roundTimberFilterGroup.slug,
+        children: roundTimberFilterGroup.options
+          .filter((option) => option.slug)
+          .map((option) => ({ name: option.name, slug: option.slug })),
+      },
+      {
+        name: premiumLaminatedFilterGroup.name,
+        slug: premiumLaminatedFilterGroup.slug,
+        children: premiumLaminatedFilterGroup.options
+          .filter((option) => option.slug)
+          .map((option) => ({ name: option.name, slug: option.slug })),
+      },
+      {
+        name: "집성계단(디딤판)",
+        slug: FILTER_SLUGS.timber.stair,
+        children: timberStairTreadFilterGroups.map((group) => ({
+          name: group.name,
+          slug: group.slug,
+        })),
+      },
+      {
+        name: "핸드레일(집성/솔리드)",
+        slug: FILTER_SLUGS.timber.handrail,
+        children: timberHandrailFilterGroup.options
+          .filter((option) => option.slug)
+          .map((option) => ({ name: option.name, slug: option.slug })),
+      },
+      {
+        name: timberHandrailSetFilterGroup.name,
+        slug: timberHandrailSetFilterGroup.slug,
+        children: timberHandrailSetFilterGroup.options
+          .filter((option) => option.slug)
+          .map((option) => ({ name: option.name, slug: option.slug })),
+      },
+    ],
+    filterGroups: [
+      {
+        name: "집성판 (솔리드/핑거조인트)",
+        slug: FILTER_SLUGS.timber.solidFingerJoint,
+        showOnlyAll: true,
+        options: [{ name: "전체", slug: "" }],
+      },
+      ...timberJointFilterGroups.map((group) => ({
+        ...group,
+        parentSlug: FILTER_SLUGS.timber.solidFingerJoint,
+        options: [{ name: "전체", slug: "" }, ...group.options],
+      })),
+      {
+        name: "집성계단(디딤판)",
+        slug: FILTER_SLUGS.timber.stair,
+        showOnlyAll: true,
+        options: [{ name: "전체", slug: "" }],
+      },
+      ...timberStairTreadFilterGroups.map((group) => ({
+        ...group,
+        parentSlug: FILTER_SLUGS.timber.stair,
+        options: [{ name: "전체", slug: "" }, ...group.options],
+      })),
+      timberHandrailFilterGroup,
+      timberSquareFilterGroup,
+      timberHandrailSetFilterGroup,
+      roundTimberFilterGroup,
+      premiumLaminatedFilterGroup,
     ],
   },
   {

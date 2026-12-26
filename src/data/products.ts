@@ -1,4 +1,20 @@
-import { CATEGORY_SLUGS, FILTER_SLUGS } from "./categories";
+import {
+  CATEGORY_SLUGS,
+  FILTER_SLUGS,
+  timberHandrailFilterGroup,
+  timberHandrailSetFilterGroup,
+  timberJointFilterGroups,
+  premiumLaminatedFilterGroup,
+  roundTimberFilterGroup,
+  timberSquareFilterGroup,
+  timberStairTreadFilterGroups,
+} from "./categories";
+
+export type JointGroup =
+  | "사이드핑거"
+  | "솔리드"
+  | "탑 핑거조인"
+  | "탑핑거";
 
 export type Product = {
   id: string;
@@ -7,6 +23,11 @@ export type Product = {
   detail: string;
   subcategoryName?: string;
   subGroup?: string;
+  jointType?: string;
+  jointGroup?: JointGroup;
+  woodSpecies?: string;
+  tags?: string[];
+  keywords?: string[];
   spec?: string;
   sizeGroup?: string;
   price: number;
@@ -496,6 +517,1450 @@ function createPlywoodProduct({
   };
 }
 
+type LaminatedBoardSeries = {
+  id: string;
+  productName: string;
+  subGroup: string;
+  specs: readonly string[];
+  keywords?: readonly string[];
+};
+
+function createLaminatedBoardProducts(
+  jointGroup: (typeof timberJointFilterGroups)[number],
+  seriesList: readonly LaminatedBoardSeries[],
+): Product[] {
+  return seriesList.flatMap((series) => {
+    const subgroupFilter = jointGroup.options.find(
+      (option) => option.name === series.subGroup,
+    );
+    if (!subgroupFilter) {
+      throw new Error(
+        `Missing ${jointGroup.name} filter option for ${series.subGroup}`,
+      );
+    }
+
+    return series.specs.map((spec, index) => {
+      const id = `laminated-${series.id}-${String(index + 1).padStart(2, "0")}`;
+      const tags = ["우드슬랩", "무절"].filter(
+        (tag) => series.productName.includes(tag) || spec.includes(tag),
+      );
+      return {
+        id,
+        slug: id,
+        name: `${series.productName} ${spec}`,
+        detail: spec,
+        subcategoryName: "집성판 (솔리드/핑거조인트)",
+        subGroup: series.subGroup,
+        jointType: jointGroup.name,
+        jointGroup: jointGroup.name,
+        woodSpecies: series.subGroup,
+        tags,
+        spec,
+        price: 35000,
+        vat: "별도",
+        unit: "장",
+        categorySlug: CATEGORY_SLUGS.timberStair,
+        categoryName: "집성목/계단재",
+        summary: `${series.productName} 상품입니다. 규격과 마감 정보를 확인해 주세요.`,
+        specs: [
+          { label: "중분류", value: "집성판 (솔리드/핑거조인트)" },
+          { label: "조인트 유형", value: jointGroup.name },
+          { label: "수종 / 세부 유형", value: series.subGroup },
+          { label: "규격", value: spec },
+          { label: "판매 단위", value: "장" },
+        ],
+        purchaseNotes: standardPurchaseNotes,
+        filterSlugs: [
+          FILTER_SLUGS.timber.solidFingerJoint,
+          jointGroup.slug,
+          subgroupFilter.slug,
+        ],
+        createdAt: "2026-12-25",
+        keywords: Array.from(
+          new Set([
+            series.subGroup,
+            series.productName,
+          ...tags,
+            ...(series.keywords ?? []),
+          ]),
+        ),
+        image:
+          "https://images.unsplash.com/photo-1601058268499-e52658b8bb88?auto=format&fit=crop&w=900&q=85",
+      };
+    });
+  });
+}
+
+type StairTreadSeries = {
+  id: string;
+  productName: string;
+  woodSpecies: string;
+  keywords?: readonly string[];
+  specs: readonly string[];
+};
+
+function createStairTreadProducts(
+  jointGroup: (typeof timberStairTreadFilterGroups)[number],
+  seriesList: readonly StairTreadSeries[],
+): Product[] {
+  return seriesList.flatMap((series) => {
+    const speciesFilter = jointGroup.options.find(
+      (option) => option.name === series.woodSpecies,
+    );
+    if (!speciesFilter) {
+      throw new Error(
+        `Missing ${jointGroup.name} filter option for ${series.woodSpecies}`,
+      );
+    }
+
+    return series.specs.map((spec, index) => {
+      const id = `stair-tread-${series.id}-${String(index + 1).padStart(2, "0")}`;
+      return {
+        id,
+        slug: id,
+        name: `${series.productName} ${spec}`,
+        detail: spec,
+        subcategoryName: "집성계단(디딤판)",
+        subGroup: series.woodSpecies,
+        jointType: jointGroup.name,
+        jointGroup: jointGroup.name,
+        woodSpecies: series.woodSpecies,
+        spec,
+        price: 35000,
+        vat: "별도",
+        unit: "장",
+        categorySlug: CATEGORY_SLUGS.timberStair,
+        categoryName: "집성목/계단재",
+        summary: `${series.productName} 상품입니다. 규격을 확인해 주세요.`,
+        specs: [
+          { label: "중분류", value: "집성계단(디딤판)" },
+          { label: "조인트 유형", value: jointGroup.name },
+          { label: "수종", value: series.woodSpecies },
+          { label: "규격", value: spec },
+          { label: "판매 단위", value: "장" },
+        ],
+        purchaseNotes: standardPurchaseNotes,
+        filterSlugs: [
+          FILTER_SLUGS.timber.stair,
+          jointGroup.slug,
+          speciesFilter.slug,
+        ],
+        createdAt: "2026-12-26",
+        keywords: Array.from(
+          new Set([
+            series.woodSpecies,
+            series.productName,
+            ...(series.keywords ?? []),
+          ]),
+        ),
+        image:
+          "https://images.unsplash.com/photo-1601058268499-e52658b8bb88?auto=format&fit=crop&w=900&q=85",
+      };
+    });
+  });
+}
+
+type HandrailProductInput = {
+  id: string;
+  name: string;
+  filterSlug: string;
+  detail: string;
+  specs: { label: string; value: string }[];
+  keywords?: readonly string[];
+};
+
+function createHandrailProduct({
+  id,
+  name,
+  filterSlug,
+  detail,
+  specs,
+  keywords = [],
+}: HandrailProductInput): Product {
+  const filterOption = timberHandrailFilterGroup.options.find(
+    (option) => option.slug === filterSlug,
+  );
+  if (!filterOption) {
+    throw new Error(`Missing handrail filter option for ${name}`);
+  }
+
+  return {
+    id,
+    slug: id,
+    name,
+    detail,
+    subcategoryName: timberHandrailFilterGroup.name,
+    subGroup: filterOption.name,
+    price: 35000,
+    vat: "별도",
+    unit: "개",
+    categorySlug: CATEGORY_SLUGS.timberStair,
+    categoryName: "집성목/계단재",
+    summary: `${name} 상품입니다. 규격과 가공 조건을 확인해 주세요.`,
+    specs: [
+      { label: "소항목", value: timberHandrailFilterGroup.name },
+      { label: "대소항목", value: filterOption.name },
+      ...specs,
+    ],
+    purchaseNotes: standardPurchaseNotes,
+    filterSlugs: [timberHandrailFilterGroup.slug, filterOption.slug],
+    createdAt: "2026-12-26",
+    keywords: Array.from(
+      new Set([
+        name,
+        filterOption.name,
+        ...keywords,
+        ...specs.map((spec) => spec.value),
+      ]),
+    ),
+    image:
+      "https://images.unsplash.com/photo-1601058268499-e52658b8bb88?auto=format&fit=crop&w=900&q=85",
+  };
+}
+
+type TimberSquareProductInput = {
+  id: string;
+  name: string;
+  woodSpecies: string;
+  specs: readonly string[];
+  keywords?: readonly string[];
+};
+
+function createTimberSquareProduct({
+  id,
+  name,
+  woodSpecies,
+  specs,
+  keywords = [],
+}: TimberSquareProductInput): Product {
+  const speciesFilter = timberSquareFilterGroup.options.find(
+    (option) => option.name === woodSpecies,
+  );
+  if (!speciesFilter) {
+    throw new Error(`Missing glulam square filter option for ${woodSpecies}`);
+  }
+
+  return {
+    id,
+    slug: id,
+    name,
+    detail: `규격 옵션 ${specs.length}종`,
+    subcategoryName: timberSquareFilterGroup.name,
+    subGroup: woodSpecies,
+    woodSpecies,
+    spec: specs.join(" / "),
+    price: 35000,
+    vat: "별도",
+    unit: "개",
+    categorySlug: CATEGORY_SLUGS.timberStair,
+    categoryName: "집성목/계단재",
+    summary: `${name} 상품입니다. 규격 옵션을 확인해 주세요.`,
+    specs: [
+      { label: "소항목", value: timberSquareFilterGroup.name },
+      { label: "수종", value: woodSpecies },
+      ...specs.map((value, index) => ({
+        label: `규격 ${index + 1}`,
+        value,
+      })),
+    ],
+    purchaseNotes: standardPurchaseNotes,
+    filterSlugs: [timberSquareFilterGroup.slug, speciesFilter.slug],
+    createdAt: "2026-12-26",
+    keywords: Array.from(
+      new Set([woodSpecies, name, ...keywords, ...specs]),
+    ),
+    image:
+      "https://images.unsplash.com/photo-1601058268499-e52658b8bb88?auto=format&fit=crop&w=900&q=85",
+  };
+}
+
+type TimberProductFilterGroup = {
+  name: string;
+  slug: string;
+  options: { name: string; slug: string }[];
+};
+
+type TimberGroupedProductInput = {
+  id: string;
+  name: string;
+  filterGroup: TimberProductFilterGroup;
+  filterOptionName: string;
+  detail: string;
+  specs: readonly { label: string; value: string }[];
+  woodSpecies?: string;
+  keywords?: readonly string[];
+};
+
+function createTimberGroupedProduct({
+  id,
+  name,
+  filterGroup,
+  filterOptionName,
+  detail,
+  specs,
+  woodSpecies,
+  keywords = [],
+}: TimberGroupedProductInput): Product {
+  const option = filterGroup.options.find(
+    (item) => item.name === filterOptionName,
+  );
+  if (!option) {
+    throw new Error(
+      `Missing ${filterGroup.name} filter option for ${filterOptionName}`,
+    );
+  }
+
+  return {
+    id,
+    slug: id,
+    name,
+    detail,
+    subcategoryName: filterGroup.name,
+    subGroup: option.name,
+    ...(woodSpecies ? { woodSpecies } : {}),
+    price: 35000,
+    vat: "별도",
+    unit: "개",
+    categorySlug: CATEGORY_SLUGS.timberStair,
+    categoryName: "집성목/계단재",
+    summary: `${name} 상품입니다. 규격과 구성 정보를 확인해 주세요.`,
+    specs: [
+      { label: "소항목", value: filterGroup.name },
+      { label: "대소항목", value: option.name },
+      ...(woodSpecies ? [{ label: "수종", value: woodSpecies }] : []),
+      ...specs,
+    ],
+    purchaseNotes: standardPurchaseNotes,
+    filterSlugs: [filterGroup.slug, option.slug],
+    createdAt: "2026-12-26",
+    keywords: Array.from(
+      new Set([
+        name,
+        option.name,
+        ...(woodSpecies ? [woodSpecies] : []),
+        ...keywords,
+        ...specs.map((spec) => spec.value),
+      ]),
+    ),
+    image:
+      "https://images.unsplash.com/photo-1601058268499-e52658b8bb88?auto=format&fit=crop&w=900&q=85",
+  };
+}
+
+function variantSpecs(label: string, variants: readonly string[]) {
+  return variants.map((value, index) => ({
+    label: `${label} ${index + 1}`,
+    value,
+  }));
+}
+
+const sideFingerLaminatedSeries: LaminatedBoardSeries[] = [
+  {
+    id: "side-oak",
+    productName: "오크 집성판(사이드핑거)",
+    subGroup: "오크",
+    specs: [
+      "T12X915X2300MM",
+      "12X1220X2440MM",
+      "T15X915X2300MM",
+      "15X1220X2440MM",
+      "T18X915X2300MM",
+      "18X1220X2440MM",
+      "T24X915X2300MM",
+      "24X1220X2440MM",
+      "T30X915X2300MM",
+      "30X1220X2440MM",
+    ],
+  },
+  {
+    id: "side-ash",
+    productName: "애쉬 집성판(사이드핑거)",
+    subGroup: "애쉬",
+    keywords: ["애쉬-집성판", "애쉬 집성판", "애시", "Ash"],
+    specs: [
+      "T12X915X2300MM",
+      "12X1220X2440MM",
+      "T15X915X2300MM",
+      "15X1220X2440MM",
+      "T18X915X2300MM",
+      "18X1220X2440MM",
+      "T24X915X2300MM",
+      "24X1220X2440MM",
+      "T30X915X2300MM",
+      "30X1220X2440MM",
+    ],
+  },
+  {
+    id: "side-merbau",
+    productName: "멀바우 집성판(사이드핑거)",
+    subGroup: "멀바우",
+    specs: [
+      "T12X915X2300MM",
+      "12X1220X2440MM",
+      "T15X915X2300MM",
+      "15X1220X2440MM",
+      "T18X915X2300MM",
+      "18X1220X2440MM",
+      "T24X915X2300MM",
+      "24X1220X2440MM",
+      "T30X915X2300MM",
+      "30X1220X2440MM",
+    ],
+  },
+  {
+    id: "side-lauan",
+    productName: "라왕 집성판(사이드핑거)",
+    subGroup: "라왕",
+    specs: [
+      "T12X915X2300MM",
+      "12X1220X2440MM",
+      "T15X915X2300MM",
+      "15X1220X2440MM",
+      "T18X915X2300MM",
+      "18X1220X2440MM",
+      "T24X915X2300MM",
+      "24X1220X2440MM",
+      "T30X915X2300MM",
+      "30X1220X2440MM",
+      "T18X600X3600MM",
+      "T30X600X3600MM",
+    ],
+  },
+  {
+    id: "side-lauan-antique-brush",
+    productName: "라왕집성판(사이드핑거)앤틱브러쉬",
+    subGroup: "라왕 앤틱브러쉬",
+    specs: ["T24X910X2440MM"],
+  },
+  {
+    id: "side-rubberwood",
+    productName: "고무나무 집성판(사이드핑거)",
+    subGroup: "고무나무",
+    specs: [
+      "T12X1220X2440MM",
+      "T15X1220X2440MM",
+      "T18X1220X2440MM",
+      "T24X1220X2440MM",
+      "T30X1220X2440MM",
+    ],
+  },
+  {
+    id: "side-hinoki",
+    productName: "히노끼 집성판(사이드핑거)",
+    subGroup: "히노끼",
+    specs: [
+      "T12*1220*2440mm(유절)",
+      "T12*1220*2440mm(무절)",
+      "T15*1220*2440mm(유절)",
+      "T15*1220*2440mm(무절)",
+      "T18*1220*2440mm(유절)",
+      "T18*1220*2440mm(무절)",
+      "T24*1220*2440mm(유절)",
+      "T24*1220*2440mm(무절)",
+      "T30*1220*2440mm(유절)",
+      "T30*1220*2440mm(무절)",
+    ],
+  },
+  {
+    id: "side-teak",
+    productName: "티크 집성판(사이드핑거)",
+    subGroup: "티크",
+    specs: [
+      "T12*910*2400mm",
+      "12*1220*2440mm",
+      "T15*910*2400mm",
+      "15*1220*2440mm",
+      "T18*910*2400mm",
+      "18*1220*2440mm",
+      "T24*910*2400mm",
+      "24*1220*2440mm",
+      "T30*910*2400mm",
+      "30*1220*2440mm",
+      "T35*890*2300mm",
+    ],
+  },
+  {
+    id: "side-teak-live-edge",
+    productName: "티크 집성판(사이드핑거)라이브엣지",
+    subGroup: "티크 라이브엣지",
+    specs: [
+      "T18*820전,후*1800mm",
+      "T18*820전,후*1800mm(오일도장)",
+    ],
+  },
+  {
+    id: "side-teak-gibri",
+    productName: "티크 집성판(사이드핑거)지브리",
+    subGroup: "티크 지브리",
+    specs: [
+      "T15*910*2440mm",
+      "T18*910*2440mm",
+      "T24*910*2440mm",
+      "T30*1220*2440mm",
+    ],
+  },
+  {
+    id: "side-acacia",
+    productName: "아카시아 집성판(사이드핑거)",
+    subGroup: "아카시아",
+    specs: [
+      "T12*1220*2440mm",
+      "T15*1220*2440mm",
+      "T18*1220*2440mm",
+      "T24*1220*2440mm",
+      "T30*1220*2440mm",
+    ],
+  },
+  {
+    id: "side-walnut",
+    productName: "월넛 집성판(사이드핑거)",
+    subGroup: "월넛",
+    specs: [
+      "T15*910*2440mm",
+      "T15*1220*2440mm",
+      "T18*910*2440mm",
+      "T18*1220*2440mm",
+      "T24*910*2440mm",
+      "T24*1220*2440mm",
+      "T30*910*2440mm",
+      "T30*1220*2440mm",
+    ],
+  },
+  {
+    id: "side-sonokeling",
+    productName: "소노클링 집성판(사이드핑거)",
+    subGroup: "소노클링",
+    specs: [
+      "T15*910*2400mm",
+      "T18*910*2400mm",
+      "T24*910*2400mm",
+      "T30*910*2400mm",
+    ],
+  },
+  {
+    id: "side-sonokeling-zebra",
+    productName: "소노클링 집성판(사이드핑거)지브라",
+    subGroup: "소노클링 지브라",
+    specs: [
+      "T15*910*2400mm",
+      "T18*910*2400mm",
+      "T24*910*2400mm",
+      "T30*910*2400mm",
+      "T38*610*2400mm",
+    ],
+  },
+  {
+    id: "side-albizia",
+    productName: "알비지아 집성판(사이드핑거)",
+    subGroup: "알비지아",
+    specs: ["T18*910*2440mm", "T18*1220*2440mm"],
+  },
+  {
+    id: "side-elder",
+    productName: "엘너 집성판(사이드핑거)",
+    subGroup: "엘너",
+    keywords: ["엘더", "엘더 집성판", "elder", "alder"],
+    specs: [
+      "T20*915*2300mm",
+      "20*1220*2440mm",
+      "T25*915*2300mm",
+      "25*1220*2440mm",
+      "T33*915*2300mm",
+      "33*1220*2440mm",
+      "T20*910*2000mm(솔리드)",
+      "T20*910*2200mm(솔리드)",
+    ],
+  },
+  {
+    id: "side-mahogany",
+    productName: "마호니 집성판(사이드핑거)",
+    subGroup: "마호니",
+    specs: [
+      "T12*910*2400mm",
+      "T12*1220*2440mm",
+      "T15*910*2400mm",
+      "T15*1220*2440mm",
+      "T18*910*2400mm",
+      "T18*1220*2440mm",
+      "T24*910*2400mm",
+      "T24*1220*2440mm",
+      "T30*910*2400mm",
+      "T30*1220*2440mm",
+    ],
+  },
+  {
+    id: "side-birch",
+    productName: "자작 집성판(사이드핑거)",
+    subGroup: "자작",
+    specs: [
+      "T15*910*2440mm",
+      "T15*1220*2440mm",
+      "T18*910*2440mm",
+      "T18*1220*2440mm",
+      "T24*910*2440mm",
+      "T24*1220*2440mm",
+      "T30*910*2440mm",
+      "T30*1220*2440mm",
+      "T18*915*1800mm(솔리드)",
+      "T20*915*1800mm(솔리드)",
+      "T30*915*1800mm(솔리드)",
+    ],
+  },
+  {
+    id: "side-kempas",
+    productName: "켐파스 집성판(사이드핑거)",
+    subGroup: "켐파스",
+    specs: ["T18*910*2400mm", "T18*1220*2440mm(4*8)"],
+  },
+  {
+    id: "side-beech",
+    productName: "비치 집성판(사이드핑거)",
+    subGroup: "비치",
+    specs: ["T18*1220*2440mm(4*8)", "T20*610*3600mm"],
+  },
+  {
+    id: "side-red-cedar",
+    productName: "적삼목 집성판(사이드핑거)",
+    subGroup: "적삼목",
+    specs: [
+      "T24*1200*2400mm(무절)",
+      "T24*1200*2440mm(유절)솔리드",
+    ],
+  },
+];
+
+const topFingerLaminatedSeries: LaminatedBoardSeries[] = [
+  {
+    id: "top-radiata",
+    productName: "리디에타 집성판(탑핑거)",
+    subGroup: "리디에타",
+    specs: [
+      "T12*915*2300mm",
+      "12*1220*2440mm",
+      "T15*915*2300mm",
+      "15*1220*2440mm",
+      "T18*915*2300mm",
+      "18*1220*2440mm",
+      "T24*915*2300mm",
+      "24*1220*2440mm",
+      "T30*915*2300mm",
+      "30*1220*2440mm",
+    ],
+  },
+  {
+    id: "top-cedar",
+    productName: "삼목 집성판(탑핑거)",
+    subGroup: "삼목",
+    specs: [
+      "T12*1220*2440mm",
+      "T15*1220*2440mm",
+      "T18*1220*2440mm",
+      "T24*1220*2440mm",
+      "T30*1220*2440mm",
+    ],
+  },
+  {
+    id: "top-red-pine",
+    productName: "레드파인 집성판(탑핑거)",
+    subGroup: "레드파인",
+    specs: [
+      "T12*915*2300mm",
+      "T15*915*2300mm",
+      "T18*915*2300mm",
+      "T24*915*2300mm",
+      "T30*915*2300mm",
+      "T15*1220*2440mm(4*8)",
+      "T18*1220*2440mm(4*8)",
+    ],
+  },
+];
+
+const solidLaminatedSeries: LaminatedBoardSeries[] = [
+  {
+    id: "solid-merbau",
+    productName: "멀바우 집성판(솔리드)",
+    subGroup: "멀바우",
+    specs: [
+      "T18X910X1800MM",
+      "T18X910X2000MM",
+      "T18X910X2400MM",
+      "T24X910X2100MM",
+      "T24X910X2400MM",
+      "T38X910X1800MM",
+      "T40X800X1800MM",
+      "T40X800X2000MM",
+      "T45X910X1800MM",
+      "T18X600X1600MM(코팅)",
+    ],
+  },
+  {
+    id: "solid-merbau-slab",
+    productName: "멀바우 집성판(솔리드)우드슬랩",
+    subGroup: "멀바우",
+    specs: [
+      "T40X780~820X1800MM",
+      "T40X780~820X2000MM",
+      "T40X780~820X2100MM",
+      "T40X830~850X1800MM",
+      "T40X830~850X2000MM",
+      "T40X830~850X2100MM",
+      "T40X860~880X1800MM",
+      "T40X860~880X2000MM",
+      "T40X860~880X2100MM",
+      "T40X830X1800MM(코팅)",
+      "T40X830X2000MM(코팅)",
+      "T40X830X2200MM(코팅)",
+    ],
+  },
+  {
+    id: "solid-lauan",
+    productName: "라왕 집성판(솔리드)",
+    subGroup: "라왕",
+    specs: [
+      "T18X910X2440MM",
+      "18X1220X2440MM",
+      "T24X910X2440MM",
+      "24X1220X2440MM",
+      "T30X910X2440MM",
+      "30X1220X2440MM",
+    ],
+  },
+  {
+    id: "solid-hinoki",
+    productName: "히노끼 집성판(솔리드)",
+    subGroup: "히노끼",
+    specs: [
+      "T12*1220*2440mm",
+      "T15*1220*2440mm",
+      "T18*1220*2440mm",
+      "T18*1220*2440mm(무절)",
+      "T24*1220*2440mm",
+      "T30*1220*2440mm",
+    ],
+  },
+  {
+    id: "solid-teak",
+    productName: "티크 집성판(솔리드)",
+    subGroup: "티크",
+    specs: [
+      "T18*910*1800~2200mm(A급)",
+      "T24*910*1800~2000mm(A급)",
+      "T30*910*1800~2200mm(A급)",
+    ],
+  },
+  {
+    id: "solid-teak-slab",
+    productName: "티크 집성판(솔리드)우드슬랩",
+    subGroup: "티크",
+    specs: [
+      "T40*830*1800mm",
+      "T40*830*1900mm",
+      "T40*830*2000mm",
+    ],
+  },
+  {
+    id: "solid-radiata",
+    productName: "라디에타 집성판(솔리드)",
+    subGroup: "라디에타",
+    specs: [
+      "T12*1220*2440mm(유절)",
+      "T12*1220*2440mm(무절)",
+      "T12*1220*2440mm(1면무절)",
+      "T15*1220*2440mm(유절)",
+      "T15*1220*2440mm(무절)",
+      "T15*1220*2440mm(1면무절)",
+      "T18*1220*2440mm(유절)",
+      "T18*1220*2440mm(무절)",
+      "T18*1220*2440mm(1면무절)",
+      "T24*1220*2440mm(유절)",
+      "T24*1220*2440mm(무절)",
+      "T24*1220*2440mm(1면무절)",
+      "T30*1220*2440mm(유절)",
+      "T30*1220*2440mm(무절)",
+      "T30*1220*2440mm(1면무절)",
+    ],
+  },
+  {
+    id: "solid-cedar",
+    productName: "삼목 집성판(솔리드)",
+    subGroup: "삼목",
+    specs: [
+      "T12*1220*2440mm",
+      "T15*1220*2440mm",
+      "T18*1220*2440mm",
+      "T24*1220*2440mm",
+      "T30*1220*2440mm",
+    ],
+  },
+  {
+    id: "solid-acacia",
+    productName: "아카시아 집성판(무절)",
+    subGroup: "아카시아",
+    specs: [
+      "T12*1220*2440mm",
+      "T15*1220*2440mm",
+      "T18*1220*2440mm",
+      "T24*1220*2440mm",
+      "T30*1220*2440mm",
+    ],
+  },
+  {
+    id: "solid-walnut",
+    productName: "월넛 집성판(솔리드)",
+    subGroup: "월넛",
+    specs: [
+      "T18*1220*2440mm",
+      "T19*910*2400mm",
+      "T20*1000*1800mm",
+      "T20*1000*2100mm",
+      "T20*1000*2400mm",
+    ],
+  },
+  {
+    id: "solid-spruce",
+    productName: "스프러스 집성판(솔리드)",
+    subGroup: "스프러스",
+    specs: [
+      "T12*1220*2440mm",
+      "T15*1220*2440mm",
+      "T18*1220*2440mm",
+      "T24*1220*2440mm",
+      "T30*1220*2440mm",
+      "T40*1220*2440mm",
+      "T45*1220*2440mm",
+      "T18*1220*2440mm(무절/탑핑거)",
+      "T24*1220*2440mm(무절/탑핑거)",
+    ],
+  },
+  {
+    id: "solid-sonokeling-slab",
+    productName: "소노클링 집성판(솔리드)우드슬랩",
+    subGroup: "소노클링",
+    specs: [
+      "T40*780~820*2010mm",
+      "T40*830~850*2010mm",
+      "T40*860~880*2010mm",
+    ],
+  },
+  {
+    id: "solid-albizia",
+    productName: "알비지아 집성판(솔리드)",
+    subGroup: "알비지아",
+    specs: [
+      "T18*910*1800mm",
+      "T18*910*2000mm",
+      "T20*850*1800mm",
+      "T30*850*2100mm",
+    ],
+  },
+  {
+    id: "solid-albizia-slab",
+    productName: "알비지아 집성판(솔리드)우드슬랩",
+    subGroup: "알비지아",
+    specs: [
+      "T40*810~840*1900mm",
+      "T40*830~860*1900mm(코팅)",
+      "T40*830~860*2000mm(코팅)",
+    ],
+  },
+  {
+    id: "solid-red-pine",
+    productName: "레드파인 집성판(솔리드)",
+    subGroup: "레드파인",
+    specs: [
+      "T12*1220*2440mm(유절)",
+      "T15*1220*2440mm(유절)",
+      "T18*1220*2440mm(유절)",
+      "T24*1220*2440mm(유절)",
+      "T30*1220*2440mm(유절)",
+    ],
+  },
+  {
+    id: "solid-mahogany",
+    productName: "마호니 집성판(솔리드)",
+    subGroup: "마호니",
+    specs: [
+      "T18*910*1800mm",
+      "T18*910*2100mm",
+      "T18*910*2200mm",
+      "T18*910*2300mm",
+      "T18*910*2400mm",
+      "T18*1220*2130mm(4*7)",
+    ],
+  },
+  {
+    id: "solid-paulownia",
+    productName: "오동나무 집성판(솔리드)",
+    subGroup: "오동나무",
+    specs: [
+      "T9*1220*2440mm",
+      "T12*1220*2440mm",
+      "T15*1220*2440mm",
+      "T18*1220*2440mm",
+    ],
+  },
+  {
+    id: "solid-birch",
+    productName: "박달나무 집성판(솔리드)",
+    subGroup: "박달나무",
+    specs: [
+      "T18*915*1500mm",
+      "T18*915*1600mm",
+      "T18*915*1700mm",
+      "T18*915*2110mm",
+      "T24*915*1900mm",
+      "T24*915*2100mm",
+    ],
+  },
+];
+
+const laminatedBoardProducts = [
+  ...createLaminatedBoardProducts(
+    timberJointFilterGroups[0],
+    sideFingerLaminatedSeries,
+  ),
+  ...createLaminatedBoardProducts(
+    timberJointFilterGroups[1],
+    solidLaminatedSeries,
+  ),
+  ...createLaminatedBoardProducts(
+    timberJointFilterGroups[2],
+    topFingerLaminatedSeries,
+  ),
+];
+
+const sideFingerStairTreadSeries: StairTreadSeries[] = [
+  {
+    id: "side-oak",
+    productName: "오크 집성판(사이드핑거)계단재",
+    woodSpecies: "오크",
+    specs: [
+      "T30*300*3600mm",
+      "T33*300*3600mm",
+      "T38*300*3600mm",
+      "T38*610*3600mm",
+    ],
+  },
+  {
+    id: "side-merbau",
+    productName: "멀바우 집성판(사이드핑거)계단재",
+    woodSpecies: "멀바우",
+    specs: [
+      "T30*300*3600mm",
+      "T33*300*3600mm",
+      "T38*300*3600mm",
+      "T30*600*3600mm",
+      "T38*600*3600mm",
+    ],
+  },
+  {
+    id: "side-ash",
+    productName: "애쉬 집성판(사이드핑거)계단재",
+    woodSpecies: "애쉬",
+    keywords: ["애쉬-집성판", "애쉬 집성판", "Ash"],
+    specs: [
+      "T30*300*3600mm",
+      "T33*300*3600mm",
+      "T38*300*3600mm",
+      "T38*610*3600mm",
+    ],
+  },
+  {
+    id: "side-lauan",
+    productName: "라왕 집성판(사이드핑거)계단재",
+    woodSpecies: "라왕",
+    specs: [
+      "T30*300*3600mm",
+      "T38*300*3600mm",
+      "T40*600*3600mm",
+      "T45*1220*2440mm",
+    ],
+  },
+  {
+    id: "side-acacia",
+    productName: "아카시아 집성목(사이드핑거)계단재",
+    woodSpecies: "아카시아",
+    specs: ["T30*300*3600mm", "T38*300*3600mm"],
+  },
+  {
+    id: "side-rubberwood",
+    productName: "고무나무 집성판(사이드핑거)계단재",
+    woodSpecies: "고무나무",
+    specs: [
+      "T30*300*3600mm",
+      "T33*300*3600mm",
+      "T38*300*3600mm",
+      "T30*600*3600mm",
+      "T33*600*3600mm",
+      "T38*600*3600mm",
+    ],
+  },
+  {
+    id: "side-teak",
+    productName: "티크 집성판(사이드핑거)계단재",
+    woodSpecies: "티크",
+    specs: [
+      "T30*300*3600mm",
+      "T33*300*3600mm",
+      "T36*300*3600mm",
+      "T38*600*3600mm",
+    ],
+  },
+  {
+    id: "side-walnut",
+    productName: "월넛 집성판(사이드핑거)계단재",
+    woodSpecies: "월넛",
+    specs: ["T30*300*3600mm", "T36*300*3600mm", "T38*300*3600mm"],
+  },
+  {
+    id: "side-sonokeling",
+    productName: "소노클링 집성판(사이드핑거)계단재",
+    woodSpecies: "소노클링",
+    specs: ["T30*300*3600mm"],
+  },
+  {
+    id: "side-albizia",
+    productName: "알비지아 집성판(사이드핑거)계단재",
+    woodSpecies: "알비지아",
+    specs: ["T33*300*3600mm", "T36*300*3600mm"],
+  },
+  {
+    id: "side-birch",
+    productName: "자작나무 집성판(사이드핑거)계단재",
+    woodSpecies: "자작나무",
+    specs: [
+      "T33*300*3600mm",
+      "T38*300*3600mm",
+      "T33*610*3600mm",
+    ],
+  },
+  {
+    id: "side-torem",
+    productName: "토렘 집성판(사이드핑거)계단재",
+    woodSpecies: "토렘",
+    keywords: ["마사란두바"],
+    specs: ["T33*300*3600mm"],
+  },
+  {
+    id: "side-beech",
+    productName: "비치 집성판(사이드핑거)계단재",
+    woodSpecies: "비치",
+    specs: ["T40*300*3600mm"],
+  },
+];
+
+const topFingerJoinStairTreadSeries: StairTreadSeries[] = [
+  {
+    id: "top-finger-join-red-pine",
+    productName: "레드파인 집성판(탑 핑거조인)계단재",
+    woodSpecies: "레드파인",
+    specs: [
+      "T33*300*3600mm",
+      "T38*300*3600mm",
+      "T30*610*3600mm",
+      "T33*610*3600mm",
+      "T38*610*3600mm",
+    ],
+  },
+];
+
+const topFingerStairTreadSeries: StairTreadSeries[] = [
+  {
+    id: "top-finger-radiata-pine",
+    productName: "라디에타파인 집성판(탑핑거)계단재",
+    woodSpecies: "라디에타파인",
+    specs: [
+      "T30*300*3600mm",
+      "T30*600*3600mm",
+      "T33*300*3600mm",
+      "T33*600*3600mm",
+      "T38*300*3600mm",
+      "T38*600*3600mm",
+    ],
+  },
+];
+
+const stairTreadProducts = [
+  ...createStairTreadProducts(
+    timberStairTreadFilterGroups[0],
+    sideFingerStairTreadSeries,
+  ),
+  ...createStairTreadProducts(
+    timberStairTreadFilterGroups[1],
+    topFingerJoinStairTreadSeries,
+  ),
+  ...createStairTreadProducts(
+    timberStairTreadFilterGroups[2],
+    topFingerStairTreadSeries,
+  ),
+];
+
+const handrailProducts: Product[] = [
+  createHandrailProduct({
+    id: "glulam-handrail-oval-standard",
+    name: "집성핸드레일 계란형(타원형)",
+    filterSlug: FILTER_SLUGS.timber.handrailOval,
+    detail: "기성 규격 3종",
+    specs: [
+      {
+        label: "규격 옵션",
+        value: "T36*60*3600mm / T36*68*3600mm / T38*68*3600mm",
+      },
+    ],
+    keywords: ["기성", "타원형", "계란형"],
+  }),
+  createHandrailProduct({
+    id: "glulam-handrail-oval-coated",
+    name: "집성핸드레일 계란형(타원형) 코팅",
+    filterSlug: FILTER_SLUGS.timber.handrailOval,
+    detail: "코팅 및 홈 가공 규격 2종",
+    specs: [
+      {
+        label: "규격 및 홈",
+        value:
+          "T36*60*3600mm(코팅) 42mm홈 / T38*68*3600mm(코팅) 52mm홈",
+      },
+    ],
+    keywords: ["코팅", "42mm홈", "52mm홈"],
+  }),
+  createHandrailProduct({
+    id: "glulam-handrail-oval-custom",
+    name: "핸드레일 계란형(타원형) 주문재",
+    filterSlug: FILTER_SLUGS.timber.handrailOval,
+    detail: "추천 규격 2종",
+    specs: [
+      {
+        label: "추천 규격 옵션",
+        value:
+          "T36*60*3600mm(추천규격) / T36*68*3600mm(추천규격)",
+      },
+    ],
+    keywords: ["주문재", "주문 제작", "추천규격"],
+  }),
+  createHandrailProduct({
+    id: "glulam-handrail-round",
+    name: "집성핸드레일 원주형(원형) ∮38*3600mm",
+    filterSlug: FILTER_SLUGS.timber.handrailRound,
+    detail: "홈 규격 선택 · ∮38*3600mm",
+    specs: [
+      { label: "규격", value: "∮38*3600mm" },
+      { label: "홈 규격 옵션", value: "22mm / 25mm / 27mm" },
+    ],
+    keywords: [
+      "원주형",
+      "원형",
+      "홈22mm",
+      "홈25mm",
+      "홈27mm",
+      "∮38*3600mm 홈22/25/27mm",
+    ],
+  }),
+  createHandrailProduct({
+    id: "glulam-handrail-square",
+    name: "집성핸드레일 각재형",
+    filterSlug: FILTER_SLUGS.timber.handrailSquare,
+    detail: "홈 규격 선택 · T36*60*3600mm",
+    specs: [
+      { label: "규격", value: "T36*60*3600mm" },
+      { label: "홈 규격 옵션", value: "42mm / 52mm" },
+    ],
+    keywords: ["각재형", "사각", "홈42mm", "홈52mm"],
+  }),
+  createHandrailProduct({
+    id: "glulam-handrail-square-custom",
+    name: "핸드레일 각재형(사각) 주문재",
+    filterSlug: FILTER_SLUGS.timber.handrailSquare,
+    detail: "두께 및 폭 주문 가공",
+    specs: [
+      { label: "두께 범위", value: "T 20~60mm 이상 가능" },
+      { label: "폭 범위", value: "W 30~100mm 이상 가능" },
+    ],
+    keywords: ["각재형", "사각", "주문재", "주문 가공"],
+  }),
+  createHandrailProduct({
+    id: "glulam-round-rod-pine",
+    name: "환봉(원형)집성 미송 ∮38*3600mm",
+    filterSlug: FILTER_SLUGS.timber.handrailRodGlulam,
+    detail: "미송 · 12자",
+    specs: [
+      { label: "수종", value: "미송" },
+      { label: "규격", value: "∮38*3600mm(12자)" },
+    ],
+    keywords: ["환봉", "원형", "미송", "12자"],
+  }),
+  createHandrailProduct({
+    id: "glulam-round-rod-oak",
+    name: "환봉(원형)집성 오크 ∮38*3600mm",
+    filterSlug: FILTER_SLUGS.timber.handrailRodGlulam,
+    detail: "오크 · 12자",
+    specs: [
+      { label: "수종", value: "오크" },
+      { label: "규격", value: "∮38*3600mm(12자)" },
+    ],
+    keywords: ["환봉", "원형", "오크", "12자"],
+  }),
+  createHandrailProduct({
+    id: "glulam-round-rod-custom",
+    name: "환봉(원형)집성 주문재",
+    filterSlug: FILTER_SLUGS.timber.handrailRodGlulam,
+    detail: "직경 및 길이 주문 가공",
+    specs: [
+      { label: "직경 범위", value: "∮30~300mm 이상 가능" },
+      { label: "길이 범위", value: "2400~3600mm 이상 가능" },
+    ],
+    keywords: ["환봉", "원형", "주문재", "주문 가공"],
+  }),
+  createHandrailProduct({
+    id: "glulam-half-round-custom",
+    name: "반원주목(집성 or 솔리드) 주문재",
+    filterSlug: FILTER_SLUGS.timber.handrailHalfRound,
+    detail: "추천 규격 및 주문 가공",
+    specs: [
+      {
+        label: "추천 규격 옵션",
+        value:
+          "∮40(20)*3600mm / ∮50(25)*3600mm / ∮60(30)*3600mm",
+      },
+      {
+        label: "주문 가공 범위",
+        value: "∮최대 120mm 이상 모든 규격 가공 가능",
+      },
+    ],
+    keywords: ["반원주목", "반원형", "집성", "솔리드", "주문재"],
+  }),
+];
+
+const timberSquareProducts: Product[] = [
+  createTimberSquareProduct({
+    id: "glulam-square-oak",
+    name: "오크 집성목(집성각재)솔리드",
+    woodSpecies: "오크",
+    keywords: ["솔리드", "레드", "화이트"],
+    specs: [
+      "T60*60*750mm(레드)",
+      "T60*60*750mm(화이트)",
+      "T80*80*750mm(레드)",
+      "T80*80*750mm(화이트)",
+    ],
+  }),
+  createTimberSquareProduct({
+    id: "glulam-square-ash",
+    name: "애쉬 집성목(집성각재)",
+    woodSpecies: "애쉬",
+    keywords: ["애쉬-집성목", "Ash"],
+    specs: [
+      "T45*45*750mm",
+      "T45*45*1500mm",
+      "T60*60*750mm",
+      "T60*60*1500mm",
+      "T80*80*750mm",
+    ],
+  }),
+  createTimberSquareProduct({
+    id: "glulam-square-red-pine",
+    name: "레드파인 집성목(집성각재)",
+    woodSpecies: "레드파인",
+    specs: [
+      "T40*40*2400mm",
+      "T45*45*2400mm",
+      "T55*55*2400mm",
+      "T60*60*2400mm",
+      "T70*70*2400mm",
+      "T75*75*2400mm",
+    ],
+  }),
+  createTimberSquareProduct({
+    id: "glulam-square-rubberwood",
+    name: "고무나무 집성목(집성각재)",
+    woodSpecies: "고무나무",
+    specs: [
+      "T45*45*2440mm",
+      "T50*50*2440mm",
+      "T60*60*2400mm",
+      "T70*70*2440mm",
+    ],
+  }),
+  createTimberSquareProduct({
+    id: "glulam-square-hinoki",
+    name: "히노끼 집성목(집성각재)",
+    woodSpecies: "히노끼",
+    keywords: ["히노끼", "편백", "1000mm", "2000mm", "1200mm", "2400mm"],
+    specs: [
+      "T40*40*900mm",
+      "T60*60*1000/2000mm",
+      "T90*90*1200/2400mm",
+      "T50*150*1000mm",
+    ],
+  }),
+  createTimberSquareProduct({
+    id: "glulam-square-cedar",
+    name: "삼목 집성목(집성각재)",
+    woodSpecies: "삼목",
+    specs: [
+      "T40*40*3600mm",
+      "T50*50*2300mm",
+      "T60*60*2400mm",
+      "T60*70*3600mm",
+      "T90*90*3600mm",
+    ],
+  }),
+  createTimberSquareProduct({
+    id: "glulam-square-elder",
+    name: "엘더 집성목(집성각재)",
+    woodSpecies: "엘더",
+    keywords: ["엘더", "엘너", "Alder"],
+    specs: ["T60*60*2300mm", "T80*80*2300mm", "T80*80*2400mm"],
+  }),
+  createTimberSquareProduct({
+    id: "glulam-square-birch",
+    name: "자작나무 집성목(집성각재)",
+    woodSpecies: "자작나무",
+    specs: ["T60*60*2440mm", "T70*70*2000mm", "T72*72*2400mm"],
+  }),
+];
+
+const handrailSetProducts: Product[] = [
+  ...([
+    ["oak", "오크", "T60*70*3600mm(핸드레일)오메가"],
+    ["merbau", "멀바우", "T60*70*3600mm(핸드레일)오메가"],
+    ["lauan", "라왕", "T60*70*3600mm(핸드레일)오메가"],
+    ["pine", "미송", "T66*66*3600mm(핸드레일)오메가"],
+    ["walnut", "월넛", "T66*66*3600mm(핸드레일)오메가"],
+    ["teak", "티크", "T60*70*3600mm(핸드레일)오메가"],
+  ] as const).map(([speciesId, species, handrailSpec]) =>
+    createTimberGroupedProduct({
+      id: `handrail-set-${speciesId}`,
+      name: `${species} 집성목(핸드레일 세트)`,
+      filterGroup: timberHandrailSetFilterGroup,
+      filterOptionName: species,
+      detail: "핸드레일 오메가 · 대봉 · 반봉 · 소봉 구성",
+      woodSpecies: species,
+      specs: [
+        { label: "핸드레일 규격", value: handrailSpec },
+        { label: "대봉 규격", value: "T90*90*1200mm(대봉)" },
+        { label: "반봉 규격", value: "T45*90*1200mm(반봉)" },
+        { label: "소봉 규격", value: "T40*40*900mm(소봉)" },
+      ],
+      keywords: ["(핸드레일)오메가", "(대봉)", "(반봉)", "(소봉)"],
+    }),
+  ),
+];
+
+const roundTimberProducts: Product[] = [
+  createTimberGroupedProduct({
+    id: "round-timber-lauan",
+    name: "라왕 솔리드(통목)계단재",
+    filterGroup: roundTimberFilterGroup,
+    filterOptionName: "라왕",
+    detail: "규격 옵션 9종",
+    woodSpecies: "라왕",
+    specs: variantSpecs("규격", [
+      "T30*290*3600mm",
+      "T30*300*2700mm",
+      "T30*310*3000mm",
+      "T30*310*3600mm",
+      "T35*300*2700mm",
+      "T40*230*3600mm",
+      "T40*230*3900mm",
+      "T40*250*3600mm",
+      "T40*90*2700mm",
+    ]),
+    keywords: ["솔리드", "통목", "계단재"],
+  }),
+  createTimberGroupedProduct({
+    id: "round-timber-merbau",
+    name: "멀바우 솔리드(통목)계단재",
+    filterGroup: roundTimberFilterGroup,
+    filterOptionName: "멀바우",
+    detail: "규격 옵션 2종",
+    woodSpecies: "멀바우",
+    specs: variantSpecs("규격", [
+      "T30*305*3600mm",
+      "T38*295*3600mm",
+    ]),
+    keywords: ["솔리드", "통목", "계단재"],
+  }),
+  ...([
+    ["oak", "오크", "오크"],
+    ["ash", "애쉬", "애쉬"],
+    ["massaranduba", "마사란두바", "마사란두바"],
+    ["pencil-cedar", "펜슬시다", "펜슬시다"],
+  ] as const).map(([id, species, optionName]) =>
+    createTimberGroupedProduct({
+      id: `round-timber-${id}`,
+      name: `${species} 솔리드(통목)주문재`,
+      filterGroup: roundTimberFilterGroup,
+      filterOptionName: optionName,
+      detail: "추천 규격 4종",
+      woodSpecies: species,
+      specs: variantSpecs("추천 규격", [
+        "T30*300*3600mm(추천)",
+        "T38*300*3600mm(추천)",
+        "T40*300*3600mm(추천)",
+        "T45*300*3600mm(추천)",
+      ]),
+      keywords: ["솔리드", "통목", "주문재", "추천"],
+    }),
+  ),
+];
+
+const premiumLaminatedProducts: Product[] = [
+  ...([
+    ["oak-white", "오크", "오크 집성판(솔리드)북미산/화이트", "오크 화이트", [
+      "T20*1000*1800mm",
+      "T20*1000*2100mm",
+      "T20*1000*2400mm",
+      "T26*1000*1800mm",
+      "T26*1000*2100mm",
+      "T26*1000*2400mm",
+      "T30*1000*1800mm",
+      "T30*1000*2100mm",
+      "T30*1000*2400mm",
+    ], ["화이트", "(북미산)", "솔리드"]],
+    ["oak-red", "오크", "오크 집성판(솔리드)북미산/레드", "오크 레드", [
+      "T20*1000*1800mm",
+      "T20*1000*2100mm",
+      "T20*1000*2400mm",
+      "T26*1000*1800mm",
+      "T26*1000*2100mm",
+      "T26*1000*2400mm",
+      "T30*1000*1800mm",
+      "T30*1000*2100mm",
+      "T30*1000*2400mm",
+    ], ["레드", "(북미산)", "솔리드"]],
+    ["ash-white-red", "애쉬", "애쉬 집성판(솔리드)북미산/화이트&레드", "애쉬 화이트&레드", [
+      "T17*915*2000~2400mm",
+      "T20*1000*1500~2400mm",
+      "T25*915*1500~2400mm",
+      "T30*915*1500~2400mm",
+      "T26*1220*2400mm(4*8)",
+      "T30*1220*2440mm(4*8)",
+    ], ["화이트&레드", "화이트", "레드", "(북미산)", "솔리드", "(4*8)"]],
+    ["ash-gray-brown", "애쉬", "애쉬 집성판(솔리드)북미산/그레이&브라운", "애쉬 그레이&브라운", [
+      "T17*915*2000~2400mm",
+      "T20*1000*1500~2400mm",
+      "T25*915*1500~2400mm",
+      "T30*915*1500~2400mm",
+      "T26*1220*2400mm(4*8)",
+      "T30*1220*2440mm(4*8)",
+    ], ["그레이&브라운", "그레이", "브라운", "(북미산)", "솔리드", "(4*8)"]],
+    ["maple-carbonized", "메이플", "메이플 집성판(side)탄화처리", "메이플 탄화처리", [
+      "T18*1220*2440mm(4*8)",
+    ], ["메이플", "side", "탄화처리", "(4*8)"]],
+  ] as const).map(([id, species, name, filterOptionName, variants, keywords]) =>
+    createTimberGroupedProduct({
+      id: `premium-laminated-${id}`,
+      name,
+      filterGroup: premiumLaminatedFilterGroup,
+      filterOptionName,
+      detail: `규격 옵션 ${variants.length}종`,
+      woodSpecies: species,
+      specs: variantSpecs("규격", variants),
+      keywords,
+    }),
+  ),
+];
+
 const osbProducts: Product[] = [
   ...([
     ["osb-board", "캐나다 OSB 합판 11.1T 1220×2440mm 목조주택 건축 구조용", "11.1T · 1220×2440mm"],
@@ -519,6 +1984,30 @@ const osbProducts: Product[] = [
       spec,
       groupSlug: FILTER_SLUGS.board.osb,
       additionalFilterSlugs,
+    }),
+  ),
+];
+
+const mdfProducts: Product[] = [
+  ...([
+    ["mdf-board-9t", "9T"],
+    ["mdf-board-12t", "12T"],
+    ["mdf-board-15t", "15T"],
+    ["mdf-board-18t", "18T"],
+    ["mdf-board-4-5t", "4.5T"],
+    ["mdf-board-8t", "8T"],
+    ["mdf-board-20t", "20T"],
+    ["mdf-board-22t", "22T"],
+    ["mdf-board-25t", "25T"],
+    ["mdf-board-30t", "30T"],
+  ] as const).map(([id, thickness]) =>
+    createPlywoodProduct({
+      id,
+      name: `고밀도 MDF 합판 ${thickness}x1200x2400mm`,
+      section: "MDF",
+      subGroup: "MDF",
+      spec: `${thickness} · 1200x2400mm`,
+      groupSlug: FILTER_SLUGS.board.mdf,
     }),
   ),
 ];
@@ -960,7 +2449,15 @@ export const products: Product[] = [
   ...syntheticAndDeckProducts,
   ...thermowoodProducts,
   ...osbProducts,
+  ...mdfProducts,
   ...zipSystemProducts,
+  ...laminatedBoardProducts,
+  ...stairTreadProducts,
+  ...handrailProducts,
+  ...timberSquareProducts,
+  ...handrailSetProducts,
+  ...roundTimberProducts,
+  ...premiumLaminatedProducts,
   ...plywoodProducts,
   ...gypsumProducts,
   ...cementBoardProducts,
@@ -971,7 +2468,7 @@ export const products: Product[] = [
   createDemoProduct("laminated-solid-handrail", "핸드레일(집성/솔리드)", CATEGORY_SLUGS.timberStair, "집성목/계단재", [FILTER_SLUGS.timber.handrail]),
   createDemoProduct("laminated-square", "집성각재", CATEGORY_SLUGS.timberStair, "집성목/계단재", [FILTER_SLUGS.timber.square]),
   createDemoProduct("handrail-set", "핸드레일SET(소봉/대봉/손스침)", CATEGORY_SLUGS.timberStair, "집성목/계단재", [FILTER_SLUGS.timber.handrailSet]),
-  createDemoProduct("dongwon-solid-custom", "동원목 솔리드/주문제", CATEGORY_SLUGS.timberStair, "집성목/계단재", [FILTER_SLUGS.timber.dongwon]),
+  createDemoProduct("dongwon-solid-custom", "통원목 솔리드/주문재", CATEGORY_SLUGS.timberStair, "집성목/계단재", [FILTER_SLUGS.timber.roundTimber]),
   createDemoProduct("premium-north-american-laminated", "프리미엄 집성판(북미산)", CATEGORY_SLUGS.timberStair, "집성목/계단재", [FILTER_SLUGS.timber.premium]),
 ];
 
