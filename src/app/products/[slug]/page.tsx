@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import SiteHeader from "@/components/SiteHeader";
+import BuilderOrder from "@/components/BuilderOrder";
 import { categories } from "@/data/categories";
 import { products } from "@/data/products";
 import { siteConfig } from "@/config/site";
@@ -91,6 +92,8 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
             ))}
           </ul>
         </section>
+
+        <BuilderOrder initialProductSlug={product.slug} />
       </section>
     </main>
   );

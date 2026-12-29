@@ -201,6 +201,8 @@ const utilityLinks = [
   { label: "회사소개", href: "/about" },
   { label: "현장사진", href: "/projects" },
   { label: "견적문의", href: "/board/quotes" },
+  { label: "자재 선택", href: "/order" },
+  { label: "견적함", href: "/cart" },
 ];
 
 function Logo() {

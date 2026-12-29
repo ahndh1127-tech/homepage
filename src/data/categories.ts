@@ -23,7 +23,7 @@ export const CATEGORY_SLUGS = {
 
 export const categories: Category[] = [
   {
-    name: "목재·DIY 재단",
+    name: "목재+DIY 재단",
     slug: CATEGORY_SLUGS.woodDiy,
     shortName: "목재",
     description: "원하는 사이즈로 정확하게",
@@ -377,7 +377,7 @@ export const premiumLaminatedFilterGroup = {
 
 export const categoryNavigation: CategoryNavigationItem[] = [
   {
-    name: "목재·DIY 재단",
+    name: "목재+DIY 재단",
     slug: "wood-diy",
     items: [
       { name: "전체", slug: "all" },

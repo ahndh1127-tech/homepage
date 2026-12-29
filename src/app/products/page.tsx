@@ -2,7 +2,7 @@ import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 
 const products = [
-  ["목재·DIY 재단", "wood-diy-cutting"],
+  ["목재+DIY 재단", "wood-diy-cutting"],
   ["합판/보드", "plywood-board"],
   ["집성목/계단재", "timber-stair"],
   ["내장재", "interior-material"],

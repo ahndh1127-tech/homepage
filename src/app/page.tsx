@@ -34,7 +34,7 @@ const buyingGuides = [
     number: "04",
     icon: "vat",
     title: "부가세 안내",
-    highlight: "상품 금액은 부가세 별도입니다",
+    highlight: "부가세 적용 여부를 확인해 주세요",
     description: "결제 및 세금계산서 발행 시 부가세가 포함됩니다.",
   },
   {
@@ -316,9 +316,13 @@ export default function Home() {
                     <strong className="product-card-name">{product.name}</strong>
                   </span>
                 </Link>
-                <button className="cart-add" aria-label={`${product.name} 장바구니 담기`}>
+                <Link
+                  className="cart-add"
+                  href={`/products/${product.slug}`}
+                  aria-label={`${product.name} 규격 선택 후 장바구니 담기`}
+                >
                   <CartIcon />
-                </button>
+                </Link>
               </article>
             ))}
           </div>
