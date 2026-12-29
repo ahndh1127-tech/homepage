@@ -4735,8 +4735,8 @@ svg {
   position: relative;
   z-index: 80;
   width: 100%;
-  background: #fff;
-  color: #222;
+  background: #181818;
+  color: #eae2ce;
 }
 
 .redesign-header-main {
@@ -4772,7 +4772,7 @@ svg {
   padding-left: 16px;
   overflow: hidden;
   border-left: 1px solid rgb(201 179 126 / 60%);
-  color: #5e5a51;
+  color: #eae2ce;
   font-family: Georgia, "Noto Serif KR", serif;
   font-size: 16px;
   font-weight: 500;
@@ -4792,7 +4792,7 @@ svg {
   display: flex;
   align-items: center;
   gap: clamp(14px, 1.8vw, 24px);
-  color: #5e5a51;
+  color: #eae2ce;
   font-size: 15px;
   line-height: 1.2;
   letter-spacing: -0.035em;
@@ -4806,8 +4806,8 @@ svg {
 
 .redesign-header-phone {
   padding-left: 18px;
-  border-left: 1px solid #e5e2d9;
-  color: #181818;
+  border-left: 1px solid rgb(201 179 126 / 35%);
+  color: #f3efe6;
   font-size: 18px;
   font-weight: 700;
   letter-spacing: 0.02em;
@@ -4815,9 +4815,9 @@ svg {
 }
 
 .redesign-category-bar {
-  border-top: 1px solid #e5e2d9;
-  border-bottom: 1px solid #e5e2d9;
-  background: #faf9f6;
+  border-top: 1px solid #2a2a2a;
+  border-bottom: 1px solid rgb(201 179 126 / 25%);
+  background: #181818;
 }
 
 .redesign-category-inner {
@@ -4835,7 +4835,7 @@ svg {
   display: flex;
   min-height: 54px;
   align-items: center;
-  color: #181818;
+  color: #f3efe6;
   font-size: 18px;
   font-weight: 500;
   line-height: 1.2;
@@ -4865,7 +4865,7 @@ svg {
   place-items: center;
   border: 0;
   background: transparent;
-  color: #181818;
+  color: #c9b37e;
   cursor: pointer;
 }
 
@@ -4879,9 +4879,9 @@ svg {
   gap: 0;
   width: min(320px, calc(100vw - 24px));
   padding: 20px;
-  border: 1px solid #e5e2d9;
+  border: 1px solid rgb(201 179 126 / 25%);
   border-radius: 0 0 10px 10px;
-  background: #fff;
+  background: #181818;
   box-shadow: 0 16px 35px rgb(24 24 24 / 12%);
 }
 
@@ -4907,8 +4907,8 @@ svg {
 }
 
 .redesign-menu-column {
-  border: 1px solid #e5e2d9;
-  background: #fff;
+  border: 1px solid rgb(201 179 126 / 25%);
+  background: #181818;
   box-shadow: 0 16px 35px rgb(24 24 24 / 12%);
 }
 
@@ -4962,7 +4962,7 @@ svg {
   min-width: 210px;
   max-width: calc(100vw - 24px);
   padding: 8px 0;
-  border-left: 1px solid #e5e2d9;
+  border-left: 1px solid rgb(201 179 126 / 25%);
 }
 
 .redesign-menu-tertiary.is-bottom-aligned {
@@ -4974,14 +4974,14 @@ svg {
   right: 100%;
   left: auto;
   border-right: 0;
-  border-left: 1px solid #e5e2d9;
+  border-left: 1px solid rgb(201 179 126 / 25%);
 }
 
 .redesign-menu-tertiary.is-flipped {
   right: 100%;
   left: auto;
   border-right: 0;
-  border-left: 1px solid #e5e2d9;
+  border-left: 1px solid rgb(201 179 126 / 25%);
 }
 
 .redesign-menu-row {
@@ -4992,7 +4992,7 @@ svg {
   justify-content: space-between;
   gap: 12px;
   padding: 7px 17px;
-  color: rgb(255 255 255 / 84%);
+  color: #eae2ce;
   font-size: 16px;
   line-height: 1.35;
   letter-spacing: -0.035em;
@@ -5015,7 +5015,7 @@ svg {
   min-height: 42px;
   align-items: center;
   padding: 8px 14px;
-  color: #222;
+  color: #eae2ce;
   font-size: 16px;
   line-height: 1.35;
   letter-spacing: -0.035em;
@@ -5028,8 +5028,8 @@ svg {
 .redesign-menu-row:focus-visible,
 .redesign-menu-row.is-active {
   border-radius: 4px;
-  background: #faf9f6;
-  color: #181818;
+  background: #2a2a2a;
+  color: #c9b37e;
 }
 
 @media (min-width: 1280px) {
@@ -5432,8 +5432,8 @@ svg {
     flex-direction: column;
     overflow: hidden;
     transform: translateX(100%);
-    background: #fff;
-    color: #222;
+    background: #181818;
+    color: #eae2ce;
     transition: transform 240ms ease;
   }
 
@@ -5447,7 +5447,7 @@ svg {
     align-items: center;
     justify-content: space-between;
     padding: 0 20px;
-    border-bottom: 1px solid #e5e2d9;
+    border-bottom: 1px solid rgb(201 179 126 / 25%);
   }
 
   .redesign-drawer-top .redesign-brand > span {
@@ -5459,7 +5459,7 @@ svg {
     height: 40px;
     border: 0;
     background: transparent;
-    color: #181818;
+    color: #c9b37e;
     font-size: 30px;
     cursor: pointer;
   }
@@ -5471,13 +5471,18 @@ svg {
     padding: 12px 24px;
   }
 
+  .redesign-drawer a:hover,
+  .redesign-drawer a:focus-visible {
+    color: #c9b37e;
+  }
+
   .redesign-mobile-row,
   .redesign-mobile-single {
     display: flex;
     min-height: 52px;
     align-items: center;
     justify-content: space-between;
-    border-bottom: 1px solid #e5e2d9;
+    border-bottom: 1px solid #2a2a2a;
     font-size: 16px;
   }
 
@@ -5495,7 +5500,7 @@ svg {
     place-items: center;
     border: 0;
     background: transparent;
-    color: #181818;
+    color: #c9b37e;
     font-size: 21px;
     cursor: pointer;
   }
@@ -5520,8 +5525,8 @@ svg {
     display: flex;
     min-height: 42px;
     align-items: center;
-    border-bottom: 1px dotted #e5e2d9;
-    color: #55524b;
+    border-bottom: 1px dotted #2a2a2a;
+    color: #eae2ce;
     font-size: 15px;
   }
 
@@ -5539,17 +5544,17 @@ svg {
     flex-direction: column;
     gap: 5px;
     padding: 18px 24px 24px;
-    border-top: 1px solid #e5e2d9;
+    border-top: 1px solid #2a2a2a;
   }
 
   .redesign-drawer-contact span {
     margin-top: 6px;
-    color: #77736a;
+    color: #c9b37e;
     font-size: 10px;
   }
 
   .redesign-drawer-contact a {
-    color: #181818;
+    color: #f3efe6;
     font-size: 15px;
   }
 
