@@ -56,6 +56,18 @@ function isSortOrder(value: string): value is SortOrder {
   return value === "newest";
 }
 
+function groupProductsBySubgroup(items: Product[]) {
+  const groups = new Map<string, Product[]>();
+  items.forEach((product) => {
+    const subgroup = product.subGroup ?? product.detail;
+    groups.set(subgroup, [...(groups.get(subgroup) ?? []), product]);
+  });
+  return Array.from(groups.entries()).map(([name, products]) => ({
+    name,
+    products,
+  }));
+}
+
 export default async function CategoryPage({
   params,
   searchParams,
@@ -305,25 +317,64 @@ export default async function CategoryPage({
                 <h2>
                   {index + 1}. {filterGroup.name}
                 </h2>
-                <div className="category-subcategory-grid">
-                  {sectionProducts.map((product) => (
-                    <Link
-                      className="category-subcategory-card"
-                      href={`/products/${product.slug}`}
-                      key={product.id}
-                    >
-                      <span
-                        className="category-subcategory-image"
-                        role="img"
-                        aria-label={product.name}
-                        style={{
-                          backgroundImage: `url("${product.image || category.image}")`,
-                        }}
-                      />
-                      <strong>{product.name}</strong>
-                    </Link>
-                  ))}
-                </div>
+                {slug === "wood-diy"
+                  ? groupProductsBySubgroup(sectionProducts).map(
+                      ({ name, products: subgroupProducts }) => (
+                        <div
+                          className="category-product-subgroup"
+                          key={name}
+                        >
+                          {name !== filterGroup.name && <h3>{name}</h3>}
+                          <div className="category-subcategory-grid">
+                            {subgroupProducts.map((product) => (
+                              <Link
+                                className="category-subcategory-card"
+                                href={`/products/${product.slug}`}
+                                key={product.id}
+                              >
+                                <span
+                                  className="category-subcategory-image"
+                                  role="img"
+                                  aria-label={product.name}
+                                  style={{
+                                    backgroundImage: `url("${product.image || category.image}")`,
+                                  }}
+                                />
+                                <span className="category-subcategory-card-copy">
+                                  {product.sizeGroup && (
+                                    <span className="category-subcategory-tag">
+                                      {product.sizeGroup}
+                                    </span>
+                                  )}
+                                  <strong>{product.name}</strong>
+                                </span>
+                              </Link>
+                            ))}
+                          </div>
+                        </div>
+                      ),
+                    )
+                  : (
+                    <div className="category-subcategory-grid">
+                      {sectionProducts.map((product) => (
+                        <Link
+                          className="category-subcategory-card"
+                          href={`/products/${product.slug}`}
+                          key={product.id}
+                        >
+                          <span
+                            className="category-subcategory-image"
+                            role="img"
+                            aria-label={product.name}
+                            style={{
+                              backgroundImage: `url("${product.image || category.image}")`,
+                            }}
+                          />
+                          <strong>{product.name}</strong>
+                        </Link>
+                      ))}
+                    </div>
+                  )}
               </section>
             ))}
           </div>

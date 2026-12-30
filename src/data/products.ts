@@ -1,4 +1,5 @@
 import { categories, categoryNavigation, FILTER_SLUGS } from "./categories";
+import { woodDiyProducts } from "./woodDiyProducts";
 
 export type JointGroup =
   | "사이드핑거"
@@ -261,6 +262,8 @@ const productCategorySlugs = new Set([
 export const products: Product[] = categoryNavigation
   .filter((category) => productCategorySlugs.has(category.slug))
   .flatMap((category) => {
+    if (category.slug === "wood-diy") return woodDiyProducts;
+
     const image =
       categories.find((item) => item.slug === category.slug)?.image ?? "";
 

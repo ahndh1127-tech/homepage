@@ -63,8 +63,19 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
           <div className="product-detail-summary">
             <p className="eyebrow">{product.categoryName}</p>
             <h1>{product.name}</h1>
-            <p className="product-detail-spec">{product.detail}</p>
+            <p className="product-detail-spec">
+              {[
+                product.categoryName,
+                product.subcategoryName,
+                product.subGroup !== product.subcategoryName
+                  ? product.subGroup
+                  : undefined,
+              ]
+                .filter(Boolean)
+                .join(" > ")}
+            </p>
             <p className="product-detail-description">{product.summary}</p>
+            <BuilderOrder initialProductSlug={product.slug} />
             <div className="product-detail-actions">
               <Link href="/board?category=estimate">견적 문의</Link>
               <a href={siteConfig.contact.quickConsultPhoneHref}>빠른 상담</a>
@@ -92,8 +103,6 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
             ))}
           </ul>
         </section>
-
-        <BuilderOrder initialProductSlug={product.slug} />
       </section>
     </main>
   );

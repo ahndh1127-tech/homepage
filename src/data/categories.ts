@@ -433,19 +433,19 @@ export const categoryNavigation: CategoryNavigationItem[] = [
         options: [{ name: "전체", slug: "" }],
       },
       {
-        name: "합성데크",
+        name: "합성데크재",
         slug: FILTER_SLUGS.wood.syntheticDeck,
         showOnlyAll: true,
         options: [{ name: "전체", slug: "" }],
       },
       {
-        name: "데크",
+        name: "데크재",
         slug: FILTER_SLUGS.wood.decking,
         showOnlyAll: true,
         options: [{ name: "전체", slug: "" }],
       },
       {
-        name: "열처리 목재",
+        name: "열처리목재",
         slug: FILTER_SLUGS.wood.thermowood,
         showOnlyAll: true,
         options: [{ name: "전체", slug: "" }],

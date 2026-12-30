@@ -64,11 +64,18 @@ export default function BuilderOrder({
     initialProduct?.categoryName ?? "",
   );
   const [productSlug, setProductSlug] = useState(initialProduct?.slug ?? "");
-  const [groupId, setGroupId] = useState("");
+  const [groupId, setGroupId] = useState(
+    initialProduct?.variantGroups[0]?.id ?? "",
+  );
   const [variantId, setVariantId] = useState("");
   const [customItemMode, setCustomItemMode] = useState(false);
   const [customGradeMode, setCustomGradeMode] = useState(false);
-  const [customSpecMode, setCustomSpecMode] = useState(false);
+  const [customSpecMode, setCustomSpecMode] = useState(
+    Boolean(
+      initialProduct?.variantGroups[0] &&
+        initialProduct.variantGroups[0].variants.length === 0,
+    ),
+  );
   const [customItem, setCustomItem] = useState("");
   const [customGrade, setCustomGrade] = useState("");
   const [customSpec, setCustomSpec] = useState("");
@@ -78,6 +85,7 @@ export default function BuilderOrder({
   const [modalOpen, setModalOpen] = useState(false);
   const [message, setMessage] = useState("");
   const [editMode, setEditMode] = useState(false);
+  const isProductDetailMode = Boolean(initialProductSlug);
 
   const categoryNames = Array.from(
     new Set(products.map((product) => product.categoryName)),
@@ -202,12 +210,12 @@ export default function BuilderOrder({
     }
   }
 
-  async function addQuoteAndExport() {
-    if (!addLinesToQuote(pickedLines)) return;
-    downloadCsv(pickedLines);
+  async function addLinesAndExport(lines: QuoteCartLine[]) {
+    if (!addLinesToQuote(lines)) return false;
+    downloadCsv(lines);
     try {
       await navigator.clipboard.writeText(
-        pickedLines
+        lines
           .map(
             (line) =>
               `${line.item}\t${line.grade}\t${line.spec}\t${line.quantity}`,
@@ -217,6 +225,19 @@ export default function BuilderOrder({
       setMessage("견적함에 담고 CSV를 내려받았습니다. 내역도 복사했습니다.");
     } catch {
       setMessage("견적함에 담고 CSV를 내려받았습니다. 클립보드 복사는 사용할 수 없습니다.");
+    }
+    return true;
+  }
+
+  async function addQuoteAndExport() {
+    await addLinesAndExport(pickedLines);
+  }
+
+  async function addCurrentQuoteAndExport() {
+    const line = createLine();
+    if (!line) return;
+    if (await addLinesAndExport([line])) {
+      setPickedLines((current) => [...current, line]);
     }
   }
 
@@ -239,72 +260,163 @@ export default function BuilderOrder({
   );
 
   return (
-    <section className="builder-order">
+    <section
+      className={`builder-order${
+        isProductDetailMode ? " is-product-detail-builder" : ""
+      }`}
+    >
       <header className="builder-order-heading">
         <div>
-          <p className="eyebrow">MATERIAL ORDER</p>
-          <h2>자재 규격 선택</h2>
-          <p>항목부터 규격까지 순서대로 선택해 견적함에 담아 주세요.</p>
+          {!isProductDetailMode && <p className="eyebrow">MATERIAL ORDER</p>}
+          <h2>{isProductDetailMode ? "선택옵션" : "자재 규격 선택"}</h2>
+          {!isProductDetailMode && (
+            <p>항목부터 규격까지 순서대로 선택해 견적함에 담아 주세요.</p>
+          )}
         </div>
         <Link className="builder-cart-link" href="/cart">
           장바구니{cartCount > 0 ? ` (${cartCount})` : ""}
         </Link>
       </header>
 
-      <div className="builder-category-chips" aria-label="상품 카테고리">
-        {categoryNames.map((name) => (
-          <button
-            className={categoryName === name ? "is-active" : ""}
-            type="button"
-            key={name}
-            onClick={() => chooseCategory(name)}
-          >
-            {name}
-          </button>
-        ))}
-      </div>
+      {!isProductDetailMode && (
+        <div className="builder-category-chips" aria-label="상품 카테고리">
+          {categoryNames.map((name) => (
+            <button
+              className={categoryName === name ? "is-active" : ""}
+              type="button"
+              key={name}
+              onClick={() => chooseCategory(name)}
+            >
+              {name}
+            </button>
+          ))}
+        </div>
+      )}
 
-      <div className="builder-step">
-        <h3>1. 항목</h3>
-        <div className="builder-chips">
-          {categoryProductGroups.flatMap((group) =>
-            group.items.map((product) => (
-              <button
-                type="button"
-                key={product.slug}
-                className={!customItemMode && productSlug === product.slug ? "is-active" : ""}
-                onClick={() => chooseProduct(product)}
-              >
-                {product.name}
-              </button>
-            )),
+      {!isProductDetailMode && (
+        <div className="builder-step">
+          <h3>1. 항목</h3>
+          <div className="builder-chips">
+            {categoryProductGroups.flatMap((group) =>
+              group.items.map((product) => (
+                <button
+                  type="button"
+                  key={product.slug}
+                  className={!customItemMode && productSlug === product.slug ? "is-active" : ""}
+                  onClick={() => chooseProduct(product)}
+                >
+                  {product.name}
+                </button>
+              )),
+            )}
+            <button
+              type="button"
+              className={customItemMode ? "is-active" : ""}
+              onClick={() => {
+                setCustomItemMode(true);
+                setProductSlug("");
+                setGroupId("");
+                setVariantId("");
+                setCustomGradeMode(true);
+                setCustomSpecMode(true);
+              }}
+            >
+              직접입력
+            </button>
+          </div>
+          {customItemMode && (
+            <input
+              aria-label="항목 직접 입력"
+              value={customItem}
+              onChange={(event) => setCustomItem(event.target.value)}
+              placeholder="항목 입력"
+            />
           )}
-          <button
-            type="button"
-            className={customItemMode ? "is-active" : ""}
-            onClick={() => {
-              setCustomItemMode(true);
-              setProductSlug("");
-              setGroupId("");
-              setVariantId("");
-              setCustomGradeMode(true);
-              setCustomSpecMode(true);
+        </div>
+      )}
+
+      {isProductDetailMode && selectedProduct && selectedGroup && (
+        <div className="builder-product-detail-fields">
+          <label htmlFor="product-detail-option">길이 / 규격 선택</label>
+          <select
+            id="product-detail-option"
+            value={customSpecMode ? "__custom__" : variantId}
+            onChange={(event) => {
+              const { value } = event.target;
+              if (value === "__custom__") {
+                setVariantId("");
+                setCustomSpecMode(true);
+              } else {
+                setVariantId(value);
+                setCustomSpecMode(false);
+              }
             }}
           >
-            직접입력
-          </button>
+            <option value="">선택해 주세요</option>
+            {selectedGroup.variants.map((variant) => (
+              <option
+                key={variant.id}
+                value={variant.id}
+              >
+                {variant.label}
+              </option>
+            ))}
+            <option value="__custom__">직접 입력</option>
+          </select>
+          {selectedGroup.summary && (
+            <p className="builder-source-note">{selectedGroup.summary}</p>
+          )}
+          <label className="builder-direct-input-toggle">
+            <input
+              type="checkbox"
+              checked={customSpecMode}
+              onChange={(event) => {
+                setCustomSpecMode(event.target.checked);
+                if (event.target.checked) setVariantId("");
+              }}
+            />
+            규격 직접입력
+          </label>
+          {customSpecMode && (
+            <input
+              className="builder-detail-custom-spec"
+              aria-label="규격 직접입력"
+              value={customSpec}
+              onChange={(event) => setCustomSpec(event.target.value)}
+              placeholder="직접 입력할 규격"
+            />
+          )}
+          <div className="builder-quantity">
+            <label>
+              수량
+              <input
+                type="number"
+                min="0.01"
+                step="any"
+                value={quantity}
+                onChange={(event) => setQuantity(event.target.value)}
+              />
+            </label>
+          </div>
+          <div className="builder-actions builder-detail-actions">
+            <button type="button" onClick={addCurrentQuoteAndExport}>
+              견적담기
+            </button>
+            <button type="button" onClick={addToCart}>
+              장바구니 담기
+            </button>
+            <button
+              className="button-dark"
+              type="button"
+              onClick={openPurchaseModal}
+            >
+              구매하기
+            </button>
+          </div>
         </div>
-        {customItemMode && (
-          <input
-            aria-label="항목 직접 입력"
-            value={customItem}
-            onChange={(event) => setCustomItem(event.target.value)}
-            placeholder="항목 입력"
-          />
-        )}
-      </div>
+      )}
 
-      {itemName && (
+      {!isProductDetailMode && itemName && (
         <div className="builder-step">
           <h3>2. 등급/종류</h3>
           <div className="builder-chips">
@@ -345,7 +457,7 @@ export default function BuilderOrder({
         </div>
       )}
 
-      {gradeName && (
+      {!isProductDetailMode && gradeName && (
         <div className="builder-step">
           <h3>3. 규격</h3>
           <div className="builder-chips">
@@ -396,7 +508,7 @@ export default function BuilderOrder({
         </div>
       )}
 
-      {pickedLines.length > 0 && (
+      {!isProductDetailMode && pickedLines.length > 0 && (
         <div className="builder-lines">
           <div className="builder-lines-heading">
             <h3>선택 품목</h3>

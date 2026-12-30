@@ -1254,6 +1254,74 @@ svg {
   background: #fff;
 }
 
+.builder-order.is-product-detail-builder {
+  margin-top: 20px;
+  padding: 18px;
+  border-radius: 7px;
+}
+
+.is-product-detail-builder .builder-order-heading {
+  align-items: center;
+}
+
+.is-product-detail-builder .builder-order-heading h2 {
+  font-size: 19px;
+}
+
+.is-product-detail-builder .builder-cart-link {
+  min-height: 36px;
+  padding: 6px 11px;
+  font-size: 13px;
+}
+
+.builder-product-detail-fields {
+  display: grid;
+  gap: 9px;
+  margin-top: 16px;
+}
+
+.builder-product-detail-fields > label:first-child {
+  color: #4d4a44;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.builder-product-detail-fields > select,
+.builder-detail-custom-spec {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 11px;
+  border: 1px solid #e5e2d9;
+  border-radius: 6px;
+  background: #fff;
+  color: #222;
+}
+
+.builder-direct-input-toggle {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 7px;
+  color: #4d4a44;
+  font-size: 13px;
+}
+
+.builder-direct-input-toggle input {
+  width: 16px;
+  height: 16px;
+  accent-color: #c9b37e;
+}
+
+.builder-detail-actions {
+  margin-top: 4px;
+}
+
+.builder-detail-actions button {
+  flex: 1 1 0;
+  padding-inline: 8px;
+  font-size: 13px;
+}
+
 .builder-order-heading,
 .quote-cart-heading,
 .builder-lines-heading {
@@ -2015,6 +2083,17 @@ svg {
   letter-spacing: -0.04em;
 }
 
+.category-product-subgroup + .category-product-subgroup {
+  margin-top: 24px;
+}
+
+.category-product-subgroup > h3 {
+  margin: 0 0 12px;
+  color: #4d4a44;
+  font-size: 16px;
+  font-weight: 600;
+}
+
 .category-subcategory-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2050,6 +2129,30 @@ svg {
   font-size: 14px;
   font-weight: 600;
   line-height: 1.4;
+}
+
+.category-subcategory-card-copy {
+  display: grid;
+  justify-items: start;
+  gap: 7px;
+  padding: 12px;
+}
+
+.category-subcategory-card-copy > strong {
+  color: #181818;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.category-subcategory-tag {
+  padding: 3px 8px;
+  border: 1px solid rgb(201 179 126 / 45%);
+  border-radius: 999px;
+  background: #faf9f6;
+  color: #7d693f;
+  font-size: 12px;
+  line-height: 1.3;
 }
 
 @media (min-width: 768px) {

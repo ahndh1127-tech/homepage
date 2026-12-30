@@ -2,4 +2,10 @@ node_modules
 .next/
 /out/
 /build/
+/.env*
+!/.env.example
+*.log
+npm-debug.log*
+coverage/
+.vercel/
 *.tsbuildinfo
